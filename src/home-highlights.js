@@ -50,10 +50,11 @@ projectLanding=function(){
   request.querySelector(':scope>.eyebrow').textContent='PENDIENTE DE APROBACIÓN';
   request.querySelector(':scope>p:not(.eyebrow)').textContent='Gasto total que propone el Ejecutivo.';
   request.querySelector('.hero-actions').outerHTML='<div class="hero-actions home-project-jump"><a class="primary-btn" href="#proyecto-2027?vista=summary">Explorá el Proyecto 2027 →</a></div>';
-  hero.insertAdjacentHTML('beforeend',`<ul class="home-project-facts">
+  hero.insertAdjacentHTML('beforeend',`<a class="home-latest-cut" href="${quarterLink('summary')}"><span>Último dato publicado</span> Ejecución a septiembre de 2026 →</a>
+  <ul class="home-project-facts">
    <li><a href="#evolucion?serie=currentPrimary">${data.hasRecord?'Récord de gasto corriente sin intereses':'Gasto corriente sin intereses'} →</a><p><strong>${short(data.amount)}</strong> propuestos · ${signedPct(data.versus2025)} real frente a 2025${data.hasRecord?`, el más alto de la serie desde ${data.recordSince}`:''}.</p></li>
    <li><a href="#proyecto-2027?vista=summary&pieza=changes">Cómo cambia el gasto →</a><p><strong>${signedPct(data.totalChange)} real</strong> en total y <strong>${signedPct(data.capitalChange)} real</strong> en gasto de capital frente al ampliado a septiembre de 2026.</p></li>
-  </ul><a class="home-latest-cut" href="${quarterLink('summary')}"><span>Último dato publicado</span> Ejecución a septiembre de 2026 →</a>`);
+  </ul>`);
  }else{
   fiscalMap?.querySelector('.fm-heading')?.insertAdjacentHTML('beforebegin','<div class="home-project-jump"><p>Propuesta del Ejecutivo · pendiente de aprobación</p><a href="#proyecto-2027?vista=summary">Explorá el Proyecto 2027 →</a></div>');
  }

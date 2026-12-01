@@ -123,9 +123,11 @@ function quarterSummary(){
    .map(part=>[quarterName(part),objectDetails[part.codes.join('.')][0]])
    .filter(([,value])=>Math.abs(value)>.01).sort(([,a],[,b])=>b-a)
  }));
+ const pageWidth=Math.min(1200,innerWidth-40);
+ const mapWidth=(innerWidth<=750?pageWidth:(pageWidth-20)/2)-36;
  const quarterComposition=(rows,total,label)=>quarterMap(rows.map(row=>({...row,action:readingAction(row.name,
   quarterTable(['Concepto','Importe','Del total'],[[row.name,row.value],...(row.parts||[])].map(([name,value])=>[name,money(value),quarterRate(value,total)]),'Julio–septiembre de 2026')+quarterSource())
- })),label,{height:innerWidth<650?330:310});
+ })),label,{height:innerWidth<650?330:310,width:mapWidth});
  const accountRows=[['Ingresos corrientes',f.currentIncome],['Ingresos de capital',f.capitalIncome],
   ['Gasto corriente sin intereses',f.currentExpense-interest.d],['Gasto de capital',f.capitalExpense],
   ['Saldo antes de intereses',f.financialResult+interest.d],['Intereses de la deuda',interest.d],['Saldo financiero',f.financialResult]];
