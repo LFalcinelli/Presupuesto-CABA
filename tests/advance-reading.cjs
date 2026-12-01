@@ -11,11 +11,12 @@ module.exports=async({page,base})=>{
   await page.locator('#reading-detail-dialog[open]').waitFor();
   assert.match(await page.locator('#reading-detail-body').innerText(),/Ampliado al 30\/09|Crédito anual vigente/);
   await page.keyboard.press('Escape');
-  assert.equal(await page.locator('.quarter-pulse .rect-treemap').count(),2);
-  await page.locator('.quarter-pulse article').first().locator('.treemap-tile').first().click();
-  await page.locator('#reading-detail-dialog[open]').waitFor();
-  assert.match(await page.locator('#reading-detail-body').innerText(),/Ingresos Brutos/);
-  await page.keyboard.press('Escape');
+  // v16: la composición del trimestre vive en Ingresos y Gastos; el resumen conserva el cambio y los enlaces.
+  assert.equal(await page.locator('.quarter-pulse .rect-treemap').count(),0);
+  assert.equal(await page.locator('.quarter-pulse a[href*="lapso=trimestre"]').count(),2);
+  assert.match(await page.locator('.quarter-pulse').innerText(),/Ingresos Brutos/);
+  assert.match(await page.locator('.quarter-debt').innerText(),/US\$/);
+  assert.equal(await page.locator('.quarter-account>details').count(),1);
   assert.deepEqual(await auditTheme(page),{text:[],surfaces:[]});
   assert(await page.locator('.tabs [data-view="income"]').evaluate(n=>{
    const tab=n.getBoundingClientRect(),list=n.parentElement.getBoundingClientRect();

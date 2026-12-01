@@ -1,0 +1,14 @@
+/* v16 · Estado del trámite, nota de bonos y deuda visible en Avance 2026. */
+.budget-stage{margin:18px 0 26px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--elevated);color:var(--ink)}
+.budget-stage .eyebrow{margin:0 0 10px}
+.budget-stage ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 12px;padding:0}
+.budget-stage li{display:grid;gap:3px;align-content:start;padding-left:12px;border-left:3px solid var(--violet);min-width:0}
+.budget-stage li.is-pending{border-left-style:dashed;border-left-color:var(--muted)}
+.budget-stage li strong{font-size:.95rem;color:var(--ink)}
+.budget-stage li span{font-weight:600;color:var(--ink)}
+.budget-stage li small{color:var(--muted);line-height:1.5}
+.budget-stage a{font-weight:600}
+.budget-stage-note{margin-top:8px;font-size:var(--type-note);line-height:1.6}
+.companion-extension{padding:10px 12px;border-radius:8px;background:var(--elevated);color:var(--ink);font-size:var(--type-note);line-height:1.6}
+.quarter-debt p{max-width:70ch}
+@media(max-width:700px){.budget-stage ol{grid-template-columns:1fr}}

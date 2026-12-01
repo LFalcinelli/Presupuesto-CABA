@@ -1,5 +1,13 @@
 # Cambios
 
+## 2026-12-01 · v16 · Claridad y despacho de comisión
+
+- Estado del trámite del Presupuesto 2027 en Inicio y en el Resumen del proyecto: presentado (30/09), despacho de la Comisión de Presupuesto (25/11) y votación pendiente, con enlace al expediente en la Legislatura.
+- El despacho mantiene los totales del proyecto. El único cambio sustantivo es el nuevo artículo 12, que permite emitir otro tanto de los bonos de la Ley 7.008 (hasta $600.000 millones adicionales). Se muestra en la tarjeta de bonos, ahora identificada como ley aprobada el 29/10/2026, y en la deuda de Avance 2026.
+- Avance 2026: la deuda pasa a un bloque visible con su variación en dólares; la cuenta completa y el financiamiento quedan en un solo desplegable; se retiran del Resumen las composiciones de julio–septiembre que repetían Ingresos y Gastos.
+- Un desplegable por bloque: cuenta paso a paso e importes completos; mapa fiscal y su tabla; subas y bajas con su tabla; valores y método de la comparación en dólares. En las fichas de Áreas, el método y los datos pendientes pasan a «Fuentes y alcance», sin nombres de archivos ni páginas.
+- Sin cambios en importes, fuentes, deflactores ni en la forma de los demás gráficos.
+
 ## 2026-11-30 · Proyecto 2027 y detalle a septiembre
 
 - Inicio presenta el proyecto y sus principales cambios antes del mapa fiscal. El aviso de actualización lleva al Avance 2026, cuyos gráficos quedan debajo del mapa en Inicio.

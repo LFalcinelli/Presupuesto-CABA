@@ -60,6 +60,7 @@ El catálogo fuente tiene 42 JS y 27 CSS. Con las banderas actuales se solicitan
 | 40 | pbg-history.js | Diferido, en este orden | `ensureViewData` (redefine), `pbgExecutionRows`, `executionRows` (redefine), `executionObservation` (redefine), `pbgSeriesOptions`, `pbgMethodLink`, `pbgHistoryPanel`, `executionHistoryPanel` (redefine), `methodPage` (redefine) |
 | 41 | page-polish.js | Diferido, en este orden | `ensureViewData` (redefine), `loadBudgetSearch` (redefine), `pageIndexKey`, `readRoute` (redefine), `syncRoute` (redefine), `scrollToPageBlock`, `mountPageIndex`, `enhanceVisuals` (redefine), `render` (redefine), `publicationLabel`, `cleanCitizenSources` (redefine) |
 | 42 | optional-salaries.js | Desactivado; no se construye ni descarga | `salaries` (redefine), `salaryMonthRows`, `salaryContent`, `salaryDate`, `salaryHistoryRows`, `salaryHistoryPanel`, `salarySource`, `presidentComparison`, `salaryObservation`, `salaryEvolutionChart`, `salaryHierarchyPanel`, `salaryLatestPanel`, `extraViews.salaries` |
+| 45 | clarity-v16.js | Diferido, último | Una pasada en `Site.markupPasses`: estado del trámite (`budgetStageStrip`, `budgetStageSentence`) y un desplegable por bloque (`mergeDetails`); no redefine funciones globales |
 
 ### Implementaciones diferidas
 
@@ -99,6 +100,8 @@ El catálogo fuente tiene 42 JS y 27 CSS. Con las banderas actuales se solicitan
 25. reading-help.css
 26. page-polish.css
 27. treemap-tile.css
+28. home-execution.css
+29. clarity-v16.css
 
 Los 40 grupos de reglas que afectan .treemap-tile están en treemap-tile.css, conservando sus condiciones y orden entre sí. La geometría de cada rectángulo sigue calculándose en la vista. theme-tokens.css contiene los colores semánticos, alias fijos de la paleta y tamaños comunes; los alias mantienen exactamente los colores anteriores. Se retiraron dos !important de los rótulos de la anotación histórica, con selectores explícitos que conservan su prioridad. Se mantienen los demás cuando su retirada cambiaría la cascada.
 

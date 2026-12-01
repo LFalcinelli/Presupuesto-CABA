@@ -60,8 +60,7 @@ function quarterComparisons(rows,{title,group,total=null}){
   return items.length?`<div><h3>${title} · ${short(items.reduce((sum,r)=>sum+r.value,0))}</h3>${quarterMap(items,title+' en pesos reales',{height:260})}</div>`:'';
  }).join('');
  return `<section class="chart-panel quarter-comparison"><h2>${E(title)}</h2><p>${label} de 2026 frente al mismo período de 2025.${rate===null?'':` <strong>${signedPct(rate)} real en total.</strong>`} El área representa el cambio en pesos, dentro de las subas o de las bajas comparables.</p>
- <details${rows.length<=8?' open':''}><summary>Explorar las subas y bajas</summary><div class="quarter-map-columns">${maps}</div></details>
- <details><summary>Tabla de cambios reales</summary>${quarterTable(['Concepto','2025 ajustado','2026','Cambio real'],values.map(r=>[r.name,money(r.previous*factor),money(r.now),signedPct(quarterDelta(r.now,r.previous,factor))]),label+' · pesos del período de 2026')}</details>${quarterSource()}</section>`;
+ <details class="quarter-change-detail"${rows.length<=8?' open':''}><summary>Ver las subas y bajas</summary><div class="quarter-map-columns">${maps}</div>${quarterTable(['Concepto','2025 ajustado','2026','Cambio real'],values.map(r=>[r.name,money(r.previous*factor),money(r.now),signedPct(quarterDelta(r.now,r.previous,factor))]),label+' · pesos del período de 2026')}</details>${quarterSource()}</section>`;
 }
 function quarterTotals(group){
  const f=quarterData().fiscal;
@@ -86,10 +85,10 @@ function quarterFinancing(financing){
    ['Votado anual',money(row.s)],['Vigente anual',money(row.v)],['Enero–septiembre 2026',money(row[key])]
   ],quarterName(row))+`<p>Expediente 3561/2026 · p. ${row.page}.</p>`+quarterSource())
  })),label,{height:230,width:innerWidth<790?null:Math.min(510,innerWidth/2-100)});
- return `<details><summary>Cómo se financió la Ciudad</summary><p>Estas operaciones se registran por separado de los ingresos y los gastos fiscales.</p><div class="quarter-map-columns">
+ return `<h3>Cómo se financió la Ciudad</h3><p>Estas operaciones se registran por separado de los ingresos y los gastos fiscales.</p><div class="quarter-map-columns">
  <div><h3>Fuentes · ${short(financing.totalSources)}</h3>${amountMap(financing.sources.filter(r=>r.codes.length===1),'r','Fuentes financieras')}</div>
  <div><h3>Aplicaciones · ${short(financing.totalApplications)}</h3>${amountMap(financing.applications,'d','Aplicaciones financieras')}</div>
- </div></details>`;
+ </div>`;
 }
 function quarterSummary(){
  const {fiscal:f,fiscalTotals:t,financing,debt,interest}=quarterData();
@@ -99,35 +98,11 @@ function quarterSummary(){
  const [expense,previousExpense]=state.isolatedQuarter.total.expense;
  const [income,previousIncome]=state.isolatedQuarter.total.income;
  const factor=state.isolatedQuarter.factor;
- const receipts=state.isolatedQuarter.ingresos;
- const iibb=receipts['1.11.3.6'][0],federal=receipts['1.11.7'][0],taxes=receipts['1.11'][0];
- const revenueParts=[
-  {name:'Ingresos Brutos',value:iibb},
-  {name:'Otros impuestos de la Ciudad',value:taxes-iibb-federal,parts:[
-   ['Impuestos sobre el patrimonio',receipts['1.11.2'][0]],
-   ['Otros impuestos sobre la producción y el consumo',receipts['1.11.3'][0]-iibb],
-   ['Otros impuestos',receipts['1.11.5'][0]]
-  ]},
-  {name:'Coparticipación federal',value:federal},
-  {name:'Otros ingresos',value:income-taxes,parts:[
-   ['Ingresos no tributarios',receipts['1.12'][0]],
-   ['Venta de bienes y servicios',receipts['1.14'][0]],
-   ['Rentas e intereses',receipts['1.16'][0]],
-   ['Transferencias corrientes',receipts['1.17'][0]],
-   ['Recursos de capital',receipts['2'][0]]
-  ]}
- ];
- const {objects,objectDetails}=state.isolatedQuarter.gastos;
- const expenseParts=quarterData().groups.objects.map(row=>({name:quarterName(row),value:objects[row.codes[0]][0],
-  parts:quarterData().groups.objectDetails.filter(part=>part.codes[0]===row.codes[0]&&objectDetails[part.codes.join('.')])
-   .map(part=>[quarterName(part),objectDetails[part.codes.join('.')][0]])
-   .filter(([,value])=>Math.abs(value)>.01).sort(([,a],[,b])=>b-a)
- }));
- const pageWidth=Math.min(1200,innerWidth-40);
- const mapWidth=(innerWidth<=750?pageWidth:(pageWidth-20)/2)-36;
- const quarterComposition=(rows,total,label)=>quarterMap(rows.map(row=>({...row,action:readingAction(row.name,
-  quarterTable(['Concepto','Importe','Del total'],[[row.name,row.value],...(row.parts||[])].map(([name,value])=>[name,money(value),quarterRate(value,total)]),'Julio–septiembre de 2026')+quarterSource())
- })),label,{height:innerWidth<650?330:310,width:mapWidth});
+ // The July–September compositions live in Ingresos and Gastos; the summary keeps only the change and its links.
+ const iibb=state.isolatedQuarter.ingresos['1.11.3.6'][0];
+ const {objects}=state.isolatedQuarter.gastos;
+ const [debtStart,debtEnd]=[debt.find(r=>r.date==='2025-12-31'),debt.find(r=>r.date!=='2025-12-31')];
+ const bonds=state.config.budgetStage?.providerBonds;
  const accountRows=[['Ingresos corrientes',f.currentIncome],['Ingresos de capital',f.capitalIncome],
   ['Gasto corriente sin intereses',f.currentExpense-interest.d],['Gasto de capital',f.capitalExpense],
   ['Saldo antes de intereses',f.financialResult+interest.d],['Intereses de la deuda',interest.d],['Saldo financiero',f.financialResult]];
@@ -153,14 +128,15 @@ function quarterSummary(){
  return `<section class="panel fiscal-summary quarter-page"><p class="eyebrow">ENERO–SEPTIEMBRE 2026 · CIFRAS PROVISORIAS</p><h1>¿Qué dejaron los ingresos y los gastos?</h1>
  <div class="fiscal-main-result is-surplus"><div><h2>Superávit a septiembre</h2><strong>${short(f.financialResult)}</strong><p>${pct(f.financialRatio)} de los ingresos</p></div><p>El saldo real cayó ${pct(Math.abs((real2026/real2025-1)*100))} frente a 2025 y fue el menor a septiembre en la serie 2023–2026.</p></div>
  <section class="chart-panel quarter-account"><h2>Lo que entró y lo que se gastó</h2><p>Ingresaron <strong>${short(f.income)}</strong> y se gastaron <strong>${short(f.expense)}</strong> en los primeros nueve meses. Abrí los rectángulos para ver el detalle de cada parte.</p>${resultMap}
- <details><summary>Ver la cuenta completa</summary>${quarterTable(['Concepto','Pesos'],accountRows.map(([n,v])=>[n,money(v)]),'Enero–septiembre 2026')}</details>
- ${quarterFinancing(financing)}</section>
+ <details class="quarter-account-detail"><summary>Ver la cuenta completa y el financiamiento</summary>${quarterTable(['Concepto','Pesos'],accountRows.map(([n,v])=>[n,money(v)]),'Enero–septiembre 2026')}
+ ${quarterFinancing(financing)}</details></section>
  <section class="chart-panel quarter-credit"><h2>Cuánto del presupuesto se usó</h2><p>Se ejecutó el <strong>${quarterRate(t.d,t.v)}</strong> del crédito anual vigente. Corriente <strong>${quarterRate(current.d,current.v)}</strong> y capital <strong>${quarterRate(capital.d,capital.v)}</strong>.</p>${creditMap}<p>El crédito pasó de ${short(t.s)} votados a ${short(t.v)} al 30 de septiembre.</p></section>
  <section class="chart-panel quarter-pulse"><h2>Qué cambió en el tercer trimestre</h2><div class="quarter-map-columns">
- <article><h3>Ingresos ${signedPct(quarterDelta(income,previousIncome,factor))} real</h3><p>Ingresos Brutos aportó ${pct(iibb/income*100)} de lo recaudado entre julio y septiembre.</p>${quarterComposition(revenueParts,income,'De dónde vinieron los ingresos del trimestre')}<a href="${quarterLink('income')}&lapso=trimestre">Ver ingresos del trimestre →</a></article>
- <article><h3>Gastos ${signedPct(quarterDelta(expense,previousExpense,factor))} real</h3><p>Personal y servicios no personales explicaron ${pct((objects['1'][0]+objects['3'][0])/expense*100)} del gasto entre julio y septiembre.</p>${quarterComposition(expenseParts,expense,'En qué se gastó durante el trimestre')}<a href="${quarterLink('home')}&lapso=trimestre&composicion=objects">Ver gastos del trimestre →</a></article>
+ <article><h3>Ingresos ${signedPct(quarterDelta(income,previousIncome,factor))} real</h3><p>Ingresos Brutos aportó ${pct(iibb/income*100)} de lo recaudado entre julio y septiembre.</p><a href="${quarterLink('income')}&lapso=trimestre">Ver ingresos del trimestre →</a></article>
+ <article><h3>Gastos ${signedPct(quarterDelta(expense,previousExpense,factor))} real</h3><p>Personal y servicios no personales explicaron ${pct((objects['1'][0]+objects['3'][0])/expense*100)} del gasto entre julio y septiembre.</p><a href="${quarterLink('home')}&lapso=trimestre&composicion=objects">Ver gastos del trimestre →</a></article>
  </div></section>
- <details><summary>Deuda de la Ciudad al cierre de septiembre</summary>${quarterTable(['Fecha','Deuda directa','Aval a AUSA'],debt.map(r=>[r.date==='2025-12-31'?'31/12/2025':'30/09/2026',`US$ ${fmt(r.directUSD/1e6,1)} millones`,`US$ ${fmt(r.ausaGuaranteeUSD/1e6,1)} millones`]),'Dólares al tipo de cambio de cada fecha · informe oficial, p. 138')}</details>
+ <section class="chart-panel quarter-debt"><h2>Deuda de la Ciudad</h2><p>La deuda directa pasó de <strong>US$ ${fmt(debtStart.directUSD/1e6)} millones</strong> a fin de 2025 a <strong>US$ ${fmt(debtEnd.directUSD/1e6)} millones</strong> al 30 de septiembre (${signedPct((debtEnd.directUSD/debtStart.directUSD-1)*100)} en dólares).${bonds?` Además, la Ley ${bonds.law} autorizó a emitir hasta ${short(bonds.amount)} en bonos para pagar a proveedores${bonds.extension?` y el despacho del Presupuesto 2027 permite emitir otro tanto (tope de ${short(bonds.amount+bonds.extension)})`:''}.`:''}</p>
+ <details><summary>Ver los importes</summary>${quarterTable(['Fecha','Deuda directa','Aval a AUSA'],debt.map(r=>[r.date==='2025-12-31'?'31/12/2025':'30/09/2026',`US$ ${fmt(r.directUSD/1e6,1)} millones`,`US$ ${fmt(r.ausaGuaranteeUSD/1e6,1)} millones`]),'Dólares al tipo de cambio de cada fecha · informe oficial de ejecución')}</details></section>
  <div class="fiscal-next"><button class="small-btn" data-view="home">Explorar gastos →</button><button class="small-btn" data-view="income">Explorar ingresos →</button></div>
  <p>${quarterSource()} · <a href="#explorar?periodo=2026-2">Consultar el corte de junio →</a></p></section>`;
 }
