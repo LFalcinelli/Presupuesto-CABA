@@ -77,5 +77,5 @@ dataset = {'schemaVersion': 2, 'year': 2026, 'quarter': 3, 'date': report['date'
 interest = numbers({k: sum(row[k] for row in groups.values() if row['codes'][-1] == '21410000') for k in FIELDS})
 report['interest'] = {**interest, 'code': '21410000', 'sourceUrl': SOURCE_URL}
 (ROOT / 'data/budget/2026/2026-3.json').write_bytes(
-    (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode('utf8'))
+    (json.dumps(report, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf8'))
 print(f'{source_rows} registros de origen, {len(groups)} combinaciones conciliadas con el expediente.')
