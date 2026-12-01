@@ -350,10 +350,10 @@
       "name": "Execution history",
       "path": "data/history/execution-history.json",
       "period": "1997–2027",
-      "lastUpdate": "2026-11-17",
+      "lastUpdate": "2026-11-30",
       "source": "https://www.estadisticaciudad.gob.ar/eyc/wp-content/uploads/2025/12/SP_Fi_AX01.xlsx",
       "type": "calculation",
-      "description": "Gasto total, corriente sin intereses, capital y recaudación total: datos efectivos 1997–2025, presupuestos 2026–2027; IPCBA/CIFRA e inflación promedio anual estimada para 2026 (32,3%) y 2027 (21,3%).",
+      "description": "Gasto total, corriente sin intereses, capital y recaudación total: datos efectivos 1997–2025, presupuestos 2026–2027; IPCBA/CIFRA e inflación promedio anual estimada para 2026 (32,3%) y 2027 (21,1%).",
       "files": [
         "data/history/execution-history.json",
         "data/history/execution-history.csv"
@@ -696,10 +696,10 @@
       "name": "Proyecto 2027 frente a autorización 2026",
       "path": "data/budget/2027/comparison-2026.json",
       "period": "2026-2027",
-      "lastUpdate": "2026-11-17",
+      "lastUpdate": "2026-11-30",
       "source": "3083 - PDLEY 36 - MJE 42 (Presupuesto 2027).pdf",
       "type": "calculation",
-      "description": "Autorizaciones anuales del mismo universo: variaciones nominales y reales estimadas con inflación promedio anual 2027 de 21,3% (estimación fijada por el dueño); no compara ejecuciones.",
+      "description": "Autorizaciones anuales del mismo universo: variaciones nominales y reales estimadas con inflación promedio anual 2027 de 21,1% (estimación fijada por el dueño); no compara ejecuciones.",
       "files": [
         "data/budget/2027/comparison-2026.json"
       ]
@@ -787,7 +787,7 @@
       "name": "Informes por area y unidad ejecutora",
       "path": "data/budget/2027/area-reports.json",
       "period": "2027",
-      "lastUpdate": "2026-11-17",
+      "lastUpdate": "2026-11-30",
       "source": "PDLEY-2026-36-GCABA-AJG, Planilla 4; datasets oficiales GCBA de ejecucion 2013-2026",
       "type": "calculation",
       "description": "22 areas 2027 comparadas con 2026; 394 unidades de la base 2026, sin asignarles importes 2027 inexistentes. Composicion e historia fiscal con trazabilidad.",
@@ -800,8 +800,8 @@
       "name": "Áreas de Gobierno · Ministerio De Movilidad E Infraestructura",
       "path": "data/budget/2027/areas/31.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -813,8 +813,8 @@
       "name": "Áreas de Gobierno · Legislatura De La Ciudad De Buenos Aires",
       "path": "data/budget/2027/areas/1.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -826,8 +826,8 @@
       "name": "Áreas de Gobierno · Auditoria General De La Ciudad De Buenos Aires",
       "path": "data/budget/2027/areas/2.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -839,8 +839,8 @@
       "name": "Áreas de Gobierno · Defensoria Del Pueblo",
       "path": "data/budget/2027/areas/3.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -852,8 +852,8 @@
       "name": "Áreas de Gobierno · Ministerio Publico",
       "path": "data/budget/2027/areas/5.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -865,8 +865,8 @@
       "name": "Áreas de Gobierno · Tribunal Superior De Justicia",
       "path": "data/budget/2027/areas/6.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -878,8 +878,8 @@
       "name": "Áreas de Gobierno · Consejo De La Magistratura",
       "path": "data/budget/2027/areas/7.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -891,8 +891,8 @@
       "name": "Áreas de Gobierno · Sindicatura General De La Ciudad De Buenos Aires",
       "path": "data/budget/2027/areas/8.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -901,11 +901,11 @@
     },
     {
       "id": "government-area-9-2027",
-      "name": "Áreas de Gobierno · Procuracion General De La Ciudad",
+      "name": "Áreas de Gobierno · Procuracion General  De La Ciudad",
       "path": "data/budget/2027/areas/9.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -917,8 +917,8 @@
       "name": "Áreas de Gobierno · Jefatura De Gobierno",
       "path": "data/budget/2027/areas/20.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -930,8 +930,8 @@
       "name": "Áreas de Gobierno · Jefatura De Gabinete De Ministros",
       "path": "data/budget/2027/areas/21.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -943,8 +943,8 @@
       "name": "Áreas de Gobierno · Ministerio De Justicia",
       "path": "data/budget/2027/areas/24.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -956,8 +956,8 @@
       "name": "Áreas de Gobierno · Ministerio De Seguridad",
       "path": "data/budget/2027/areas/29.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -969,8 +969,8 @@
       "name": "Áreas de Gobierno · Ministerio De Espacio Publico E Higiene Urbana",
       "path": "data/budget/2027/areas/35.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -982,8 +982,8 @@
       "name": "Áreas de Gobierno · Ministerio De Salud",
       "path": "data/budget/2027/areas/40.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -995,8 +995,8 @@
       "name": "Áreas de Gobierno · Ministerio De Desarrollo Humano Y Hábitat",
       "path": "data/budget/2027/areas/45.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -1008,8 +1008,8 @@
       "name": "Áreas de Gobierno · Ministerio De Cultura",
       "path": "data/budget/2027/areas/50.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -1021,8 +1021,8 @@
       "name": "Áreas de Gobierno · Ministerio De Educación",
       "path": "data/budget/2027/areas/55.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -1034,8 +1034,8 @@
       "name": "Áreas de Gobierno · Ministerio De Hacienda Y Finanzas",
       "path": "data/budget/2027/areas/60.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -1047,8 +1047,8 @@
       "name": "Áreas de Gobierno · Ministerio De Desarrollo Económico",
       "path": "data/budget/2027/areas/75.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -1060,8 +1060,8 @@
       "name": "Áreas de Gobierno · Servicio De La Deuda Publica",
       "path": "data/budget/2027/areas/98.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -1073,8 +1073,8 @@
       "name": "Áreas de Gobierno · Obligaciones A Cargo Del Tesoro",
       "path": "data/budget/2027/areas/99.json",
       "period": "2027-project",
-      "lastUpdate": "2026-11-17",
-      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.",
+      "lastUpdate": "2026-10-10",
+      "source": "PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.",
       "type": "derived",
       "description": "Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.",
       "files": [
@@ -1125,40 +1125,14 @@
       ]
     },
     {
-      "id": "search-index-2027",
-      "name": "Buscador integrado 2026–2027",
-      "path": "data/budget/2027/search-index.json",
-      "period": "2026-2027",
-      "lastUpdate": "2026-11-17",
-      "source": "Ejecución oficial 2026 y documentos jurisdiccionales 2027; referencias en cada registro.",
-      "type": "derived",
-      "description": "Buscador integrado 2026–2027",
-      "files": [
-        "data/budget/2027/search-index.json"
-      ]
-    },
-    {
-      "id": "principals-2027",
-      "name": "Partidas principales de gastos 2026–2027",
-      "path": "data/budget/2027/principals.json",
-      "period": "2026-2027",
-      "lastUpdate": "2026-10-13",
-      "source": "Ejecución oficial 2026 y documentos jurisdiccionales 2027; referencias en cada registro.",
-      "type": "derived",
-      "description": "Partidas principales de gastos 2026–2027",
-      "files": [
-        "data/budget/2027/principals.json"
-      ]
-    },
-    {
       "id": "revenue-increases-2027",
       "name": "Cambios de ingresos por rubro 2027",
       "path": "data/revenue/increases-2027.json",
       "period": "2026-2027",
-      "lastUpdate": "2026-11-17",
+      "lastUpdate": "2026-11-30",
       "source": "Planillas 11/16 del Proyecto 2027 e informe oficial de ejecución 2026, páginas en cada registro.",
       "type": "derived",
-      "description": "Rubros sin superponer subtotales. Aumento real = proyecto 2027 / 1,213 − base 2026 (inflación promedio anual estimada 2027: 21,3%). Umbral de presencia: $50.000 millones o 1% de los recursos; orden por aumento real en pesos de 2026.",
+      "description": "Rubros sin superponer subtotales. Aumento real = proyecto 2027 / 1,211 − base 2026 (inflación promedio anual estimada 2027: 21,1%). Umbral de presencia: $50.000 millones o 1% de los recursos; orden por aumento real en pesos de 2026.",
       "files": [
         "data/revenue/increases-2027.json"
       ]
@@ -1213,6 +1187,45 @@
       "files": [
         "data/revenue/income-2026-3.json",
         "data/revenue/income-2026-3.csv"
+      ]
+    },
+    {
+      "id": "detail-2026-3",
+      "name": "Ejecución a septiembre 2026 · cruces de gasto",
+      "path": "data/budget/2026/detail-2026-3.json",
+      "period": "2026-3",
+      "lastUpdate": "2026-11-30",
+      "source": "Buenos Aires Data, XLSX del tercer trimestre, cotejado con CSV y expediente 3561/2026",
+      "type": "derived",
+      "description": "Gasto por jurisdicción, unidad, programa, función, inciso y código económico, con montos votados, vigentes y devengados.",
+      "files": [
+        "data/budget/2026/detail-2026-3.json"
+      ]
+    },
+    {
+      "id": "search-index-2027",
+      "name": "Buscador integrado 2026–2027",
+      "path": "data/budget/2027/search-index.json",
+      "period": "2026-2027",
+      "lastUpdate": "2026-11-30",
+      "source": "Ejecución oficial 2026 y documentos jurisdiccionales 2027; referencias en cada registro.",
+      "type": "derived",
+      "description": "Buscador integrado 2026–2027",
+      "files": [
+        "data/budget/2027/search-index.json"
+      ]
+    },
+    {
+      "id": "principals-2027",
+      "name": "Partidas principales de gastos 2026–2027",
+      "path": "data/budget/2027/principals.json",
+      "period": "2026-2027",
+      "lastUpdate": "2026-11-30",
+      "source": "Ejecución oficial 2026 y documentos jurisdiccionales 2027; referencias en cada registro.",
+      "type": "derived",
+      "description": "Partidas principales de gastos 2026–2027",
+      "files": [
+        "data/budget/2027/principals.json"
       ]
     }
   ],

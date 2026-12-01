@@ -1,4 +1,6 @@
 /* Tile rules in original stylesheet order; geometry remains inline. */
+.quarter-pulse .treemap-tile { container-type: inline-size; }
+.quarter-pulse .treemap-tile .tile-name { font-size: clamp(12px,14cqi,16px)!important; overflow-wrap: anywhere; }
 .treemap-tile{position:absolute;border:2px solid white;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px;text-align:center;overflow:hidden;border-radius:4px;font-size:clamp(.78rem,1.25vw,1rem);line-height:1.2}
 .treemap-tile strong{font-size:1.2em;margin-top:5px}
 .treemap-tile:focus-visible{outline:3px solid #161019;outline-offset:-5px;z-index:2}

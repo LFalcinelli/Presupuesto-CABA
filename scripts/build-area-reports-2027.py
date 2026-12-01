@@ -17,7 +17,7 @@ number = lambda value: int(value) if value == int(value) else float(value)
 project = read('data/budget/2027/project.json')
 pdf = Path(sys.argv[1])
 assert hashlib.sha256(pdf.read_bytes()).hexdigest() == project['source']['fileSha256'], 'Different PDF; verify the new document first.'
-current = read('data/budget/2026/2026-2.json')
+current = read('data/budget/2026/detail-2026-3.json')
 comparison = read('data/budget/2027/comparison-2026.json')
 factor = Decimal(str(comparison['deflator']['factor']))
 
@@ -61,7 +61,7 @@ assert len(rows) == 23 and rows[-1][0] == 'TOTAL', 'Unexpected Planilla 4 layout
 assert len(project['breakdowns']['jurisdictions']) == 22
 objects = project['breakdowns']['objects']
 assert len(objects) == 8
-sources = {'2026-2': {k: current[k] for k in ['sourceFile','sourceUrl','sha256']}}
+sources = {'2026-3': {k: current[k] for k in ['sourceFile','sourceUrl','sha256']}}
 history = {}
 for year in range(2013, 2026):
     path = f'data/budget/{year}/{year}-4.json'
@@ -119,7 +119,7 @@ for i, obj in enumerate(objects):
     assert sum(a['objects'][i]['project2027'] for a in areas) == obj['value']
 
 output = dict(schemaVersion=1, year=2027, status='project', universe=project['universe'],
-              source=project['source'], referencePeriod='2026-2', deflator=comparison['deflator'],
+              source=project['source'], referencePeriod='2026-3', deflator=comparison['deflator'],
               coverage=dict(areas2027=len(areas), units2026=len(unit_reports), units2027=0,
                             missing='Apertura completa del Proyecto 2027 por unidad ejecutora y programa; no está en las planillas agregadas del PDF aportado.'),
               historyMethod=dict(firstYear=2013, lastYear=2025, metric='Gasto devengado anual',

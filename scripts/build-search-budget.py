@@ -11,7 +11,7 @@ import openpyxl
 arg=argparse.ArgumentParser(description=__doc__);arg.add_argument('--execution-2026',type=Path,required=True);args=arg.parse_args()
 read=lambda p:json.loads(Path(p).read_text(encoding='utf8'))
 norm=lambda s:re.sub('[^a-z0-9]+',' ',unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().lower()).strip()
-reports=read('data/budget/2027/area-reports.json');snapshot=read('data/budget/2026/2026-2.json');details={a['code']:read(a['detailFile']) for a in reports['areas']}
+reports=read('data/budget/2027/area-reports.json');snapshot=read('data/budget/2026/detail-2026-3.json');details={a['code']:read(a['detailFile']) for a in reports['areas']}
 assert hashlib.sha256(args.execution_2026.read_bytes()).hexdigest()==snapshot['sha256']
 baseprograms={};principals={};fields=['initial2026','current2026','executed2026']
 def principal(inc,name):
@@ -22,7 +22,7 @@ it=iter(sheet.values);columns={v:i for i,v in enumerate(next(it))}
 for rownum,row in enumerate(it,2):
  if not row[columns['Jur']] or not str(int(row[columns['Eco']])).startswith(('21','22')):continue
  codes=[str(int(row[columns[k]] or 0)) for k in ['Jur','Sjur','Ent','UE','Prog']];key='-'.join(codes);inc=str(int(row[columns['Inciso']]));name=str(row[columns['Desc_Ppal']])
- values={f:Decimal(str(row[columns[c]] or 0)) for f,c in zip(fields,['Sanción','Vigente_Trim2_CONT','Devengado_Trim2_CONT'])}
+ values={f:Decimal(str(row[columns[c]] or 0)) for f,c in zip(fields,['Sanción','Vigente','Devengado'])}
  p=baseprograms.setdefault(key,{'id':key,'codes':codes,'name':row[columns['Desc_Prog']],'unitName':row[columns['Desc_UE']],'areaName':row[columns['Desc_Jur']],**{f:Decimal(0) for f in fields},'firstRow':rownum,'lastRow':rownum})
  for f in fields:p[f]+=values[f]
  p['lastRow']=rownum
@@ -80,7 +80,7 @@ Path('data/budget/2027/search-index.json').write_bytes((json.dumps(out,ensure_as
 Path('data/budget/2027/principals.json').write_bytes((json.dumps({'schemaVersion':1,'source2026':out['source2026'],'sources2027':out['sources2027'],'rows':list(principals.values())},ensure_ascii=False,separators=(',',':'))+'\n').encode())
 catalog=read('data/index.json')
 for id,file,label in [('search-index-2027','search-index','Buscador integrado 2026–2027'),('principals-2027','principals','Partidas principales de gastos 2026–2027')]:
- catalog['datasets']=[d for d in catalog['datasets'] if d['id']!=id];path=f'data/budget/2027/{file}.json';catalog['datasets'].append({'id':id,'name':label,'path':path,'period':'2026-2027','lastUpdate':'2026-10-13','source':'Ejecución oficial 2026 y documentos jurisdiccionales 2027; referencias en cada registro.','type':'derived','description':label,'files':[path]})
+ catalog['datasets']=[d for d in catalog['datasets'] if d['id']!=id];path=f'data/budget/2027/{file}.json';catalog['datasets'].append({'id':id,'name':label,'path':path,'period':'2026-2027','lastUpdate':'2026-11-30','source':'Ejecución oficial 2026 y documentos jurisdiccionales 2027; referencias en cada registro.','type':'derived','description':label,'files':[path]})
 Path('data/index.json').write_bytes((json.dumps(catalog,ensure_ascii=False,indent=2)+'\n').encode())
 print('Entries',dict((k,sum(e['kind']==k for e in entries)) for k in ['area','unit','program','principal']))
 print('Advertising',[(r['name'],r['project2027'],len(r['programs'])) for r in principals.values() if 'publicidad' in norm(r['name'])])

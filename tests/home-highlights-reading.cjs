@@ -8,7 +8,7 @@ module.exports=async({page,base})=>{
  for(const theme of ['light','dark'])for(const width of [1440,375]){
   await page.setViewportSize({width,height:900});await page.goto(base+'#inicio');await ready();await page.evaluate(t=>{CabaTheme.set(t);Object.assign(state.config.flags,{homeProjectHero:true,homeOwnTaxes:true,homeEditorialHighlights:true});return render();},theme);await ready();await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('main h1').count(),1);assert.equal(await page.locator('[data-highlight-card]').count(),4);assert.equal(await page.locator('.citizen-home').count(),1);assert.equal(await page.locator('#home-title,.project-hero>.intro-copy,.project-hero>.eyebrow').count(),0);assert.equal(await page.locator('.home-site-name').innerText(),'Gasto Público de CABA');
-  const growth=normal(await page.locator('[data-highlight-card="1"] li').nth(2).innerText());assert.match(growth,/FRENTE A 2025\s+▲8,3% real$/);assert(!growth.includes('inversión'));
+  const growth=normal(await page.locator('[data-highlight-card="1"] li').nth(2).innerText());assert.match(growth,/FRENTE A 2025\s+▲8,5% real$/);assert(!growth.includes('inversión'));
   assert.match(normal(await page.locator('[data-highlight-card="1"]').innerText()),/GASTO CORRIENTE POR PORTEÑO\s+\$6,1 millones al año/);
   const third=normal(await page.locator('[data-highlight-card="3"]').innerText());assert.match(third,/ELECCIONES PASO.*\s+≈ \$28.765 millones · estimado/);assert(!third.includes('ahorro estimado'));assert(third.includes('$305.784 millones'));
   assert.match(normal(await page.locator('[data-highlight-card="4"]').innerText()),/\$1,76 billones/);

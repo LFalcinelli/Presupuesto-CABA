@@ -102,5 +102,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     assert bool(args.sources) != args.reprice, 'Usar --sources DIR o --reprice.'
     result = reprice(args.output) if args.reprice else build(args.sources)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    args.output.write_bytes((json.dumps(result, ensure_ascii=False, indent=2)+'\n').encode('utf-8'))
     print(json.dumps({key:result[key] for key in ['link','quarterlyControl','assumptions']},ensure_ascii=False))

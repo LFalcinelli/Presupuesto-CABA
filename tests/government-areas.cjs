@@ -1,12 +1,12 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const read=p=>JSON.parse(fs.readFileSync(path.resolve(__dirname,'..',p),'utf8'));
-const reports=read('data/budget/2027/area-reports.json'),detail=read('data/budget/2027/areas/31.json'),snapshot=read('data/budget/2026/2026-2.json'),padron=read('data/government/government-directory.json');
+const reports=read('data/budget/2027/area-reports.json'),detail=read('data/budget/2027/areas/31.json'),snapshot=read('data/budget/2026/detail-2026-3.json'),padron=read('data/government/government-directory.json');
 const close=(a,b,label)=>assert(Math.abs(a-b)<1,label);
-assert.equal(detail.stages.project2027,1977474831688);assert.equal(detail.stages.initial2026,1595513484537);assert.equal(detail.stages.current2026,1861607510357);close(detail.stages.executed2026,458798039587.01);
+assert.equal(detail.stages.project2027,1977474831688);assert.equal(detail.stages.initial2026,1595513484537);assert.equal(detail.stages.current2026,1857599847436);close(detail.stages.executed2026,776690352278.89);
 assert.equal(detail.units.length,13);assert.equal(detail.programs.length,27);assert.equal(detail.positions.value,911);assert.equal(detail.positions.pdfPage,15);assert(detail.positions.exclusions.includes('Autoridades')||detail.positions.exclusions.includes('autoridades'));
 assert.equal(detail.sources['2027'].sha256,'b672ab5e69430e682a6fef4bfa0f5ac380417f26e203df1f93a0c8613f96510c');
 assert.equal(detail.sources['2026'].sha256,'ad5abe23c0bf0a663dc3e51291b1d3f82c00c529bffe71edfa86c047c4cde90f');
-assert.equal(detail.deflator.factor,1.213);assert.equal(detail.originalEqualsApproved,true);
+assert.equal(detail.deflator.factor,1.211);assert.equal(detail.originalEqualsApproved,true);
 close(detail.units.reduce((s,r)=>s+r.project2027,0),detail.stages.project2027);
 close(detail.programs.reduce((s,r)=>s+r.project2027,0),detail.stages.project2027);
 close(detail.financing.reduce((s,r)=>s+r.value,0),detail.stages.project2027);
@@ -43,7 +43,7 @@ assert.equal(detail.readings,undefined);assert(!detail.changes.some(c=>['created
 assert(!/\b[A-Z]:[\\/]|Users[\\/]|Downloads[\\/]/i.test(JSON.stringify(detail)),'No local working paths');
 const baselines=new Set();let unitCount=0,programCount=0;
 for(const a of reports.areas){
- const d=read(a.detailFile);assert.equal(d.deflator.factor,1.213);assert.equal(d.validation.status,'reconciled');
+ const d=read(a.detailFile);assert.equal(d.deflator.factor,1.211);assert.equal(d.validation.status,'reconciled');
  close(d.stages.project2027,a.project2027);close(d.units.reduce((s,u)=>s+u.project2027,0),a.project2027);close(d.programs.reduce((s,p)=>s+p.project2027,0),a.project2027);close(d.financing.reduce((s,p)=>s+p.value,0),a.project2027);
  unitCount+=d.units.length;programCount+=d.programs.length;
  for(const p of d.programs){
@@ -57,10 +57,10 @@ for(const a of reports.areas){
  }
  for(const base of ['initial2026','current2026']){
   const field=base==='initial2026'?'s':'v',matchedKeys=new Set(d.programs.flatMap(p=>p.baselineKeys));
-  const pendingProjects=d.programs.filter(p=>p.comparisonStatus==='pending').reduce((s,p)=>s+p.project2027/1.213,0);
+  const pendingProjects=d.programs.filter(p=>p.comparisonStatus==='pending').reduce((s,p)=>s+p.project2027/1.211,0);
   const unmatchedLocal=snapshot.rows.filter(r=>r.fiscal&&r.codes[1]===a.code&&!matchedKeys.has(r.codes.slice(1,6).join('-'))).reduce((s,r)=>s+r[field],0);
   const incomingScope=snapshot.rows.filter(r=>r.fiscal&&r.codes[1]!==a.code&&matchedKeys.has(r.codes.slice(1,6).join('-'))).reduce((s,r)=>s+r[field],0);
-  const total=d.stages.project2027/1.213-d.stages[base],matched=d.programs.filter(p=>p[base]!==null).reduce((s,p)=>s+p.project2027/1.213-p[base],0),pending=pendingProjects-unmatchedLocal+incomingScope;
+  const total=d.stages.project2027/1.211-d.stages[base],matched=d.programs.filter(p=>p[base]!==null).reduce((s,p)=>s+p.project2027/1.211-p[base],0),pending=pendingProjects-unmatchedLocal+incomingScope;
   close(total,matched+pending,'Delta reconciliation '+a.code+' '+base);
  }
  for(const o of a.objects)close(d.programs.reduce((s,p)=>s+p.objects.find(r=>r.code===o.code).project2027,0),o.project2027);
@@ -73,5 +73,5 @@ assert.equal(read('data/budget/2027/areas/99.json').excludedFinancialPrograms[0]
 assert.equal(detail.programs.find(p=>p.code==='40').economic.transferUnspecified,933485925130);
 assert.equal(detail.programs.find(p=>p.code==='39').economic.transferCapital,0);
 assert.equal(detail.programs.find(p=>p.code==='39').economic.transferCurrent,328217047247);
-assert.deepEqual(reports.areas.filter(a=>Math.abs(a.current2026/a.initial2026-1)>.25).map(a=>a.code),['21','24','35','75']);
+assert.deepEqual(reports.areas.filter(a=>Math.abs(a.current2026/a.initial2026-1)>.25).map(a=>a.code),['21','24','35','50','60','75']);
 console.log('Áreas: 22 jurisdicciones, 339 unidades y 499 programas conciliados; principales, financiación, bases, pendientes y padrón verificados.');

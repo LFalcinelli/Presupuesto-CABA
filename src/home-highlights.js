@@ -12,7 +12,7 @@ ensureViewData=async function(view,period){
 };
 function highlightAmount(v,{millions=false}={}){return '$'+fmt(v/(millions||Math.abs(v)<1e12?1e6:1e12),millions||Math.abs(v)<1e12?0:2)+(millions||Math.abs(v)<1e12?' millones':' billones');}
 function highlightGrowth(c){return fmt(c.realGrowth2025,1);}
-function highlightRows(c){if(c.id===1)return [['GASTO CORRIENTE SIN INTERESES 2027',c.display],['GASTO CORRIENTE POR PORTEÑO','$'+fmt(c.perCapita/1e6,1)+' millones al año'],['FRENTE A 2025','▲'+highlightGrowth(c)+'% real']];if(c.id===2)return [['2025 · DÉFICIT','−'+highlightAmount(Math.abs(c.annual2025.financialResult))],['ENERO–SEPTIEMBRE 2026 · SUPERÁVIT','+'+highlightAmount(c.advance2026.financialResult)],['2027 · SALDO PREVISTO','+'+highlightAmount(c.financialResult2027)+' ($'+fmt(c.financialResult2027/c.expense2027*100000,0)+' de cada $100.000)'],['2027 · BONOS PARA PROVEEDORES','Hasta '+highlightAmount(c.providers.amount)+' · proyecto separado']];return c.groups.map(g=>[g.label,g.id==='paso'?'≈ '+g.display+' · estimado':g.display]);}
+function highlightRows(c){if(c.id===1)return [['GASTO CORRIENTE SIN INTERESES 2027',c.display],['GASTO CORRIENTE POR PORTEÑO','$'+fmt(c.perCapita/1e6,1)+' millones al año'],['FRENTE A 2025','▲'+highlightGrowth(c)+'% real']];if(c.id===2)return [['2025 · DÉFICIT','−'+highlightAmount(Math.abs(c.annual2025.financialResult))],['ENERO–SEPTIEMBRE 2026 · SUPERÁVIT','+'+highlightAmount(c.advance2026.financialResult)],['2027 · SALDO PREVISTO','+'+highlightAmount(c.financialResult2027)+' ($'+fmt(c.financialResult2027/c.expense2027*100000,0)+' de cada $100.000)'],['2027 · BONOS PARA PROVEEDORES','Hasta '+highlightAmount(c.providers.amount)+' · Ley 7008']];return c.groups.map(g=>[g.label,g.id==='paso'?'≈ '+g.display+' · estimado':g.display]);}
 const highlightRowIcons={1:['coins','users','trending-up'],2:['trending-down','hourglass','coins','file-text'],3:['megaphone','ticket','vote'],4:['users','house','leaf']};
 const verifiedHighlightRows=highlightRows;
 highlightRows=function(c){
@@ -33,12 +33,33 @@ projectLanding=function(){
  const t=document.createElement('template');
  t.innerHTML=highlightsLanding();
  const hero=t.content.querySelector('.project-hero');
- hero.removeAttribute('aria-labelledby');
- for(const node of hero.querySelectorAll(':scope>.eyebrow,:scope>#home-title,:scope>.intro-copy'))node.remove();
- if(state.config.flags.homeEditorialHighlights)return homeHighlightsMarkup()+t.innerHTML;
- const map=t.content.querySelector('.fm-heading');
- map?.insertAdjacentHTML('beforebegin','<div class="home-project-jump"><p>Propuesta del Ejecutivo · pendiente de aprobación</p><a href="#proyecto-2027?vista=summary">Explorá el Proyecto 2027 →</a></div>');
- return homeExecutionMarkup()+t.innerHTML;
+ hero.querySelector('.intro-copy').remove();
+ const editorial=state.config.flags.homeEditorialHighlights;
+ const showProject=state.config.flags.homeProjectHero&&!editorial;
+ if(editorial||!showProject){
+  hero.removeAttribute('aria-labelledby');
+  for(const node of hero.querySelectorAll(':scope>.eyebrow,:scope>#home-title'))node.remove();
+ }
+ if(editorial)return homeHighlightsMarkup()+t.innerHTML;
+ const fiscalMap=t.content.querySelector('.fiscal-map');
+ if(showProject){
+  const data=state.homeExecution.spending2027;
+  hero.querySelector('#home-title').textContent='Proyecto de Presupuesto 2027';
+  hero.querySelector('.eyebrow').textContent=state.content.home.hero.title;
+  const request=hero.querySelector('.hero-request');
+  request.querySelector(':scope>.eyebrow').textContent='PENDIENTE DE APROBACIÓN';
+  request.querySelector(':scope>p:not(.eyebrow)').textContent='Gasto total que propone el Ejecutivo.';
+  request.querySelector('.hero-actions').outerHTML='<div class="hero-actions home-project-jump"><a class="primary-btn" href="#proyecto-2027?vista=summary">Explorá el Proyecto 2027 →</a></div>';
+  hero.insertAdjacentHTML('beforeend',`<a class="home-latest-cut" href="${quarterLink('summary')}"><span>Último dato publicado</span> Ejecución a septiembre de 2026 →</a>
+  <ul class="home-project-facts">
+   <li><a href="#evolucion?serie=currentPrimary">${data.hasRecord?'Récord de gasto corriente sin intereses':'Gasto corriente sin intereses'} →</a><p><strong>${short(data.amount)}</strong> propuestos · ${signedPct(data.versus2025)} real frente a 2025${data.hasRecord?`, el más alto de la serie desde ${data.recordSince}`:''}.</p></li>
+   <li><a href="#proyecto-2027?vista=summary&pieza=changes">Cómo cambia el gasto →</a><p><strong>${signedPct(data.totalChange)} real</strong> en total y <strong>${signedPct(data.capitalChange)} real</strong> en gasto de capital frente al ampliado a septiembre de 2026.</p></li>
+  </ul>`);
+ }else{
+  fiscalMap?.querySelector('.fm-heading')?.insertAdjacentHTML('beforebegin','<div class="home-project-jump"><p>Propuesta del Ejecutivo · pendiente de aprobación</p><a href="#proyecto-2027?vista=summary">Explorá el Proyecto 2027 →</a></div>');
+ }
+ fiscalMap?.insertAdjacentHTML('afterend',homeExecutionMarkup(showProject));
+ return t.innerHTML;
 };
 function highlightComponent(c){return `<li><div><a data-highlight-exit href="${E(c.link)}">${E(budgetDepthDisplayName(c.name))} ↗</a>${c.areaName?`<small>${E(budgetDepthDisplayName(c.areaName))}</small>`:''}</div><div class="highlight-component-amount"><strong title="${E(money(c.amount))}">${highlightAmount(c.amount)}</strong></div><p>${Number.isFinite(c.realVariationInitial)?`${signedPct(c.realVariationInitial)} real frente al votado 2026.`:E(c.comparisonNote||'Estimación propia; no se calcula una variación.')} ${c.removedAdvertising?`Se descontaron ${highlightAmount(c.removedAdvertising)} de publicidad ya incluida.`:''}</p><small class="highlight-source">${E(c.source||'Proyecto 2027')}${c.pages?.length?' · PDF p. '+c.pages.join(', '):''}</small>${c.allocations?`<details><summary>Los ${c.allocations.length} programas con publicidad</summary><ul class="highlight-allocations">${c.allocations.map(a=>`<li><span>${E(budgetDepthDisplayName(a.name))} · ${E(budgetDepthDisplayName(a.areaName))}</span><b title="${E(money(a.amount))}">${highlightAmount(a.amount)}</b><small>${E(a.source)} · PDF p. ${a.pages.join(', ')}</small></li>`).join('')}</ul></details>`:''}</li>`;}
 function highlightGroup(g){return `<section class="highlight-group" id="highlight-group-${g.id}" data-highlight-group="${g.id}" data-amount="${g.amount}"><h3>${E(g.label)} <strong title="${E(money(g.amount))}">${E(g.display)}</strong></h3>${g.id==='support'?`<p>Administración central y unidades adicionales, por área.</p><ul class="highlight-area-totals">${g.byArea.map(a=>`<li><a data-highlight-exit href="#proyecto-2027?vista=areas&area=${a.code}&base=current">${E(budgetDepthDisplayName(a.name))} ↗</a><strong title="${E(money(a.amount))}">${highlightAmount(a.amount)}</strong></li>`).join('')}</ul><details><summary>Programas incluidos y páginas de origen</summary><ul class="highlight-components">${g.components.map(highlightComponent).join('')}</ul></details>`:`<ul class="highlight-components">${g.components.map(highlightComponent).join('')}</ul>`}${g.estimate?`<div class="highlight-estimate"><h4>Cómo se estimó</h4><p><b>35% × ${highlightAmount(g.estimate.netElectoralTotal)} = ${highlightAmount(g.amount)}.</b></p><ul class="highlight-components">${g.estimate.components.map(highlightComponent).join('')}</ul><p>${E(g.estimate.assumption)}</p></div>`:''}<p class="highlight-method"><b>Cómo se sumó.</b> ${E(g.method)}${g.calculation?` ${highlightAmount(g.calculation.allCentralAndCommon)} − ${highlightAmount(g.calculation.excludedTotal)} + ${highlightAmount(g.calculation.additionalTotal)} = ${highlightAmount(g.amount)}.`:''}</p></section>`;}
@@ -69,7 +90,7 @@ function highlightBody(c){
   {name:'2025 · Déficit al cierre',negative:true,amount:Math.abs(c.annual2025.financialResult),link:'#explorar?periodo=2025-4',icon:'trending-down',note:'Déficit antes de intereses: −'+highlightAmount(Math.abs(c.annual2025.primaryResult))+'.'},
   {name:'Enero–septiembre 2026 · Superávit',amount:c.advance2026.financialResult,link:'#explorar?periodo=2026-3',icon:'hourglass',note:fmt(c.advance2026.financialRatio,1)+'% de los ingresos, frente a '+fmt(c.advance2026.previousFinancialRatio,1)+'% en 2025.'},
   {name:'2027 · Saldo financiero previsto',amount:c.financialResult2027,link:'#proyecto-2027?vista=summary',icon:'coins'},
-  {name:'Bonos para proveedores · Proyecto separado',upTo:true,amount:c.providers.amount,link:'#proyecto-2027?vista=summary&pieza=providers',icon:'file-text'}
+  {name:'Bonos para proveedores · Ley 7008',upTo:true,amount:c.providers.amount,link:'#proyecto-2027?vista=summary&pieza=providers',icon:'file-text'}
  ];list=`<ul class="highlight-components highlight-compact-list highlight-period-list">${rows.map(r=>highlightListRow(r,r.icon,true)).join('')}</ul><section class="highlight-scenarios"><h3>Escenarios estimados del sitio</h3><p>2026: ≈ −${highlightAmount(Math.abs(scenarios.closing2026.result))}. Si el último trimestre repite el saldo de 2025, ajustado por el crecimiento de ingresos. No hay proyección oficial de cierre 2026.</p><p>2027: ≈ −${highlightAmount(Math.abs(scenarios.spending2027.result))}. Si se repite el desvío de gasto 2025 y los ingresos del proyecto no cambian. No es un resultado asegurado.</p><p>Belgrano Sur: hasta US$ ${fmt(c.belgrano.amount/1e6)} millones; proyecto separado, sin sumarlo al gasto 2027.</p></section>`;}
 
  else list=c.groups.slice().sort((a,b)=>b.amount-a.amount).map(g=>highlightCompactGroup(g,c)).join('');
