@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-11-30 · Proyecto 2027 y detalle a septiembre
+
+- Inicio presenta el proyecto y sus principales cambios antes del mapa fiscal. El aviso de actualización lleva al Avance 2026, cuyos gráficos quedan debajo del mapa en Inicio.
+- Se incorpora el detalle oficial a septiembre en las 22 jurisdicciones, programas, partidas principales, buscador e intereses. Avance incorpora dos composiciones de julio–septiembre.
+- Evolución y las comparaciones del Proyecto 2027 usan el supuesto de inflación promedio anual de 21,1%. Se actualizan las lecturas derivadas.
+
 ## 2026-11-27 · Ejecución a septiembre 2026
 
 - Resumen, Gastos e Ingresos muestran composiciones con rectángulos seleccionables. Se puede abrir una categoría para seguir su jerarquía o consultar importes, comparaciones y fuentes.

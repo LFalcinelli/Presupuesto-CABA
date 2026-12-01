@@ -11,6 +11,11 @@ module.exports=async({page,base})=>{
   await page.locator('#reading-detail-dialog[open]').waitFor();
   assert.match(await page.locator('#reading-detail-body').innerText(),/Ampliado al 30\/09|Crédito anual vigente/);
   await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.quarter-pulse .rect-treemap').count(),2);
+  await page.locator('.quarter-pulse article').first().locator('.treemap-tile').first().click();
+  await page.locator('#reading-detail-dialog[open]').waitFor();
+  assert.match(await page.locator('#reading-detail-body').innerText(),/Ingresos Brutos/);
+  await page.keyboard.press('Escape');
   assert.deepEqual(await auditTheme(page),{text:[],surfaces:[]});
   assert(await page.locator('.tabs [data-view="income"]').evaluate(n=>{
    const tab=n.getBoundingClientRect(),list=n.parentElement.getBoundingClientRect();
@@ -46,7 +51,7 @@ module.exports=async({page,base})=>{
   await go('#metodologia?seccion=avance-2026');assert.match(await page.locator('main').innerText(),/Expediente legislativo 3561\/2026/);
   await go('#proyecto-2027?vista=areas&area=40&base=current');
   assert.match(await page.locator('.gov-kpis').innerText(),/septiembre/);
-  assert.match(await page.locator('#gov-readings').innerText(),/junio/);
+  assert.match(await page.locator('#gov-readings').innerText(),/septiembre/);
  }
  console.log('3T 2026: navegación, aperturas, fechas y contraste verificados en móvil/escritorio y ambos temas.');
 };

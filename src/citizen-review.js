@@ -8,7 +8,6 @@ explorerShell=function(){reviewExplorerShell();citizenGlossaryMarkup(document.qu
 ensureViewData=async function(view,period){
  await reviewLoad(view,period);
  if(['landing','search'].includes(view))state.projectStages=await dataFile('stages-2027');
- if(view==='project')state.reviewBudget=await dataFile('2026-2'); // Exact interest code, still verified at June.
 };
 const reviewReadRoute=readRoute,reviewSyncRoute=syncRoute;
 readRoute=function(){
@@ -52,8 +51,8 @@ const reviewKeyReadings=projectKeyReadings;
 projectKeyReadings=function(){
  const t=document.createElement('template');t.innerHTML=reviewKeyReadings();const card=t.content.querySelector('article'),r=reviewComparisonRows('purposes').find(r=>/deuda/i.test(r.name));
  card.querySelector('h3').innerHTML=`${variationLabel((r.b/r.a-1)*100)} frente al ${state.projectBase==='current'?'ampliado':'votado'} 2026`;
- const absorbed=state.project.summary.interest.value/state.project.summary.primaryResult.value*100,interestBase=state.reviewBudget.rows.filter(r=>r.fiscal&&r.codes.at(-1)==='21410000').reduce((sum,r)=>sum+r[state.projectBase==='current'?'v':'s'],0),interestChange=(state.project.summary.interest.value/state.projectComparison.deflator.factor/interestBase-1)*100;
- card.querySelector('p:not(.eyebrow)').innerHTML=`Intereses de la deuda${state.projectBase!=='current'?`: <b>${signedPct(interestChange)} real frente al votado 2026</b>.` : '.'} Absorberían el <b data-precise-share="${absorbed}">${fmt(absorbed,1)}%</b> del saldo primario.`;
+ const absorbed=state.project.summary.interest.value/state.project.summary.primaryResult.value*100,interestBase=quarterData().interest[state.projectBase==='current'?'v':'s'],interestChange=(state.project.summary.interest.value/state.projectComparison.deflator.factor/interestBase-1)*100;
+ card.querySelector('p:not(.eyebrow)').innerHTML=`Intereses de la deuda: <b>${signedPct(interestChange)} real frente al ${state.projectBase==='current'?'ampliado a septiembre':'votado'} 2026</b>. Absorberían el <b data-precise-share="${absorbed}">${fmt(absorbed,1)}%</b> del saldo primario.`;
  return t.innerHTML;
 };
 function scenarioPercent(v){return `<span data-scenario-pct="${v}">${signedPct(v)}</span>`;}
@@ -146,7 +145,7 @@ Site.markupPasses.push(function citizenReviewPass(t,view){
  for(const node of t.content.querySelectorAll('[data-scenario-pct]')){const v=Number(node.dataset.scenarioPct);node.textContent=(v<0?'−':v>0?'+':'')+fmt(Math.abs(v),1)+'%';}
  for(const node of t.content.querySelectorAll('[data-precise-share]'))node.textContent=fmt(Number(node.dataset.preciseShare),1)+'%';
  if(['landing','search'].includes(view)){
-  const c=t.content.querySelector('.hero-current');c.innerHTML=`<p>Presupuesto 2026</p><strong><span class="review-budget-stage">Votado $ ${formatBillions(state.projectStages.totals.initial,1)} billones</span><span class="review-budget-stage">Ampliado a septiembre $ ${formatBillions(state.projectStages.totals.current,1)} billones</span></strong><button class="text-link" data-view="home" data-snapshot="2026-2">Ver el presupuesto 2026 ↗</button>`;
+  const c=t.content.querySelector('.hero-current');c.innerHTML=`<p>Presupuesto 2026</p><strong><span class="review-budget-stage">Votado $ ${formatBillions(state.projectStages.totals.initial,1)} billones</span><span class="review-budget-stage">Ampliado a septiembre $ ${formatBillions(state.projectStages.totals.current,1)} billones</span></strong><button class="text-link" data-view="home" data-snapshot="2026-3">Ver el presupuesto 2026 ↗</button>`;
   const exact=t.content.querySelector('.hero-exact-value');if(exact){const d=document.createElement('details');d.className='review-exact';d.innerHTML='<summary>Importe exacto</summary>';exact.replaceWith(d);d.append(exact);}
   const per=t.content.querySelector('.hero-person strong');if(per)per.textContent='≈ $ '+fmt(state.project.summary.perCapita.value/1e6,1)+' millones';
   t.content.querySelector('.hero-person small').textContent='Presupuesto anual dividido por habitantes';

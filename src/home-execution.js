@@ -106,13 +106,13 @@ function homeExecutionSources(data) {
  </details>`;
 }
 
-function homeExecutionMarkup() {
+function homeExecutionMarkup(belowProject) {
  const data = state.homeExecution;
  const cut = data.quarter;
  return `<section class="home-execution" aria-labelledby="home-execution-title">
   <div class="home-execution-intro">
-   <p class="home-execution-site">${E(state.content.home.hero.title)}</p>
-   <h1 id="home-execution-title" tabindex="-1">Las cuentas de la Ciudad a septiembre</h1>
+   <p class="home-execution-site">${belowProject?'AVANCE 2026':E(state.content.home.hero.title)}</p>
+   <${belowProject?'h2':'h1'} id="home-execution-title" tabindex="-1">Las cuentas de la Ciudad a septiembre</${belowProject?'h2':'h1'}>
    <p>De enero a septiembre de ${data.year}, la Ciudad tuvo superávit: ingresó más de lo que gastó.</p>
    <a class="primary-btn" href="${quarterLink('summary')}">Explorá la ejecución 2026 →</a>
   </div>

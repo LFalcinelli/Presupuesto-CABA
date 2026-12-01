@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-17",
+  "updated": "2026-11-30",
   "metric": "PBG de CABA a precios básicos, pesos corrientes",
   "unit": "pesos",
   "numerator": "execution-history.series.currentPrimary.rows[].nominal (referencia; no duplicado)",
@@ -79,11 +79,11 @@
     "priceIndexAnnual": {
       "2025": 1896.3691666666666,
       "2026": 2508.8964075,
-      "2027": 3043.2913422975003
+      "2027": 3038.2735494825
     },
     "priceAssumptions": {
       "2026": 0.323,
-      "2027": 0.213
+      "2027": 0.211
     },
     "realGrowth2026Source": {
       "source": {
@@ -508,7 +508,7 @@
     },
     {
       "year": 2027,
-      "pbgNominal": 239373735486141.6,
+      "pbgNominal": 238979054965966.62,
       "status": "estimado",
       "source": {
         "page": "https://www.bcra.gob.ar/publicaciones/relevamiento-de-expectativas-de-mercado-rem-septiembre-de-2026/",

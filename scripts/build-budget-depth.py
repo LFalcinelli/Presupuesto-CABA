@@ -52,7 +52,7 @@ structure.append({'year':2027,'kind':'project','jurisdictions':len(details),'uni
   'source':{'dataset':'data/budget/2027/area-reports.json','documents':'22 documentos jurisdiccionales 2027; archivos y páginas en cada ficha'}})
 
 # Principal-level current/voted cells come from the original official execution workbook.
-snapshot=snapshots['2026-2'];assert hashlib.sha256(args.execution_2026.read_bytes()).hexdigest()==snapshot['sha256'],'Execution source hash differs'
+snapshot=read('data/budget/2026/detail-2026-3.json');assert hashlib.sha256(args.execution_2026.read_bytes()).hexdigest()==snapshot['sha256'],'Execution source hash differs'
 sheet=openpyxl.load_workbook(args.execution_2026,read_only=True,data_only=True)[snapshot['sourceSheet']]
 iterator=iter(sheet.values);headers=next(iterator);cols={name:i for i,name in enumerate(headers)}
 baseline=defaultdict(lambda:{'initial2026':Decimal(0),'current2026':Decimal(0),'areas':defaultdict(lambda:{'initial2026':Decimal(0),'current2026':Decimal(0)})})
@@ -64,7 +64,7 @@ for n,row in enumerate(iterator,2):
     if not eco.startswith(('21','22')):continue
     if str(int(row[cols['Inciso']]))!='3':continue
     name=norm(str(row[cols['Desc_Ppal']]));area=str(int(row[cols['Jur']]))
-    for field,column in [('initial2026','Sanción'),('current2026','Vigente_Trim2_CONT')]:
+    for field,column in [('initial2026','Sanción'),('current2026','Vigente')]:
         value=Decimal(str(row[cols[column]] or 0));baseline[name][field]+=value;baseline[name]['areas'][area][field]+=value;services2026[field]+=value
 for field in services2026:
     expected=sum(Decimal(str(o[field])) for a in reports['areas'] for o in a['objects'] if o['code']=='3')
@@ -126,9 +126,9 @@ for year in range(2013,2026):
     column=year-1995+2;income=float(fiscal_sheet.cell(3,column).value)*1e6;interest=float(fiscal_sheet.cell(27,column).value)*1e6
     debt.append({'year':year,'kind':'executed','interest':interest,'currentIncome':income,'pct':interest/income*100,
      'source':{'file':'serie-aif-idecba.xlsx','sheet':'SP_Fi_AX01','interestCell':fiscal_sheet.cell(27,column).coordinate,'incomeCell':fiscal_sheet.cell(3,column).coordinate}})
-income26=read('data/revenue/income-2026-2.json');current_income26=sum(r['v'] for r in income26['rows'] if r['codes']==['1'])
+income26=read('data/revenue/income-2026-3.json');current_income26=sum(r['v'] for r in income26['rows'] if r['codes']==['1'])
 interest26=sum(r['v'] for r in snapshot['rows'] if r['fiscal'] and r['codes'][9]=='21410000')
-debt.append({'year':2026,'kind':'budget','interest':interest26,'currentIncome':current_income26,'pct':interest26/current_income26*100,'source':{'expense':source(snapshot),'interestCode':'21410000','incomeFile':income26['sourceFile'],'incomeCodes':'1','period':'2026-2'}})
+debt.append({'year':2026,'kind':'budget','interest':interest26,'currentIncome':current_income26,'pct':interest26/current_income26*100,'source':{'expense':source(snapshot),'interestCode':'21410000','incomeFile':income26['sourceFile'],'incomeCodes':'1','period':'2026-3'}})
 s=project['summary'];interest=s['interest']['value'];income=s['currentRevenue']['value']
 debt.append({'year':2027,'kind':'project','interest':interest,'currentIncome':income,'pct':interest/income*100,'source':{'file':project['source']['document'],'pdfPage':s['interest']['pdfPage'],'table':s['interest']['reference']}})
 assert abs(debt[-3]['interest']-read('data/fiscal-results/caif.json')['periods']['2025-4']['interest'])<1
@@ -143,19 +143,19 @@ if args.budget_pdf:
     assert abs(total-direct-indirect)<=Decimal(150000)
     assert '2026' in text and 'Prov.' in text
     stock={'date':'2026-09-30','status':'provisional','value':float(total),'direct':float(direct),'indirectAUSA':float(indirect),'unit':'USD','conversion':'Dólares estadounidenses al tipo de cambio del cierre del período; no se recalcula a pesos.','roundingDifference':float(total-direct-indirect),'source':{'file':project['source']['document'],'sha256':project['source']['fileSha256'],'pdfPage':68,'printedPage':57,'table':'Cuadro 2.7'}}
-output={'schemaVersion' :1,'updated':'2026-10-12','fiscalScope':'Gastos fiscales; sin aplicaciones financieras ni partidas figurativas.',
+output={'schemaVersion' :1,'updated':'2026-11-30','fiscalScope':'Gastos fiscales; sin aplicaciones financieras ni partidas figurativas.',
  'execution':{'annual2025':annual,'semesters':semesters,'sources':{p:source(snapshots[p]) for p in ['2025-4','2025-2','2026-2']},'totals2025':snapshots['2025-4']['fiscalTotals'],'semesterFactors':factors},
  'structure':{'rows':structure,'note':'Un cambio de código o de nombre puede contar como unidad nueva; mide cantidad de aperturas presupuestarias, no personas.'},
- 'services':{'total':services_total,'initial2026':float(services2026['initial2026']),'current2026':float(services2026['current2026']),'rows':sorted(services_rows,key=lambda r:-r['project2027']),'source2026':source(snapshot),'sourceColumns':['Inciso','Ppal','Desc_Ppal','Eco','Sanción','Vigente_Trim2_CONT'],'factor':reports['deflator']['factor'],'note':'El presupuesto no informa la cantidad de contratos ni de proveedores.'},
+ 'services':{'total':services_total,'initial2026':float(services2026['initial2026']),'current2026':float(services2026['current2026']),'rows':sorted(services_rows,key=lambda r:-r['project2027']),'source2026':source(snapshot),'sourceColumns':['Inciso','Ppal','Desc_Ppal','Eco','Sanción','Vigente'],'factor':reports['deflator']['factor'],'note':'El presupuesto no informa la cantidad de contratos ni de proveedores.'},
  'transfers':{'total':transfer_total,'types':sorted(transfer_types.values(),key=lambda r:-r['value']),'recipients':sorted(recipients,key=lambda r:-r['value']),'unspecified':sum(d['economic']['transferUnspecified'] for d in details.values()),'note':'Sin desagregación corriente/capital no significa sin receptor: son dos aperturas distintas.'},
- 'debt':{'rows':debt,'stock':stock,'note':'Intereses divididos por ingresos corrientes del mismo año. 2026: autorizado a junio; 2027: proyecto. No incluye las autorizaciones de los proyectos complementarios.'},
+ 'debt':{'rows':debt,'stock':stock,'note':'Intereses divididos por ingresos corrientes del mismo año. 2026: autorizado a septiembre; 2027: proyecto. No incluye las autorizaciones de los proyectos complementarios.'},
  'support':{'total':sum(r['value'] for r in support),'rows':support,'note':'Agrupa los programas que el presupuesto clasifica como de conducción y apoyo. No mide eficiencia ni indica qué gasto es prescindible.'},
  'positions':{'rows':positions,'cityTotal':None,'note':'Cargos de los cuadros presupuestarios: no equivalen al total de empleados ni al padrón de funcionarios. 2026 corresponde al proyecto original. Los cambios de dependencia se identifican y no se comparan como el mismo alcance.'},
  'comparablePerimeter':{'available':False,'rows':[],'reason':'No hay una apertura anual verificada que aísle exclusivamente Policía y Subte en todos los años. Transporte y Seguridad Interior abarcan otros servicios. No se resta la función completa ni se imputan valores.'},
  'pending':['Serie histórica sin Subte ni Policía: falta aislar ambas funciones por año con un perímetro verificado.','Cargos: no se publica total de la Ciudad porque los cuadros disponibles tienen cobertura parcial.','Padrón de funcionarios histórico: no se estima sin cortes oficiales anteriores.']}
-target=ROOT/'data/budget/2027/budget-depth.json';target.write_text(json.dumps(output,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
+target=ROOT/'data/budget/2027/budget-depth.json';target.write_bytes((json.dumps(output,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf8'))
 with target.with_suffix('.csv').open('w',encoding='utf8',newline='') as f:
-    w=csv.writer(f);w.writerow(['section','year','area','concept','value','unit','stage','source','location'])
+    w=csv.writer(f,lineterminator='\n');w.writerow(['section','year','area','concept','value','unit','stage','source','location'])
     for r in annual:
         for key,label in [('s','Votado'),('v','Ampliado al cierre'),('d','Ejecutado')]:w.writerow(['execution',2025,r['name'],label,r[key],'ARS',label,snapshots['2025-4']['sourceFile'],'Jur '+r['code']])
     for r in semesters:

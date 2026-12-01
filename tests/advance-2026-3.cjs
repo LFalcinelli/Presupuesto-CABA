@@ -23,6 +23,17 @@ for(const group of d.groups.jurisdictions){
 assert(d.groups.jurisdictions.find(x=>x.codes[0]==='31').comparisonNote.includes('Infraestructura'));
 close(d.priceComparison.factor,2432.207777777778/1833.611111111111,.000001);
 assert(!('interest' in f)&&!('primaryResult' in f),'the report does not separate interest from code 214');
+const detail=read('data/budget/2026/detail-2026-3.json');
+assert.equal(detail.sourceRows,41063);
+for(const k of ['s','v','d']){
+ close(sum(detail.rows.filter(row=>row.fiscal),k),t[k],.1);
+ close(sum(detail.rows.filter(row=>row.codes[9]==='21410000'),k),d.interest[k],.01);
+}
+const home=read('data/fiscal-results/home-execution.json').spending2027;
+const spending=read('data/history/execution-history.json').series.currentPrimary.rows;
+assert.equal(home.hasRecord,spending.slice(0,-1).every(row=>row.real<spending.at(-1).real));
+assert.equal(home.amount,spending.at(-1).nominal);
+assert.equal(home.totalChange,read('data/budget/2027/comparison-2026.json').totals.realVariationPct);
 const config=read('config/site.json');
 assert.equal(config.defaultPeriod,'2026-3');assert(config.availablePeriods.includes('2026-2'));
 assert.equal(read('data/budget/2026/current.json').budget,t.v);

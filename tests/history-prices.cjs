@@ -4,7 +4,7 @@ const h=read('data/history/execution-history.json'),p=h.priceAdjustment,project=
 const near=(a,b,tolerance=1e-9)=>assert(Math.abs(a-b)<=tolerance,`${a} differs from ${b}`);
 const average=values=>values.reduce((a,b)=>a+b,0)/values.length;
 assert.equal(h.schemaVersion,2);assert.equal(h.rows.length,31);assert.equal(h.series.currentPrimary.rows.length,31);assert.equal(h.series.capital.rows.length,31);
-assert.equal(p.lastObservedMonth,'2026-10');assert.deepEqual(p.assumptions,{'2026':.323,'2027':.213});assert.equal(p.assumptionType,'annualAverage');assert.equal(p.projectedMonthly,undefined);
+assert.equal(p.lastObservedMonth,'2026-10');assert.deepEqual(p.assumptions,{'2026':.323,'2027':.211});assert.equal(p.assumptionType,'annualAverage');assert.equal(p.projectedMonthly,undefined);
 const csv=fs.readFileSync(path.join(root,'data/history/ipcba.csv'),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/).slice(1);
 for(const line of csv){const [month,value]=line.split(',');if(month>='2013-01')assert.equal(p.observedMonthly[month],Number(value));}
 // IPCBA observado hasta octubre de 2026: IDECBA, Informe de resultado 2069 (06/11/2026), cuadro C.1.A.
@@ -24,8 +24,8 @@ for(let y=2007;y<=2012;y++)near(p.annualAverage[y]/p.annualAverage[2013],cifraMe
 near(p.annualAverage[2006]/p.annualAverage[2007],p.inputs.legacyAnnual[2006].index/p.inputs.legacyAnnual[2007].index);
 // Inflación promedio anual fijada por el dueño el 17/11/2026: promedio contra promedio.
 for(let y=2014;y<=2025;y++)near(p.annualAverage[y],average(Array.from({length:12},(_,i)=>p.observedMonthly[`${y}-${String(i+1).padStart(2,'0')}`])),1e-10);
-for(const [year,rate] of [[2014,38.1],[2015,26.5],[2016,41.4],[2017,27.6],[2018,34.0],[2019,51.1],[2020,37.1],[2021,43.1],[2022,70.1],[2023,133.8],[2024,226.1],[2025,46.4],[2026,32.3],[2027,21.3]])near(Math.round((p.annualAverage[year]/p.annualAverage[year-1]-1)*1000)/10,rate,1e-9);
-near(p.annualAverage[2026],p.annualAverage[2025]*1.323,1e-9);near(p.annualAverage[2027],p.annualAverage[2026]*1.213,1e-9);
+for(const [year,rate] of [[2014,38.1],[2015,26.5],[2016,41.4],[2017,27.6],[2018,34.0],[2019,51.1],[2020,37.1],[2021,43.1],[2022,70.1],[2023,133.8],[2024,226.1],[2025,46.4],[2026,32.3],[2027,21.1]])near(Math.round((p.annualAverage[year]/p.annualAverage[year-1]-1)*1000)/10,rate,1e-9);
+near(p.annualAverage[2026],p.annualAverage[2025]*1.323,1e-9);near(p.annualAverage[2027],p.annualAverage[2026]*1.211,1e-9);
 for(const rows of [h.rows,h.series.currentPrimary.rows,h.series.capital.rows])for(const r of rows){
  near(r.factor,p.baseIndex/p.annualAverage[r.year]);near(r.real,r.nominal*r.factor,.01);
  assert.equal(r.priceEstimated,r.year>=2026);assert.equal(r.kind,r.year===1997?'legacy':r.year<=2025?'executed':r.year===2026?'budget':'project');
@@ -34,12 +34,13 @@ const total=y=>h.rows.find(r=>r.year===y),current=y=>h.series.currentPrimary.row
 assert.equal(total(2005).cell,'L28');assert.equal(current(2005).cell,'L9');
 near(total(2005).nominal,5815692930.42,.001);near(total(2025).nominal,13751703241459.578,.01);
 assert.equal(total(2026).nominal,19878243196345);assert.equal(total(2027).nominal,project.summary.fiscalExpense.value);
-assert.equal(current(2026).nominal,15565399800000);assert.equal(current(2026).nominalPrecisionPesos,100000);
+assert.equal(current(2026).nominal,15503263910785);assert.equal(current(2026).nominalPrecisionPesos,1);
 assert.equal(current(2027).nominal,project.summary.currentExpense.value-project.summary.interest.value);
-for(const r of [current(2026),current(2027),total(2027)]){assert(r.source);assert.equal(r.sourceSha256,project.source.fileSha256);assert(r.pdfPage);}
+for(const r of [current(2027),total(2027)]){assert(r.source);assert.equal(r.sourceSha256,project.source.fileSha256);assert(r.pdfPage);}
 for(const [year,billions] of [[2013,15.53],[2017,19.09],[2023,19.18],[2024,17.35],[2025,17.65],[2026,19.29],[2027,19.27]])near(total(year).real/1e12,billions,.05);
 near(current(2023).real/1e12,15.24,.05);near(current(2027).real/1e12,15.34,.05);
-assert(total(2027).real<total(2026).real);assert.equal(h.events[1].label,'2016–2017 · Traspaso de la Policía');
+assert(total(2027).real>total(2026).real);
+assert.equal(current(2026).sourceSha256,read('data/budget/2026/detail-2026-3.json').sha256);assert.equal(h.events[1].label,'2016–2017 · Traspaso de la Policía');
 assert.equal(p.ipcbaSource.sha256,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public/sources/IPCBA-serie-empalmada.xlsx'))).digest('hex'));
 const capital=y=>h.series.capital.rows.find(r=>r.year===y);assert.equal(capital(2005).cell,'L20');assert.equal(capital(2026).nominal,4096434477067);assert.equal(capital(2027).nominal,project.summary.capitalExpense.value);
 const revenue=y=>h.series.revenue.rows.find(r=>r.year===y),income=read('data/revenue/income-2026-3.json');

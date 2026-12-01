@@ -40,7 +40,7 @@ function governmentReadingItems(area,detail){
  const base='current2026',factor=state.areaReports.deflator.factor;
  const curated=state.areaHighlights?.entries.filter(r=>r.area===area.code);
  if(curated?.length)return curated.map(r=>({...r,movements:r.movements||[],comparisonBase:base}));
- const readings=[],source=detail.sources['2027'].file,common='Ampliado al 30/06/2026; proyecto dividido por '+String(factor).replace('.',',')+' para comparar, con inflación promedio anual estimada para 2027.';
+ const readings=[],source=detail.sources['2027'].file,common='Ampliado al 30/09/2026; proyecto dividido por '+String(factor).replace('.',',')+' para comparar, con inflación promedio anual estimada para 2027.';
  const add=(kind,title,text,rows=[],movements=[])=>readings.push({kind,title,text,references:[source,...rows.map(r=>'Programa '+r.id+'; pp. '+r.financialPages.join(', ')+'. '+r.comparisonEvidence),common],movements,comparisonBase:base});
  const name=p=>governmentTitle(p.name).replace(/Subterráneos de Buenos Aires/gi,'Subterráneos de Buenos Aires (SBASE)').replace(/Desarrollos y Proyectos/gi,'Desarrollos y Proyectos (Línea F)');
  const rate=p=>p[base]>0&&['continues','recoded'].includes(p.comparisonStatus)?100*(p.project2027/factor/p[base]-1):null;
@@ -58,11 +58,11 @@ function governmentReadingItems(area,detail){
   add('program',sign===1?'La mayor suba en pesos':'La mayor baja en pesos',`${name(p)} propone ${short(p.project2027)} (${signedPct(p.rate)} real): ${short(Math.abs(p.delta))} ${sign===1?'más':'menos'} en pesos de 2026.`,[p],[{id:p.id,base,delta:p.delta,rate:p.rate}]);chosen.add(p.id);
  }
  const execution=detail.programs.filter(p=>p.current2026>=1e10&&p.executed2026!==null&&p.executed2026/p.current2026<.3).sort((a,b)=>b.current2026-a.current2026)[0];
- if(execution&&readings.length<5)add('execution','Presupuesto con baja ejecución',`${name(execution)} usó el ${governmentShare(execution.executed2026,execution.current2026)} del ampliado a junio 2026; el proyecto 2027 propone ${short(execution.project2027)}.`,[execution]);
+ if(execution&&readings.length<5)add('execution','Presupuesto con baja ejecución',`${name(execution)} usó el ${governmentShare(execution.executed2026,execution.current2026)} del ampliado a septiembre 2026; el proyecto 2027 propone ${short(execution.project2027)}.`,[execution]);
  const external=detail.financing.find(f=>f.code==='22');
  if(external?.value>0&&readings.length<5)add('financing','Una parte con financiamiento externo',`${short(external.value)} se cubrirían con préstamos y deuda externa en 2027, el ${governmentShare(external.value,area.project2027)} del área.`);
  if(detail.validation.pending2027Programs>0&&readings.length<5)add('coverage','Comparaciones todavía por confirmar',`${detail.validation.pending2027Programs} de ${detail.programs.length} programas tienen su continuidad por verificar; no se interpretan como servicios nuevos o eliminados.`);
- if(readings.length<3)add('execution-general','El avance a junio 2026',`A junio de 2026 se había usado el ${governmentShare(area.executed2026,area.current2026)} del presupuesto ampliado del área; no es un cierre anual.`);
+ if(readings.length<3)add('execution-general','El avance a septiembre 2026',`A septiembre de 2026 se había usado el ${governmentShare(area.executed2026,area.current2026)} del presupuesto ampliado del área; no es un cierre anual.`);
  if(readings.length<3){const f=detail.financing.find(f=>f.value>0);if(f)add('financing','Origen de los recursos',`El ${governmentShare(f.value,area.project2027)} del presupuesto 2027 se financiaría con ${f.name.toLowerCase()}.`);else add('coverage','Programas de esta área',`La ficha reúne ${detail.programs.length} programas para 2027; sus partidas se pueden explorar en el detalle.`);}
  const scope=governmentScopeChange(area.code,detail);
  if(scope&&readings.length<5)add('scope','Cambió la dependencia de servicios',scope.note+' La comparación usa el ampliado 2026, que ya incorpora el traspaso.');

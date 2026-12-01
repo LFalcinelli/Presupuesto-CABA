@@ -178,6 +178,14 @@
     "financialResult": -281525677404.28,
     "financialRatio": -2.0899923261258375
   },
+  "spending2027": {
+    "amount": 19176736173780,
+    "recordSince": 1997,
+    "hasRecord": true,
+    "versus2025": 8.527574830954876,
+    "totalChange": 0.09051008811571393,
+    "capitalChange": -12.80171175516962
+  },
   "components": {
     "income": [
       {

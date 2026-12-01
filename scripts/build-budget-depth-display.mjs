@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 // Presentation export only: the verified source CSV and JSON remain unchanged.
 const context=vm.createContext({});
+vm.runInContext(fs.readFileSync('src/citizen-vocabulary.js','utf8'),context);
 vm.runInContext(fs.readFileSync('src/display-names.js','utf8'),context);
 const display=context.budgetDepthDisplayName;
 function parseCSV(text){

@@ -7,6 +7,8 @@ const json = path => JSON.parse(read(path));
 const raw = json('data/fiscal-results/quarterly-balances.json');
 const caif = json('data/fiscal-results/caif.json');
 const advance = json('data/budget/2026/2026-3.json');
+const projectComparison = json('data/budget/2027/comparison-2026.json');
+const history = json('data/history/execution-history.json');
 const monthlyIndex = new Map(read('data/history/ipcba.csv').trim().split(/\r?\n/).slice(1).map(line => {
   const [month, value] = line.split(',');
   return [month, Number(value)];
@@ -56,6 +58,16 @@ for (const [key, total] of [['income', fiscal.income], ['expense', fiscal.expens
   assert(Math.abs(components[key].reduce((sum, row) => sum + row.current, 0) - total) < 1, 'Los componentes deben conciliar con el total de ' + key);
   components[key].sort((a, b) => b.current - a.current);
 }
+const currentSpending = history.series.currentPrimary.rows;
+const proposed = currentSpending.at(-1);
+const spending2027 = {
+  amount: proposed.nominal,
+  recordSince: currentSpending[0].year,
+  hasRecord: currentSpending.slice(0,-1).every(row => row.real < proposed.real),
+  versus2025: (proposed.real / currentSpending.find(row => row.year === 2025).real - 1) * 100,
+  totalChange: projectComparison.totals.realVariationPct,
+  capitalChange: projectComparison.groups.economic.find(row => row.id === 'capital').realVariationPct
+};
 const output = {
   year: advance.year,
   quarter: advance.quarter,
@@ -67,6 +79,7 @@ const output = {
   series,
   samePeriod,
   annualClosing: {year: closed.year, income: closed.income, expense: closed.expense, financialResult: closed.financialResult, financialRatio: closed.financialRatio},
+  spending2027,
   components,
   comparison: {
     factor,

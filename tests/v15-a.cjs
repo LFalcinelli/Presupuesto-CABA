@@ -12,5 +12,5 @@ assert.equal(c.annual2025.primaryResult,-173902620554.91);
 assert(c.annual2025.economicResult>0&&c.financialResult2027>0);
 for(const scenario of Object.values(s)){assert(scenario.sources.length>=2);assert(scenario.formula);assert(scenario.assumption);}
 const flags=read('config/site.json').flags;
-assert.equal(flags.homeProjectHero,false);assert.equal(flags.homeOwnTaxes,false);assert.equal(flags.homeClosing2026Projection,true);
+assert.equal(flags.homeProjectHero,true);assert.equal(flags.homeOwnTaxes,false);assert.equal(flags.homeClosing2026Projection,true);
 console.log('v15 A: estimaciones reproducibles, sin alterar resultados oficiales ni montos anteriores.');

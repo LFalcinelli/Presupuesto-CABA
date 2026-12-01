@@ -65,7 +65,7 @@ def economic(objects,principals):
         'transfers':vals.get('5',0),'other':sum(vals.get(str(i),0) for i in [6,7,8])}
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--extracted-dir',type=Path,required=True);args=parser.parse_args()
-    reports=read('data/budget/2027/area-reports.json');snapshot=read('data/budget/2026/2026-2.json');current=current_groups(snapshot)
+    reports=read('data/budget/2027/area-reports.json');snapshot=read('data/budget/2026/detail-2026-3.json');current=current_groups(snapshot)
     docs={(year,a['code']):scope_documents(json.loads((args.extracted_dir/f'extracted-{year}-{a["code"]}.json').read_text(encoding='utf8'))) for year in [2026,2027] for a in reports['areas']}
     old={'-'.join(p['codes']):p for (year,code),d in docs.items() if year==2026 for p in d['programs']}
     old_sources={k:docs[2026,p['codes'][0]]['source'] for k,p in old.items()}
@@ -136,17 +136,18 @@ def main():
         a['economic']=economic(a['objects'],[r for p in programs for r in p['principals']])
         a['detailFile']=f'data/budget/2027/areas/{code}.json'
         pending=[{'id':k,'name':p['name'],'pages':p['descriptionPages'],'status':'pending','reason':'Sin correspondencia funcional confirmada; no se interpreta como eliminación.'} for k,p in old.items() if p['codes'][0]==code and k not in used]
-        large=abs(float(a['current2026']/a['initial2026']-1))>.25
+        # A budget increase alone does not establish a change of responsibility.
+        large=code in {'21','24','35','75'} and abs(float(a['current2026']/a['initial2026']-1))>.25
         reorg=None
         if large:
-            reorg={'initial2026':a['initial2026'],'current2026':a['current2026'],'source':'Ejecución 2026-2, sancionado y vigente, por programa.',
+            reorg={'initial2026':a['initial2026'],'current2026':a['current2026'],'source':'Ejecución 2026-3, sancionado y vigente, por programa.',
                 'status':'documented-transfer' if code in ['21','35'] else 'pending-cause',
-                'explanation':('Higiene urbana, reciclado, control de plagas y recolección aparecen en Espacio Público en el proyecto 2026 y en Gabinete en el proyecto 2027. El archivo de junio registra partidas en ambos códigos; la variación de la jurisdicción incluye un cambio de dependencia.' if code in ['21','35'] else
-                    'El archivo de junio registra nuevas partidas del servicio penitenciario. Las fichas 2027 abren tres programas; no permite atribuir toda la ampliación de 2026 a un único movimiento.' if code=='24' else
+                'explanation':('Higiene urbana, reciclado, control de plagas y recolección aparecen en Espacio Público en el proyecto 2026 y en Gabinete en el proyecto 2027. El archivo de septiembre registra partidas en ambos códigos; la variación de la jurisdicción incluye un cambio de dependencia.' if code in ['21','35'] else
+                    'El archivo de septiembre registra nuevas partidas del servicio penitenciario. Las fichas 2027 abren tres programas; no permite atribuir toda la ampliación de 2026 a un único movimiento.' if code=='24' else
                     'El aumento se distribuye entre Turismo, industrias creativas, actividades centrales y Parque de la Innovación, entre otras partidas. Los documentos no identifican una reorganización que explique por sí sola la ampliación.'),
                 'references':[{'file':docs[2026,'35']['source']['file'],'pages':[36,37,53,54,78,79,80,81,82,84,85,86,109,110]},{'file':docs[2027,'21']['source']['file'],'pages':[73,74,76,77,79,80,81,82,83,85,86,87,160,161]}] if code in ['21','35'] else [{'file':prop['source']['file'],'pages':[183,185,187,188] if code=='24' else [14,15,16,17,18,32,33,66,78,79,80,81,82,83,84,85]}]}
-        detail={'schemaVersion':2,'jurisdictionCode':code,'name':a['name'],'year':2027,'status':'project','referencePeriod':'2026-2','deflator':reports['deflator'],
-            'sources':{'2027':prop['source'],'2026':prev['source'],'current2026':reports['sources']['2026-2']},
+        detail={'schemaVersion':2,'jurisdictionCode':code,'name':a['name'],'year':2027,'status':'project','referencePeriod':'2026-3','deflator':reports['deflator'],
+            'sources':{'2027':prop['source'],'2026':prev['source'],'current2026':reports['sources']['2026-3']},
             'stages':{s:a[s] for s in ['initial2026','current2026','executed2026','project2027']},'originalEqualsApproved':prev['total']==a['initial2026'],
             'financing':prop['financing'],'financingLabelSource':'https://buenosaires.gob.ar/sites/default/files/2023-11/35.%20Ministerio%20de%20Ambiente%20y%20Espacio%20P.pdf',
             'positions':prop['positions'],'economic':a['economic'],'units':units,'programs':programs,'changes':changes,
@@ -171,7 +172,7 @@ def main():
     catalog=read('data/index.json')
     for a in reports['areas']:
         entry={'id':f'government-area-{a["code"]}-2027','name':'Áreas de Gobierno · '+a['name'],'path':a['detailFile'],'period':'2027-project','lastUpdate':'2026-10-10',
-            'source':'PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al segundo trimestre 2026.','type':'derived',
+            'source':'PDF jurisdiccionales oficiales 2026 y 2027 y ejecución al tercer trimestre 2026.','type':'derived',
             'description':'Unidades, programas, incisos, principales, financiación, cargos y trazabilidad; continuidades sin confirmar identificadas.','files':[a['detailFile']]}
         existing=next((d for d in catalog['datasets'] if d['id']==entry['id']),None)
         if existing:existing.update(entry)

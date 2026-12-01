@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "comparisonBase": "current2026",
-  "inflationFactor": 1.213,
+  "inflationFactor": 1.211,
   "entries": [
     {
       "area": "40",
@@ -93,7 +93,7 @@
       "comparisonBase": "current2026",
       "references": [
         "40 - Ministerio de Salud.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/40.json#/programs/3/project2027",
         "data/budget/2027/areas/40.json#/programs/5/project2027",
         "data/budget/2027/areas/40.json#/programs/9/project2027",
@@ -131,7 +131,7 @@
       "comparisonBase": "current2026",
       "references": [
         "40 - Ministerio de Salud.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/40.json#/programs/0/project2027",
         "data/budget/2027/areas/40.json#/programs/0/principals/7/value"
       ],
@@ -141,32 +141,32 @@
       "area": "40",
       "order": 3,
       "title": "Químicos con baja ejecución",
-      "text": "Productos químicos, combustibles y lubricantes: $494.608 millones (+4,3% real); a junio de 2026 se usó el 23,3% del ampliado.",
+      "text": "Productos químicos, combustibles y lubricantes: $494.608 millones (+6,7% real); a septiembre de 2026 se usó el 42,8% del ampliado.",
       "kind": "execution",
       "figures": [
         {
           "value": 494608202905,
-          "path": "data/budget/2027/principals.json#/rows/11/areas/0/project2027"
+          "path": "data/budget/2027/principals.json#/rows/19/areas/0/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/40.json#/deflator/factor"
         },
         {
-          "value": 390942610837,
-          "path": "data/budget/2027/principals.json#/rows/11/areas/0/current2026"
+          "value": 382801768703,
+          "path": "data/budget/2027/principals.json#/rows/19/areas/0/current2026"
         },
         {
-          "value": 91012691174.51,
-          "path": "data/budget/2027/principals.json#/rows/11/areas/0/executed2026"
+          "value": 163963775297.59,
+          "path": "data/budget/2027/principals.json#/rows/19/areas/0/executed2026"
         },
         {
-          "value": 390942610837,
-          "path": "data/budget/2027/principals.json#/rows/11/areas/0/current2026"
+          "value": 382801768703,
+          "path": "data/budget/2027/principals.json#/rows/19/areas/0/current2026"
         },
         {
           "value": 494608202905,
-          "path": "data/budget/2027/principals.json#/rows/11/areas/0/project2027"
+          "path": "data/budget/2027/principals.json#/rows/19/areas/0/project2027"
         }
       ],
       "calculations": [
@@ -175,31 +175,31 @@
           "op": "rate",
           "inputs": [
             494608202905,
-            1.213,
-            390942610837
+            1.211,
+            382801768703
           ],
-          "value": 4.300767654640736
+          "value": 6.6947956191123925
         },
         {
           "name": "Ejecución 2026",
           "op": "share",
           "inputs": [
-            91012691174.51,
-            390942610837
+            163963775297.59,
+            382801768703
           ],
-          "value": 23.280320090883343
+          "value": 42.83255426251771
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "40 - Ministerio de Salud.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
-        "data/budget/2027/principals.json#/rows/11/areas/0/project2027",
+        "Ejecución oficial al 30/09/2026.",
+        "data/budget/2027/principals.json#/rows/19/areas/0/project2027",
         "data/budget/2027/areas/40.json#/deflator/factor",
-        "data/budget/2027/principals.json#/rows/11/areas/0/current2026",
-        "data/budget/2027/principals.json#/rows/11/areas/0/executed2026",
-        "data/budget/2027/principals.json#/rows/11/areas/0/current2026",
-        "data/budget/2027/principals.json#/rows/11/areas/0/project2027"
+        "data/budget/2027/principals.json#/rows/19/areas/0/current2026",
+        "data/budget/2027/principals.json#/rows/19/areas/0/executed2026",
+        "data/budget/2027/principals.json#/rows/19/areas/0/current2026",
+        "data/budget/2027/principals.json#/rows/19/areas/0/project2027"
       ],
       "movements": []
     },
@@ -207,32 +207,32 @@
       "area": "40",
       "order": 4,
       "title": "Obras y su ejecución",
-      "text": "Construcciones: $349.707 millones (+25% real); a junio de 2026 se ejecutó el 29,4% del ampliado.",
+      "text": "Construcciones: $349.707 millones (+29% real); a septiembre de 2026 se ejecutó el 56,3% del ampliado.",
       "kind": "works",
       "figures": [
         {
           "value": 349707193493,
-          "path": "data/budget/2027/principals.json#/rows/27/areas/3/project2027"
+          "path": "data/budget/2027/principals.json#/rows/1/areas/3/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/40.json#/deflator/factor"
         },
         {
-          "value": 231552823284,
-          "path": "data/budget/2027/principals.json#/rows/27/areas/3/current2026"
+          "value": 223931502076,
+          "path": "data/budget/2027/principals.json#/rows/1/areas/3/current2026"
         },
         {
-          "value": 68164102569.65,
-          "path": "data/budget/2027/principals.json#/rows/27/areas/3/executed2026"
+          "value": 126015784441.35,
+          "path": "data/budget/2027/principals.json#/rows/1/areas/3/executed2026"
         },
         {
-          "value": 231552823284,
-          "path": "data/budget/2027/principals.json#/rows/27/areas/3/current2026"
+          "value": 223931502076,
+          "path": "data/budget/2027/principals.json#/rows/1/areas/3/current2026"
         },
         {
           "value": 349707193493,
-          "path": "data/budget/2027/principals.json#/rows/27/areas/3/project2027"
+          "path": "data/budget/2027/principals.json#/rows/1/areas/3/project2027"
         }
       ],
       "calculations": [
@@ -241,31 +241,31 @@
           "op": "rate",
           "inputs": [
             349707193493,
-            1.213,
-            231552823284
+            1.211,
+            223931502076
           ],
-          "value": 24.506975758355807
+          "value": 28.957091494582855
         },
         {
           "name": "Ejecución 2026",
           "op": "share",
           "inputs": [
-            68164102569.65,
-            231552823284
+            126015784441.35,
+            223931502076
           ],
-          "value": 29.437819674539917
+          "value": 56.27425497221091
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "40 - Ministerio de Salud.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
-        "data/budget/2027/principals.json#/rows/27/areas/3/project2027",
+        "Ejecución oficial al 30/09/2026.",
+        "data/budget/2027/principals.json#/rows/1/areas/3/project2027",
         "data/budget/2027/areas/40.json#/deflator/factor",
-        "data/budget/2027/principals.json#/rows/27/areas/3/current2026",
-        "data/budget/2027/principals.json#/rows/27/areas/3/executed2026",
-        "data/budget/2027/principals.json#/rows/27/areas/3/current2026",
-        "data/budget/2027/principals.json#/rows/27/areas/3/project2027"
+        "data/budget/2027/principals.json#/rows/1/areas/3/current2026",
+        "data/budget/2027/principals.json#/rows/1/areas/3/executed2026",
+        "data/budget/2027/principals.json#/rows/1/areas/3/current2026",
+        "data/budget/2027/principals.json#/rows/1/areas/3/project2027"
       ],
       "movements": []
     },
@@ -285,7 +285,7 @@
       "comparisonBase": "current2026",
       "references": [
         "40 - Ministerio de Salud.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/40.json#/positions/value"
       ],
       "movements": []
@@ -324,7 +324,7 @@
       "comparisonBase": "current2026",
       "references": [
         "29 - Ministerio de Seguridad.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/29.json#/programs/15/project2027",
         "data/budget/2027/areas/29.json#/programs/15/project2027",
         "data/budget/2027/areas/29.json#/stages/project2027"
@@ -369,7 +369,7 @@
       "comparisonBase": "current2026",
       "references": [
         "29 - Ministerio de Seguridad.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/29.json#/programs/18/project2027",
         "data/budget/2027/areas/29.json#/programs/18/principals/5/value",
         "data/budget/2027/areas/29.json#/programs/18/principals/5/value",
@@ -381,7 +381,7 @@
       "area": "29",
       "order": 3,
       "title": "Servicios en capital humano",
-      "text": "Servicios profesionales, técnicos y operativos: $16.137 millones; el programa completo aumenta +145% real, sin probar que sean contratados fuera de planta.",
+      "text": "Servicios profesionales, técnicos y operativos: $16.137 millones; el programa completo aumenta +147% real, sin probar que sean contratados fuera de planta.",
       "kind": "program",
       "figures": [
         {
@@ -393,11 +393,11 @@
           "path": "data/budget/2027/areas/29.json#/programs/1/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/29.json#/deflator/factor"
         },
         {
-          "value": 6038834163,
+          "value": 5992427269,
           "path": "data/budget/2027/areas/29.json#/programs/1/current2026"
         }
       ],
@@ -407,16 +407,16 @@
           "op": "rate",
           "inputs": [
             17932350909,
-            1.213,
-            6038834163
+            1.211,
+            5992427269
           ],
-          "value": 144.80671407865836
+          "value": 147.10999617491674
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "29 - Ministerio de Seguridad.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/29.json#/programs/1/principals/9/value",
         "data/budget/2027/areas/29.json#/programs/1/project2027",
         "data/budget/2027/areas/29.json#/deflator/factor",
@@ -428,32 +428,32 @@
       "area": "29",
       "order": 4,
       "title": "Menos para equipamiento",
-      "text": "Maquinaria y equipos: $45.803 millones (−44% real); a junio de 2026 se usó el 7,7% del ampliado.",
+      "text": "Maquinaria y equipos: $45.803 millones (−37% real); a septiembre de 2026 se usó el 19,9% del ampliado.",
       "kind": "execution",
       "figures": [
         {
           "value": 45803388222,
-          "path": "data/budget/2027/principals.json#/rows/22/areas/1/project2027"
+          "path": "data/budget/2027/principals.json#/rows/9/areas/1/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/29.json#/deflator/factor"
         },
         {
-          "value": 67356489549,
-          "path": "data/budget/2027/principals.json#/rows/22/areas/1/current2026"
+          "value": 59835189549,
+          "path": "data/budget/2027/principals.json#/rows/9/areas/1/current2026"
         },
         {
-          "value": 5185301619.48,
-          "path": "data/budget/2027/principals.json#/rows/22/areas/1/executed2026"
+          "value": 11892364560.98,
+          "path": "data/budget/2027/principals.json#/rows/9/areas/1/executed2026"
         },
         {
-          "value": 67356489549,
-          "path": "data/budget/2027/principals.json#/rows/22/areas/1/current2026"
+          "value": 59835189549,
+          "path": "data/budget/2027/principals.json#/rows/9/areas/1/current2026"
         },
         {
           "value": 45803388222,
-          "path": "data/budget/2027/principals.json#/rows/22/areas/1/project2027"
+          "path": "data/budget/2027/principals.json#/rows/9/areas/1/project2027"
         }
       ],
       "calculations": [
@@ -462,31 +462,31 @@
           "op": "rate",
           "inputs": [
             45803388222,
-            1.213,
-            67356489549
+            1.211,
+            59835189549
           ],
-          "value": -43.939449291043786
+          "value": -36.7883988653023
         },
         {
           "name": "Ejecución 2026",
           "op": "share",
           "inputs": [
-            5185301619.48,
-            67356489549
+            11892364560.98,
+            59835189549
           ],
-          "value": 7.698295523117834
+          "value": 19.875201617337822
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "29 - Ministerio de Seguridad.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
-        "data/budget/2027/principals.json#/rows/22/areas/1/project2027",
+        "Ejecución oficial al 30/09/2026.",
+        "data/budget/2027/principals.json#/rows/9/areas/1/project2027",
         "data/budget/2027/areas/29.json#/deflator/factor",
-        "data/budget/2027/principals.json#/rows/22/areas/1/current2026",
-        "data/budget/2027/principals.json#/rows/22/areas/1/executed2026",
-        "data/budget/2027/principals.json#/rows/22/areas/1/current2026",
-        "data/budget/2027/principals.json#/rows/22/areas/1/project2027"
+        "data/budget/2027/principals.json#/rows/9/areas/1/current2026",
+        "data/budget/2027/principals.json#/rows/9/areas/1/executed2026",
+        "data/budget/2027/principals.json#/rows/9/areas/1/current2026",
+        "data/budget/2027/principals.json#/rows/9/areas/1/project2027"
       ],
       "movements": []
     },
@@ -506,7 +506,7 @@
       "comparisonBase": "current2026",
       "references": [
         "29 - Ministerio de Seguridad.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/29.json#/programs/15/principals/25/value"
       ],
       "movements": []
@@ -515,7 +515,7 @@
       "area": "55",
       "order": 1,
       "title": "Primaria baja en términos reales",
-      "text": "Primaria recibe $717.441 millones (−3,3% real); Inicial cambia −3,0% real frente al ampliado 2026.",
+      "text": "Primaria recibe $717.441 millones (−2,9% real); Inicial cambia −2,9% real frente al ampliado 2026.",
       "kind": "largest",
       "figures": [
         {
@@ -527,11 +527,11 @@
           "path": "data/budget/2027/areas/55.json#/programs/25/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/55.json#/deflator/factor"
         },
         {
-          "value": 611605824054,
+          "value": 610287238085,
           "path": "data/budget/2027/areas/55.json#/programs/25/current2026"
         },
         {
@@ -539,11 +539,11 @@
           "path": "data/budget/2027/areas/55.json#/programs/24/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/55.json#/deflator/factor"
         },
         {
-          "value": 255092552882,
+          "value": 255223872829,
           "path": "data/budget/2027/areas/55.json#/programs/24/current2026"
         }
       ],
@@ -553,26 +553,26 @@
           "op": "rate",
           "inputs": [
             717441316203,
-            1.213,
-            611605824054
+            1.211,
+            610287238085
           ],
-          "value": -3.293877542554624
+          "value": -2.924876483592165
         },
         {
           "name": "Cambio real",
           "op": "rate",
           "inputs": [
             300173981533,
-            1.213,
-            255092552882
+            1.211,
+            255223872829
           ],
-          "value": -2.9904556289333972
+          "value": -2.880238289215098
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "55 - Ministerio de Educación.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/55.json#/programs/25/project2027",
         "data/budget/2027/areas/55.json#/programs/25/project2027",
         "data/budget/2027/areas/55.json#/deflator/factor",
@@ -599,7 +599,7 @@
       "comparisonBase": "current2026",
       "references": [
         "55 - Ministerio de Educación.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/55.json#/programs/2/principals/12/value"
       ],
       "movements": []
@@ -620,11 +620,11 @@
           "path": "data/budget/2027/areas/55.json#/programs/3/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/55.json#/deflator/factor"
         },
         {
-          "value": 451047099661,
+          "value": 451064350360,
           "path": "data/budget/2027/areas/55.json#/programs/3/current2026"
         },
         {
@@ -643,16 +643,16 @@
           "op": "rate",
           "inputs": [
             438359406116,
-            1.213,
-            451047099661
+            1.211,
+            451064350360
           ],
-          "value": -19.878765088998705
+          "value": -19.74951190470341
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "55 - Ministerio de Educación.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/55.json#/programs/3/project2027",
         "data/budget/2027/areas/55.json#/programs/3/project2027",
         "data/budget/2027/areas/55.json#/deflator/factor",
@@ -678,7 +678,7 @@
       "comparisonBase": "current2026",
       "references": [
         "55 - Ministerio de Educación.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/55.json#/programs/1/project2027"
       ],
       "movements": []
@@ -699,7 +699,7 @@
       "comparisonBase": "current2026",
       "references": [
         "55 - Ministerio de Educación.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/55.json#/positions/value"
       ],
       "movements": []
@@ -729,7 +729,7 @@
           "path": "data/budget/2027/areas/45.json#/programs/4/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/45.json#/deflator/factor"
         },
         {
@@ -753,16 +753,16 @@
           "op": "rate",
           "inputs": [
             371389209958,
-            1.213,
+            1.211,
             352106684039
           ],
-          "value": -13.045069617876305
+          "value": -12.9014611449083
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "45 - Ministerio de Desarrollo Humano y Hábitat.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/45.json#/programs/4/project2027",
         "data/budget/2027/areas/45.json#/programs/4/targets/0/officialText",
         "data/budget/2027/areas/45.json#/programs/4/project2027",
@@ -776,7 +776,7 @@
       "area": "45",
       "order": 2,
       "title": "Aumenta la atención en calle",
-      "text": "Asistencia Integral a los Sin Techo: $112.340 millones (+82% real); ≈ $1,6 millones por persona prevista al mes; no es un pago individual.",
+      "text": "Asistencia Integral a los Sin Techo: $112.340 millones (+67% real); ≈ $1,6 millones por persona prevista al mes; no es un pago individual.",
       "kind": "program",
       "figures": [
         {
@@ -797,11 +797,11 @@
           "path": "data/budget/2027/areas/45.json#/programs/13/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/45.json#/deflator/factor"
         },
         {
-          "value": 51025129918,
+          "value": 55430633500,
           "path": "data/budget/2027/areas/45.json#/programs/13/current2026"
         }
       ],
@@ -821,16 +821,16 @@
           "op": "rate",
           "inputs": [
             112340388888,
-            1.213,
-            51025129918
+            1.211,
+            55430633500
           ],
-          "value": 81.5060070721911
+          "value": 67.35625070082938
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "45 - Ministerio de Desarrollo Humano y Hábitat.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/45.json#/programs/13/project2027",
         "data/budget/2027/areas/45.json#/programs/13/targets/0/officialText",
         "data/budget/2027/areas/45.json#/programs/13/project2027",
@@ -844,7 +844,7 @@
       "area": "45",
       "order": 3,
       "title": "Ciudadanía Porteña recibe más",
-      "text": "Ciudadanía Porteña: $164.841 millones (+10% real); presupuesto dividido por 54.500 hogares y 12 meses: ≈ $252.051 mensuales, sin equivaler al beneficio cobrado.",
+      "text": "Ciudadanía Porteña: $164.841 millones (+12% real); presupuesto dividido por 54.500 hogares y 12 meses: ≈ $252.051 mensuales, sin equivaler al beneficio cobrado.",
       "kind": "program",
       "figures": [
         {
@@ -865,11 +865,11 @@
           "path": "data/budget/2027/areas/45.json#/programs/3/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/45.json#/deflator/factor"
         },
         {
-          "value": 123186237431,
+          "value": 121651458884,
           "path": "data/budget/2027/areas/45.json#/programs/3/current2026"
         },
         {
@@ -894,16 +894,16 @@
           "op": "rate",
           "inputs": [
             164841221079,
-            1.213,
-            123186237431
+            1.211,
+            121651458884
           ],
-          "value": 10.317098727038609
+          "value": 11.893371081075422
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "45 - Ministerio de Desarrollo Humano y Hábitat.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/45.json#/programs/3/project2027",
         "data/budget/2027/areas/45.json#/programs/3/targets/0/officialText",
         "data/budget/2027/areas/45.json#/programs/3/project2027",
@@ -918,7 +918,7 @@
       "area": "45",
       "order": 4,
       "title": "Obras con una baja real",
-      "text": "Infraestructura Social propone $7.768 millones, −30% real frente al ampliado 2026 para intervenciones en edificios del Ministerio.",
+      "text": "Infraestructura Social propone $7.768 millones, −41% real frente al ampliado 2026 para intervenciones en edificios del Ministerio.",
       "kind": "works",
       "figures": [
         {
@@ -930,11 +930,11 @@
           "path": "data/budget/2027/areas/45.json#/programs/9/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/45.json#/deflator/factor"
         },
         {
-          "value": 9154655092,
+          "value": 10962164486,
           "path": "data/budget/2027/areas/45.json#/programs/9/current2026"
         }
       ],
@@ -944,16 +944,16 @@
           "op": "rate",
           "inputs": [
             7767926564,
-            1.213,
-            9154655092
+            1.211,
+            10962164486
           ],
-          "value": -30.047647607518925
+          "value": -41.48534433291441
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "45 - Ministerio de Desarrollo Humano y Hábitat.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/45.json#/programs/9/project2027",
         "data/budget/2027/areas/45.json#/programs/9/project2027",
         "data/budget/2027/areas/45.json#/deflator/factor",
@@ -981,7 +981,7 @@
       "comparisonBase": "current2026",
       "references": [
         "45 - Ministerio de Desarrollo Humano y Hábitat.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/45.json#/programs/18/project2027",
         "data/budget/2027/areas/45.json#/programs/17/project2027"
       ],
@@ -991,7 +991,7 @@
       "area": "31",
       "order": 1,
       "title": "El Subte reúne casi la mitad",
-      "text": "Subterráneos de Buenos Aires (SBASE) recibe $967.863 millones (+3,4% real), el 49% del área.",
+      "text": "Subterráneos de Buenos Aires (SBASE) recibe $967.863 millones (+3,6% real), el 49% del área.",
       "kind": "largest",
       "figures": [
         {
@@ -1003,7 +1003,7 @@
           "path": "data/budget/2027/areas/31.json#/programs/8/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/31.json#/deflator/factor"
         },
         {
@@ -1025,10 +1025,10 @@
           "op": "rate",
           "inputs": [
             967862518433,
-            1.213,
+            1.211,
             771552839316
           ],
-          "value": 3.415871691457184
+          "value": 3.5866658643580074
         },
         {
           "name": "Participación",
@@ -1043,7 +1043,7 @@
       "comparisonBase": "current2026",
       "references": [
         "31 - Ministerio de Movilidad e Infraestructura.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/31.json#/programs/8/project2027",
         "data/budget/2027/areas/31.json#/programs/8/project2027",
         "data/budget/2027/areas/31.json#/deflator/factor",
@@ -1069,7 +1069,7 @@
           "path": "data/budget/2027/areas/31.json#/programs/7/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/31.json#/deflator/factor"
         },
         {
@@ -1083,16 +1083,16 @@
           "op": "rate",
           "inputs": [
             368930498582,
-            1.213,
+            1.211,
             446333194274
           ],
-          "value": -31.8564788492248
+          "value": -31.743937938984047
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "31 - Ministerio de Movilidad e Infraestructura.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/31.json#/programs/7/project2027",
         "data/budget/2027/areas/31.json#/programs/7/project2027",
         "data/budget/2027/areas/31.json#/deflator/factor",
@@ -1104,7 +1104,7 @@
       "area": "31",
       "order": 3,
       "title": "Menos para riesgo hídrico",
-      "text": "Riesgo hídrico propone $14.155 millones, −44% real; la emergencia hídrica se tramita en un proyecto separado.",
+      "text": "Riesgo hídrico propone $14.155 millones, −45% real; la emergencia hídrica se tramita en un proyecto separado.",
       "kind": "program",
       "figures": [
         {
@@ -1116,11 +1116,11 @@
           "path": "data/budget/2027/areas/31.json#/programs/2/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/31.json#/deflator/factor"
         },
         {
-          "value": 20847989007,
+          "value": 21292341255,
           "path": "data/budget/2027/areas/31.json#/programs/2/current2026"
         }
       ],
@@ -1130,16 +1130,16 @@
           "op": "rate",
           "inputs": [
             14155481603,
-            1.213,
-            20847989007
+            1.211,
+            21292341255
           ],
-          "value": -44.02428116655431
+          "value": -45.101928501631996
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "31 - Ministerio de Movilidad e Infraestructura.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/31.json#/programs/2/project2027",
         "data/budget/2027/areas/31.json#/programs/2/project2027",
         "data/budget/2027/areas/31.json#/deflator/factor",
@@ -1151,7 +1151,7 @@
       "area": "31",
       "order": 4,
       "title": "Subsidios para el transporte",
-      "text": "El convenio de subsidios al transporte recibe $328.217 millones, −4,8% real frente al presupuesto ampliado 2026.",
+      "text": "El convenio de subsidios al transporte recibe $328.217 millones, −4,6% real frente al presupuesto ampliado 2026.",
       "kind": "transfers",
       "figures": [
         {
@@ -1163,7 +1163,7 @@
           "path": "data/budget/2027/areas/31.json#/programs/12/project2027"
         },
         {
-          "value": 1.213,
+          "value": 1.211,
           "path": "data/budget/2027/areas/31.json#/deflator/factor"
         },
         {
@@ -1177,16 +1177,16 @@
           "op": "rate",
           "inputs": [
             328217047247,
-            1.213,
+            1.211,
             284185988764
           ],
-          "value": -4.786688267300166
+          "value": -4.629440849079359
         }
       ],
       "comparisonBase": "current2026",
       "references": [
         "31 - Ministerio de Movilidad e Infraestructura.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/31.json#/programs/12/project2027",
         "data/budget/2027/areas/31.json#/programs/12/project2027",
         "data/budget/2027/areas/31.json#/deflator/factor",
@@ -1224,7 +1224,7 @@
       "comparisonBase": "current2026",
       "references": [
         "31 - Ministerio de Movilidad e Infraestructura.pdf · cuadros de programas y partidas.",
-        "Ejecución oficial al 30/06/2026.",
+        "Ejecución oficial al 30/09/2026.",
         "data/budget/2027/areas/31.json#/financing/5/value",
         "data/budget/2027/areas/31.json#/stages/project2027"
       ],
@@ -1234,31 +1234,31 @@
   "inputs": [
     {
       "file": "data/budget/2027/principals.json",
-      "sha256": "77d1415c0704318f7f468335659dc02e13aebc2f3f2ef6ae30c137735a3d48b4"
+      "sha256": "7c5bd1c4d8f177793a23c7cb4d03382b643cc255d996f79a14f1c45f4aa583f9"
     },
     {
       "file": "data/budget/2027/area-reports.json",
-      "sha256": "5a6547721aecfe205d7eacfcbf94c512b380603e7f98bab7a809334be6102282"
+      "sha256": "32424c853a2af00d3841ed024046c3d10af6e9d230db6634576fd4b7c61ea441"
     },
     {
       "file": "data/budget/2027/areas/40.json",
-      "sha256": "f1254827e5a0ec51fee2905b2ed930c31ac2103bcef306647413ca17b1ab2f55"
+      "sha256": "ab7803088de4bd84a4f5bb77521c6b713831ad6ad0d07f831fb4e756892110f5"
     },
     {
       "file": "data/budget/2027/areas/29.json",
-      "sha256": "90cf5ffe689e889bcf261f963d251037f7865ce171f811e93c9e4ec9bdadcad9"
+      "sha256": "c96e269e0d40c17e05aa8eaa5b29274badb0a694b06d80fe1c78cfb9d256dcf0"
     },
     {
       "file": "data/budget/2027/areas/55.json",
-      "sha256": "03385efa48de83725ce2702acb3353eb0c6632d6c63baaecb3221b3c1ddc6a9b"
+      "sha256": "da05aae1cb236bd9d6f804e8d0136b719b2946bf711f62a66b5b7886858809a3"
     },
     {
       "file": "data/budget/2027/areas/45.json",
-      "sha256": "98695aa2299971c21914edd6b126cd5105b2827dc4b5f8591636f0dd9f54fa6f"
+      "sha256": "f2e6a07fa8a456f04d184995fbf1543c1696f37c1e5a516252fe97b732e9ebeb"
     },
     {
       "file": "data/budget/2027/areas/31.json",
-      "sha256": "79f9fef72e691984469fb5f6f8fe3c79e6227fb64d85e8e322964f999d76ddc3"
+      "sha256": "a4c7d5e7bda319f53539005a8d2bb4422e54b374821be73731ceb87e00b3c7ba"
     }
   ]
 }
