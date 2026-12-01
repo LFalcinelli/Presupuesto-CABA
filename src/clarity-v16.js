@@ -28,7 +28,8 @@ Site.markupPasses.push(function clarityV16Pass(t,view){
   if(eyebrow&&/PENDIENTE DE APROBACI/i.test(eyebrow.textContent)){
    eyebrow.textContent=(stage.label+' · '+stage.pending).toUpperCase();
    const bonds=stage.providerBonds;
-   request.querySelector(':scope>p:not(.eyebrow)')?.insertAdjacentHTML('afterend',`<p class="budget-stage-note">La comisión mantuvo los totales del proyecto y sumó la autorización para emitir hasta ${short(bonds.extension)} más en bonos para pagar a proveedores.</p>`);
+   // A div, not a p: the hero keeps a single descriptive paragraph.
+   request.querySelector(':scope>p:not(.eyebrow)')?.insertAdjacentHTML('afterend',`<div class="budget-stage-note">La comisión mantuvo los totales del proyecto y sumó la autorización para emitir hasta ${short(bonds.extension)} más en bonos para cancelar deudas con proveedores.</div>`);
   }
   for(const jump of root.querySelectorAll('.home-project-jump>p'))if(/pendiente de aprobaci/i.test(jump.textContent))jump.textContent='Proyecto 2027 · '+budgetStageSentence(stage);
   if(view==='project'){
