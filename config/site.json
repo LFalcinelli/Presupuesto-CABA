@@ -66,18 +66,21 @@
   },
   "publicUrl": "https://lfalcinelli.github.io/Presupuesto-CABA/",
   "legacyPublication": "https://lla-caba-gasto-publico.lucianofalcinelli.chatgpt.site/",
+  "ui": "v2",
   "featuredBudgetYear": 2027,
   "featuredBudgetStatus": "project",
   "featuredBudgetFile": "data/budget/2027/project.json",
   "featuredBudgetLabel": "Proyecto 2027",
   "budgetStage": {
-    "code": "dispatch",
-    "label": "Con despacho de comisión",
-    "pending": "Falta la votación en la Legislatura",
+    "code": "law",
+    "label": "Ley sancionada",
+    "date": "2026-12-03",
+    "lawNumber": null,
+    "pending": "Falta la publicación en el Boletín Oficial",
     "steps": [
       {"date": "2026-09-30", "label": "Presentado por el Ejecutivo", "detail": "Mensaje 42/26 · Expediente 3083-J-2026."},
-      {"date": "2026-11-25", "label": "Despacho de la Comisión de Presupuesto", "detail": "Despacho 0926/26. Mantiene los totales del proyecto: $24,09 billones de gasto y $24,10 billones de recursos. Agrega el artículo 12: permite emitir otro tanto de los bonos para proveedores de la Ley 7.008."},
-      {"date": null, "label": "Votación en la Legislatura", "detail": ""}
+      {"date": "2026-11-25", "label": "Despacho de la Comisión de Presupuesto", "detail": "Despacho 0926/26. Mantiene los totales del proyecto y agrega el artículo 12 sobre bonos para proveedores."},
+      {"date": "2026-12-03", "label": "Sancionado por la Legislatura", "detail": "Aprobado con el texto del despacho: $24,09 billones de gasto y $24,10 billones de recursos."}
     ],
     "url": "https://parlamentaria.legislatura.gob.ar/pages/expediente.aspx?id=142695",
     "providerBonds": {

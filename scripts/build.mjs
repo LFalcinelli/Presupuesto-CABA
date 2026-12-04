@@ -9,7 +9,15 @@ const output=path.join(root,'dist');
 if(path.dirname(output)!==root||path.basename(output)!=='dist')throw Error('Destino inválido');
 if(fs.existsSync(output)&&fs.lstatSync(output).isSymbolicLink())throw Error('dist no puede ser un enlace');
 fs.rmSync(output,{recursive:true,force:true});fs.mkdirSync(output);
-for(const file of fs.readdirSync(path.join(root,'src'))){
+// config.ui = "v2" publica la interfaz del relanzamiento (web/); sin esa clave se publica la anterior (src/).
+if(config.ui==='v2'){
+ for(const file of fs.readdirSync(path.join(root,'web'),{recursive:true})){
+  const from=path.join(root,'web',file),to=path.join(output,file);
+  if(fs.statSync(from).isDirectory()){fs.mkdirSync(to,{recursive:true});continue;}
+  if(!/\.(js|css|html)$/.test(file))throw Error('Archivo de interfaz inesperado: '+file);
+  fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(from,to);
+ }
+}else for(const file of fs.readdirSync(path.join(root,'src'))){
  if(file==='world-comparison.js'&&!config.flags.world||file==='optional-salaries.js'&&!config.flags.salaries)continue;
  if(!/\.(js|css|html)$/.test(file))throw Error('Archivo de interfaz inesperado: '+file);
  fs.copyFileSync(path.join(root,'src',file),path.join(output,file));

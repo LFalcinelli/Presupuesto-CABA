@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026-12-04 · v2 · Relanzamiento con el Presupuesto 2027 sancionado
+
+- Nueva interfaz en `web/`, con la arquitectura del sitio de la Provincia de Buenos Aires: seis secciones (Inicio, Presupuesto 2027, Cuentas 2026, Historia y comparación, Gobierno, Fuentes), un gráfico por bloque con su hallazgo como título, sin índices de página ni capas superpuestas. La interfaz anterior (`src/`) se conserva y vuelve a publicarse quitando `"ui": "v2"` de `config/site.json`.
+- Presupuesto 2027 como ley sancionada el 03/12/2026, con los importes del despacho (iguales al proyecto) y el artículo 12 de bonos para proveedores. Resumen con trámite, cascada del ahorro al resultado y tres momentos; composición del gasto, cambios reales frente al vigente 2026, recursos y fichas de las 22 áreas con destacados, ejecución a septiembre y programas principales.
+- Cuentas 2026: placas inspiradas en el informe al tercer trimestre (gasto enero–septiembre y julio–septiembre 2023–2026, saldo acumulado por trimestre, aporte de cada rubro al cambio de los recursos, composición, ejecución corriente y de capital, deuda) y ejecución por jurisdicción frente al 75% del año.
+- Nuevo dataset `data/execution/ejecucion-3t-2026.json` (importador `scripts/import-ejecucion-3t-2026.ps1`): nominales de junio y septiembre 2023–2026 e IPCBA mensual. Los valores reales se calculan en el sitio a precios de julio–septiembre de 2026 y coinciden con el informe: gasto enero–septiembre 13.296 / 12.152 / 12.452 / 12.484 mil millones.
+- Sin cambios en importes, fuentes ni deflactores de los datasets existentes.
 ## 2026-12-01 · v16 · Claridad y despacho de comisión
 
 - Estado del trámite del Presupuesto 2027 en Inicio y en el Resumen del proyecto: presentado (30/09), despacho de la Comisión de Presupuesto (25/11) y votación pendiente, con enlace al expediente en la Legislatura.
