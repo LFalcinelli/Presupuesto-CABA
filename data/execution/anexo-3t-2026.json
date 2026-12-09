@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-09",
+  "cut": "2026-09-30",
+  "title": "Anexo de ejecución desagregada de CABA al tercer trimestre de 2026",
+  "basis": "Bases de ejecución de la DG Contaduría 2023–2026, Expediente 3561/2026 e IPCBA (IDECBA). Transcripto del anexo elaborado sobre esas bases (presentación «26.12 - Anexo de ejecución desagregada CABA al 3T 2026»).",
+  "universe": "Todo el gasto de la Ciudad, sin movimientos internos entre organismos ni pagos de capital de la deuda. Gasto devengado.",
+  "unit": "Miles de millones de pesos a precios de julio–septiembre de 2026, salvo que se indique pesos corrientes.",
+  "columns": {"delta": "Cambio real frente al mismo período de 2025, en miles de millones", "ytd": "Variación real enero–septiembre, %", "q3": "Variación real julio–septiembre, %", "exec": "Ejecutado a septiembre sobre el vigente 2026, %"},
+  "summary": [
+    "El gasto de enero a septiembre subió 0,3% real frente a 2025: menos obras y más sueldos y anticipos.",
+    "Personal de planta permanente y transitorio: $107.000 millones más. Ministerio Público y Consejo de la Magistratura explican 3 de cada 4 pesos de la suba de la planta permanente.",
+    "Anticipos a proveedores y contratistas: $112.000 millones, la mayor suba. El programa de colectivos subió $17.000 millones y cambió la vía de pago.",
+    "Autódromo: de $6.000 a $99.000 millones; $84.000 millones son anticipos para su obra vial.",
+    "Construcciones: 9,5% menos que en 2025. Movilidad e Infraestructura usó el 42% de su presupuesto anual.",
+    "Línea F, ingeniería y arquitectura: se registró el 0,3% de los $341.000 millones previstos. Mide ejecución de la partida, no avance de obra."
+  ],
+  "bridge": {
+    "title": "De dónde salió la suba del gasto",
+    "note": "Enero a septiembre de 2026 frente a 2025. «Anticipos y partidas afines» es el rubro presupuestario 6.9. Las diferencias pueden no sumar por redondeo.",
+    "rows": [
+      {"label": "Anticipos y partidas afines", "delta": 112},
+      {"label": "Otras transferencias a privados", "delta": 18},
+      {"label": "Programa de colectivos (ambas vías)", "delta": 17},
+      {"label": "Resto del gasto", "delta": -116}
+    ],
+    "total": 32
+  },
+  "programChanges": {
+    "title": "Programas con los mayores cambios",
+    "rows": [
+      {"label": "Autódromo de la Ciudad", "delta": 93, "ytd": 1618, "q3": 1950},
+      {"label": "Intereses de la deuda pública", "delta": 43, "ytd": 53, "q3": 253},
+      {"label": "Infraestructura de salud", "delta": 25, "ytd": 47, "q3": 85},
+      {"label": "Hospital Garrahan", "delta": 21, "ytd": 56, "q3": 135},
+      {"label": "Convenio de subsidio al transporte", "delta": 17, "ytd": 8.7, "q3": -40},
+      {"label": "Policía de la Ciudad", "delta": -48, "ytd": -3.2, "q3": -8.8},
+      {"label": "Subterráneos de Buenos Aires", "delta": -55, "ytd": -12.4, "q3": -3.6},
+      {"label": "Mejoramiento vial y peatonal", "delta": -88, "ytd": -37, "q3": -48}
+    ],
+    "note": "Del aumento del Autódromo, $84.000 millones son anticipos para la obra vial encomendada a AUSA (Resolución 353/MIGC/24)."
+  },
+  "areas": [
+    {"id": "educacion", "name": "Educación", "total": 2484, "real": -2.7, "exec": 65,
+      "lead": "Gastó 2,7% menos que en 2025. La asistencia alimentaria cayó 6% y usó el 47% de lo previsto.",
+      "rows": [
+        {"label": "Educación primaria", "delta": -13, "ytd": -2.7, "q3": -1.3, "exec": 70},
+        {"label": "Educación de gestión privada", "delta": -4, "ytd": -1.1, "q3": 4.7, "exec": 70},
+        {"label": "Asistencia alimentaria y comunitaria", "delta": -14, "ytd": -6.0, "q3": -13.7, "exec": 47},
+        {"label": "Educación media", "delta": 4, "ytd": 1.9, "q3": 2.3, "exec": 72},
+        {"label": "Educación inicial", "delta": -5, "ytd": -2.7, "q3": -1.2, "exec": 70},
+        {"label": "Educación técnica", "delta": -1, "ytd": -0.5, "q3": 0.3, "exec": 71}
+      ]},
+    {"id": "salud", "name": "Salud", "total": 2197, "real": 2.0, "exec": 63,
+      "lead": "Gastó 2% más, por el Hospital Garrahan (+56%) y las obras en hospitales (+47%).",
+      "rows": [
+        {"label": "Atención general en hospitales de agudos", "delta": -10, "ytd": -0.9, "q3": -0.7, "exec": 66},
+        {"label": "Atención materno-infantil", "delta": -6, "ytd": -2.5, "q3": -2.0, "exec": 64},
+        {"label": "Salud mental", "delta": 3, "ytd": 2.3, "q3": 5.3, "exec": 65},
+        {"label": "Infraestructura de salud", "delta": 25, "ytd": 47, "q3": 85, "exec": 57},
+        {"label": "Hospital Garrahan", "delta": 21, "ytd": 56, "q3": 135, "exec": 81},
+        {"label": "Planificación sanitaria y redes", "delta": 1, "ytd": 2.4, "q3": -8.2, "exec": 39}
+      ],
+      "extraTitle": "Dentro de los hospitales de agudos",
+      "extraNote": "El total casi no cambió, pero sí su composición.",
+      "extra": [
+        {"label": "Diagnóstico y tratamiento", "delta": 6, "ytd": 1.3, "q3": 1.5},
+        {"label": "Insumos generales", "delta": 13, "ytd": 102, "q3": 151},
+        {"label": "Servicios de gestión transversal", "delta": 4, "ytd": 5.7, "q3": 2.3},
+        {"label": "Insumos biomédicos", "delta": -4, "ytd": -16.1, "q3": -8.2},
+        {"label": "Medicamentos", "delta": -8, "ytd": -22, "q3": -26},
+        {"label": "Servicios de internación", "delta": -13, "ytd": -26, "q3": -32}
+      ]},
+    {"id": "seguridad", "name": "Seguridad", "total": 1558, "real": -2.8, "exec": 68,
+      "lead": "Gastó 2,8% menos que en 2025. Equipamiento y obras cayeron 44%; la partida de construcciones, 95%.",
+      "rows": [
+        {"label": "Equipamiento, construcciones y otros bienes", "delta": -31, "ytd": -44, "q3": -41, "exec": 38},
+        {"label": "Personal", "delta": -16, "ytd": -1.3, "q3": 0.7, "exec": 72},
+        {"label": "Contratos, alquileres y servicios", "delta": -9, "ytd": -2.8, "q3": -22, "exec": 63},
+        {"label": "Insumos y otros bienes de consumo", "delta": 8, "ytd": 40, "q3": -29, "exec": 51}
+      ]},
+    {"id": "jefatura-gabinete", "name": "Jefatura de Gabinete", "total": 1192, "real": 449, "exec": 51,
+      "lead": "Higiene Urbana pasó de Espacio Público a Jefatura de Gabinete: ese traslado no es gasto nuevo. El Autódromo pasó de $6.000 a $99.000 millones.",
+      "rows": [
+        {"label": "Higiene Urbana", "delta": 728, "ytd": null, "q3": null, "exec": 50},
+        {"label": "Autódromo de la Ciudad", "delta": 93, "ytd": 1618, "q3": 1950, "exec": 56},
+        {"label": "Operación de reciclado de residuos", "delta": 57, "ytd": null, "q3": null, "exec": 39},
+        {"label": "Reciclado y economía circular", "delta": 35, "ytd": null, "q3": null, "exec": 45},
+        {"label": "Deporte social y desarrollo deportivo", "delta": 9, "ytd": 63, "q3": 31, "exec": 90}
+      ],
+      "note": "Sin variación porcentual: no hay gasto comparable en ese código en 2025."},
+    {"id": "movilidad", "name": "Movilidad e Infraestructura", "total": 830, "real": -5.6, "exec": 42,
+      "lead": "Usó el 42% de su presupuesto, la menor ejecución entre las seis áreas de mayor gasto. Subte cayó 12% real.",
+      "rows": [
+        {"label": "Subterráneos de Buenos Aires", "delta": -55, "ytd": -12.4, "q3": -3.6, "exec": 47},
+        {"label": "Convenio de subsidio al transporte", "delta": 17, "ytd": 8.7, "q3": -40, "exec": 69},
+        {"label": "Obras de ingeniería y arquitectura", "delta": -46, "ytd": -54, "q3": -65, "exec": 56},
+        {"label": "Control de tránsito y seguridad vial", "delta": 3, "ytd": 9.7, "q3": 6.6, "exec": 72},
+        {"label": "Semáforos y señalización luminosa", "delta": -7, "ytd": -31, "q3": -7.4, "exec": 43},
+        {"label": "Gestión de riesgo hídrico", "delta": -7, "ytd": -34, "q3": -46, "exec": 56}
+      ]},
+    {"id": "desarrollo-humano", "name": "Desarrollo Humano y Hábitat", "total": 751, "real": 1.0, "exec": 62,
+      "lead": "Bajaron los aportes a grupos comunitarios (−7%) y la urbanización de villas (−16%); crecieron Ciudadanía Porteña y los hogares de residencia.",
+      "rows": [
+        {"label": "Fortalecimiento a grupos comunitarios", "delta": -17, "ytd": -7.1, "q3": 5.3, "exec": 58},
+        {"label": "Ciudadanía Porteña", "delta": 7, "ytd": 9.7, "q3": 12.8, "exec": 64},
+        {"label": "Hogares de residencia", "delta": 7, "ytd": 25, "q3": 17.6, "exec": 63},
+        {"label": "Integración y transformación de villas", "delta": -6, "ytd": -16.0, "q3": -17.6, "exec": 59},
+        {"label": "Desarrollo de los primeros años", "delta": 5, "ytd": 17.7, "q3": -5.4, "exec": 70},
+        {"label": "Asistencia al damnificado", "delta": 3, "ytd": 10.5, "q3": 59, "exec": 77}
+      ]}
+  ],
+  "personnel": {
+    "title": "Personal",
+    "lead": "El gasto en personal subió 0,6% real; sin la partida de seguros laborales, subió 2%.",
+    "rows": [
+      {"label": "Planta permanente", "delta": 69, "ytd": 1.4, "q3": 2.5, "exec": 67},
+      {"label": "Personal transitorio", "delta": 38, "ytd": 5.4, "q3": 6.9, "exec": 70},
+      {"label": "Beneficios y compensaciones", "delta": 4, "ytd": 22, "q3": 75, "exec": 86},
+      {"label": "Horas y servicios extraordinarios", "delta": 1, "ytd": 33, "q3": 14.8, "exec": 48},
+      {"label": "Asignaciones familiares", "delta": -2, "ytd": -4.9, "q3": -3.8, "exec": 49},
+      {"label": "Asistencia al personal (incluye seguros)", "delta": -77, "ytd": -92, "q3": -89, "exec": 64}
+    ],
+    "byArea": [
+      {"label": "Ministerio Público", "permanent": 35, "permanentPct": 9.9, "transitory": 2, "transitoryPct": 22},
+      {"label": "Salud", "permanent": 23, "permanentPct": 1.9, "transitory": 11, "transitoryPct": 6.8},
+      {"label": "Consejo de la Magistratura", "permanent": 17, "permanentPct": 6.7, "transitory": 0, "transitoryPct": -0.9},
+      {"label": "Jefatura de Gobierno", "permanent": 8, "permanentPct": 5.7, "transitory": 8, "transitoryPct": 48},
+      {"label": "Educación", "permanent": -3, "permanentPct": -0.3, "transitory": 6, "transitoryPct": 1.4}
+    ],
+    "notes": [
+      "Seguros laborales: $78.000 millones menos (−95% real). La Ciudad dejó de pagar la ART y cubre por su cuenta los accidentes laborales (Decreto 276/25 y Resolución 1417/2026); ese costo no aparece identificado, por lo que la baja no equivale a un ahorro.",
+      "Justicia Laboral: $11.227 millones previstos para 2026 y ningún gasto al 30/09. La suba de la planta está en áreas que ya existían.",
+      "Jefatura de Gobierno: transitorios +48% real; Niñez suma $3.400 millones."
+    ]
+  },
+  "transfers": {
+    "title": "Ayudas para gastos corrientes, por destinatario",
+    "lead": "A septiembre se registraron $138.000 millones más como pago a empresas y $122.000 millones menos a través de Nación: cambió la vía de pago del subsidio a los colectivos, que subió 8,7% y cayó 40% en julio–septiembre.",
+    "rows": [
+      {"label": "Empresas privadas", "delta": 143, "ytd": 173, "q3": -38, "exec": 65},
+      {"label": "Ciencia y actividades académicas", "delta": 21, "ytd": 40, "q3": 64, "exec": 78},
+      {"label": "Ayudas sociales a personas", "delta": 17, "ytd": 9.8, "q3": 9.6, "exec": 62},
+      {"label": "Organizaciones sin fines de lucro", "delta": 7, "ytd": 9.3, "q3": 6.2, "exec": 68},
+      {"label": "Instituciones de enseñanza", "delta": -4, "ytd": -1.1, "q3": 4.9, "exec": 70},
+      {"label": "Becas y otros subsidios", "delta": -7, "ytd": -14.1, "q3": -19.4, "exec": 48},
+      {"label": "Otros subsidios y apoyos", "delta": -19, "ytd": -7.8, "q3": 4.1, "exec": 56}
+    ],
+    "operators": {
+      "title": "Subsidio a colectivos aprobado en agosto de 2026",
+      "total": 18772, "lines": 27, "unit": "millones de pesos corrientes",
+      "source": "Secretaría de Transporte de CABA, Resolución 158/SECT/26, anexo de agosto",
+      "rows": [
+        {"label": "La Nueva Metropol (65 y 151)", "value": 2383, "share": 12.7},
+        {"label": "NUDO (7, 50 y 107)", "value": 1696, "share": 9.0},
+        {"label": "Juan B. Justo (4 y 34)", "value": 1633, "share": 8.7},
+        {"label": "Colectiveros Unidos, CUSA (106)", "value": 1465, "share": 7.8},
+        {"label": "T. Automotores Riachuelo (25, 84 y 115)", "value": 1422, "share": 7.6}
+      ],
+      "note": "Las cinco mayores operadoras concentran el 46% de lo aprobado. La liquidación publicada no informa lo pagado."
+    }
+  },
+  "q3Items": {
+    "title": "Julio–septiembre: los mayores cambios por tipo de gasto",
+    "lead": "El Fondo Subte, para operación y mantenimiento, subió 51% real en el trimestre; las obras en espacios de uso público bajaron 29%.",
+    "rows": [
+      {"label": "Recolección, limpieza e higiene urbana", "delta": 81, "ytd": -1.1, "q3": 28, "exec": 53},
+      {"label": "Anticipos a empresas de la Ciudad", "delta": 40, "ytd": 1577, "q3": 1722, "exec": 54},
+      {"label": "Fondo Subte: operación y mantenimiento", "delta": 32, "ytd": -3.3, "q3": 51, "exec": 64},
+      {"label": "Sueldos del personal permanente", "delta": 28, "ytd": 1.5, "q3": 2.3, "exec": 66},
+      {"label": "Obras en espacios de uso público", "delta": -38, "ytd": -18.9, "q3": -29, "exec": 30},
+      {"label": "Inversión en empresas públicas", "delta": -31, "ytd": -11.4, "q3": -24, "exec": 31},
+      {"label": "Pagos a organismos internacionales", "delta": -30, "ytd": -98, "q3": -98, "exec": 3.7},
+      {"label": "Subsidios a empresas privadas", "delta": -28, "ytd": 173, "q3": -38, "exec": 65}
+    ],
+    "note": "El cambio en pesos es el de julio–septiembre. Fondo Subte: Ley 4472 e informe técnico de SBASE."
+  },
+  "contracts": {
+    "title": "Contratos y servicios, por área",
+    "lead": "Incluye mantenimiento, limpieza, servicios profesionales y otros gastos de funcionamiento. El traslado de Higiene explica gran parte del cambio: Jefatura de Gabinete y Espacio Público, sumadas, gastaron 2,4% menos.",
+    "rows": [
+      {"label": "Espacio Público e Higiene Urbana", "delta": -730, "ytd": -63, "q3": -77, "exec": 68},
+      {"label": "Jefatura de Gabinete", "delta": 698, "ytd": 487, "q3": 865, "exec": 48},
+      {"label": "Justicia", "delta": -36, "ytd": -34, "q3": -25, "exec": 61},
+      {"label": "Hacienda y Finanzas", "delta": 23, "ytd": 37, "q3": 21, "exec": 59},
+      {"label": "Educación", "delta": -18, "ytd": -5.2, "q3": -12.3, "exec": 52},
+      {"label": "Desarrollo Humano y Hábitat", "delta": 13, "ytd": 7.5, "q3": 5.3, "exec": 62},
+      {"label": "Cultura", "delta": 12, "ytd": 13.5, "q3": 3.9, "exec": 61}
+    ],
+    "total": {"label": "Total CABA", "delta": -40, "ytd": -1.2, "q3": 1.5, "exec": 57}
+  },
+  "construction": {
+    "title": "Construcciones",
+    "lead": "Frente a 2025, la Ciudad gastó 9,5% menos en obras en enero–septiembre y 16,6% menos en julio–septiembre; quedó 17% por debajo de 2023.",
+    "years": ["2023", "2024", "2025", "2026"],
+    "ytd": [858, 704, 785, 710],
+    "q3": [362, 257, 330, 275],
+    "byFunction": [
+      {"label": "Educación", "delta": 28, "ytd": 23, "q3": 13.6},
+      {"label": "Salud", "delta": 16, "ytd": 13.5, "q3": 28},
+      {"label": "Transporte", "delta": 3, "ytd": 13.8, "q3": 55},
+      {"label": "Servicios urbanos", "delta": -17, "ytd": -13.8, "q3": -25},
+      {"label": "Vivienda y urbanismo", "delta": -63, "ytd": -21, "q3": -15.2},
+      {"label": "Seguridad interior", "delta": -72, "ytd": -95, "q3": -97}
+    ]
+  },
+  "works": {
+    "title": "Obras y equipamiento: gasto registrado al 30/09/2026",
+    "unit": "Miles de millones de pesos corrientes",
+    "note": "La ejecución indica qué parte del presupuesto 2026 se registró como gasto; no indica cuánto avanzó cada obra. Algunas obras integran un mismo programa: no se suman.",
+    "rows": [
+      {"label": "Plan SIGMA (edificios escolares)", "executed": 102, "exec": 56},
+      {"label": "PREVIAL VI (recuperación vial)", "executed": 100, "exec": 52},
+      {"label": "RYMA (reparación de veredas)", "executed": 87, "exec": 73},
+      {"label": "Readecuación vial del Autódromo", "executed": 83, "exec": 54},
+      {"label": "Disposición final de residuos", "executed": 74, "exec": 70},
+      {"label": "Ampliación de la red de Subte", "executed": 73, "exec": 45},
+      {"label": "Ampliación del Subte con CAF", "executed": 60, "exec": 24},
+      {"label": "Contenedores antivandálicos", "executed": 49, "exec": 92},
+      {"label": "Adquisición de vehículos (Higiene Urbana)", "executed": 48, "exec": 65},
+      {"label": "Trambús T1 (corredor costero)", "executed": 47, "exec": 86},
+      {"label": "Línea F: ingeniería y arquitectura", "executed": 1, "budget": 341, "exec": 0.3}
+    ]
+  },
+  "lagging": {
+    "title": "Con el 75% del año transcurrido, no llegaban a la mitad",
+    "rows": [
+      {"label": "Línea F: ingeniería y arquitectura", "exec": 0.3},
+      {"label": "Ampliación del Subte con CAF", "exec": 24},
+      {"label": "Obras en espacios de uso público", "exec": 30},
+      {"label": "Planificación sanitaria y redes", "exec": 39},
+      {"label": "Operación de reciclado de residuos", "exec": 39},
+      {"label": "Semáforos y señalización luminosa", "exec": 43},
+      {"label": "Ampliación de la red de Subte", "exec": 45},
+      {"label": "Subterráneos de Buenos Aires", "exec": 47},
+      {"label": "Asistencia alimentaria (Educación)", "exec": 47},
+      {"label": "Becas y otros subsidios", "exec": 48}
+    ]
+  }
+}

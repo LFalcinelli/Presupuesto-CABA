@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const base=process.env.SITE_URL||'http://127.0.0.1:8766/Presupuesto-CABA/';
 const clean=t=>t.replace(/ /g,' ');
-const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?vista=gasto&composicion=who','#presupuesto?vista=cambios','#presupuesto?vista=recursos','#presupuesto?vista=areas','#presupuesto?vista=areas&nodo=40','#presupuesto?vista=areas&por=partida','#presupuesto?vista=obras','#cuentas','#cuentas?vista=gastos','#cuentas?vista=ingresos','#historia','#historia?serie=pbg','#historia?serie=usd','#historia?vista=provincias','#gobierno','#fuentes','#buscar?q=hospital'];
+const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?vista=gasto&composicion=who','#presupuesto?vista=cambios','#presupuesto?vista=recursos','#presupuesto?vista=areas','#presupuesto?vista=areas&nodo=40','#presupuesto?vista=areas&por=partida','#presupuesto?vista=areas&informe=salud','#presupuesto?vista=obras','#cuentas','#cuentas?vista=gastos','#cuentas?vista=ingresos','#cuentas?vista=programas','#historia','#historia?serie=pbg','#historia?serie=usd','#historia?vista=provincias','#gobierno','#fuentes','#buscar?q=hospital'];
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{})});
  const page=await browser.newPage(), errors=[], failed=[];
@@ -61,6 +61,13 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  await page.locator('.treemap [data-principal]').first().click();await page.waitForFunction(()=>document.querySelector('#detail')?.open);
  assert(clean(await page.locator('#detail-content').innerText()).includes('Qué áreas la usan'));
  await page.keyboard.press('Escape');
+ // Informes por área: trece tarjetas (sin el Instituto de Gestión Electoral) y su ficha.
+ await open('#presupuesto?vista=areas');await ready();
+ assert.equal(await page.locator('.informe-card').count(),13);
+ await page.locator('[data-informe="cultura"]').click();await page.waitForFunction(()=>location.hash.includes('informe=cultura')&&document.querySelector('#informe-temas'));
+ assert(clean(await page.locator('main h2.h3').first().innerText()).startsWith('Cultura'));
+ assert.equal(await page.locator('#informe-historia .chart-list>div').count(),3);
+ assert(await page.locator('.metas li').count()>=3);
  await open('#presupuesto?vista=obras');await ready();
  assert.equal(await page.locator('#obras-lista .result-list li').count(),12);
  await page.locator('.treemap [data-jur]').first().click();await page.waitForFunction(()=>location.hash.includes('jur='));await ready();
@@ -78,6 +85,12 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  await page.locator('[data-caif="anio25"]').click();await page.waitForFunction(()=>location.hash.includes('caif=anio25'));
  assert(clean(await page.locator('#caif h2').innerText()).startsWith('Déficit'));
  assert.equal(await page.locator('#ejecucion-areas .exec-list li').count(),12);
+ await page.locator('[data-comp="area"]').click();await page.waitForFunction(()=>location.hash.includes('comp=area'));
+ // Por programa: anexo de ejecución desagregada.
+ await open('#cuentas?vista=programas');await ready();
+ assert.equal(await page.locator('.placa').count(),6);
+ await page.locator('[data-ambito="salud"]').click();await page.waitForFunction(()=>location.hash.includes('ambito=salud'));
+ assert(clean(await page.locator('#por-area').innerText()).includes('Garrahan'));
  // Historia: series en pesos, sobre el PBG y en dólares.
  await open('#historia?serie=pbg');await ready();
  assert(clean(await page.locator('main h2').first().innerText()).includes('economía porteña'));
@@ -85,7 +98,9 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  assert(clean(await page.locator('main h2').first().innerText()).includes('US$ 13.099 M'));
  // Provincias: primero el mapa y el ranking (enero–junio 2026), después CABA frente a otra provincia.
  await open('#historia?vista=provincias');await ready();
- assert(clean(await page.locator('main').innerText()).includes('Enero–junio 2026'));
+ const prov=clean(await page.locator('main').innerText());
+ assert(prov.includes('Enero–junio 2026')&&!/Enero–marzo/i.test(prov),'provincias: sólo el corte más reciente');
+ assert.equal(await page.locator('.map .caba-inset').count(),1,'lupa de CABA en el mapa');
  assert(await page.locator('.ranking li').count()>=20);
  assert.equal(await page.locator('.ranking li.selected').count(),1);
  assert(await page.locator('.pairs li').count()>=6);
@@ -94,11 +109,12 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  await page.locator('#cmp-indicator').selectOption('personnel');await page.waitForFunction(()=>location.hash.includes('indicador=personnel'));
  // Gobierno: niveles de conducción y recorrido por dependencias.
  await open('#gobierno');await ready();
+ assert(clean(await page.locator('main h2').first().innerText()).includes('cargos jerárquicos'));
  assert.deepEqual(await page.locator('.conduction .metric').allTextContents(),['10','18','82','344','932','855']);
  await page.locator('.treemap [data-gov]').first().click();await page.waitForFunction(()=>/nodo=[1-9]/.test(location.hash));await ready();
  assert(await page.locator('.crumbs a').count()>=1);
  assert.deepEqual(errors,[],'errores de JavaScript');
  assert.deepEqual(failed,[],'recursos con error');
  await browser.close();
- console.log('Relanzamiento: '+routes.length+' vistas en tres anchos, flujo, buscador, explorador, obras, cuenta ahorro–inversión, series, provincias y gobierno sin errores.');
+ console.log('Relanzamiento: '+routes.length+' vistas en tres anchos, flujo, buscador, explorador, obras, informes por área, cuenta ahorro–inversión, anexo por programa, series, provincias y gobierno sin errores.');
 })().catch(e=>{console.error(e);process.exit(1);});

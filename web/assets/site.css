@@ -313,6 +313,38 @@ h1, h2 { text-wrap: balance; }
 .comparison h3{margin-top:1.1rem}
 .subnav{margin-bottom:6px}
 @media(max-width:900px){.placas{grid-template-columns:1fr}.conduction{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Mapa a la altura del ranking, con lupa de CABA; columnas fijas para que las barras arranquen alineadas */
+.map-grid{align-items:stretch}
+.map-panel{display:flex;flex-direction:column;justify-content:center}
+.map-panel .map{max-height:none;flex:1 1 auto;min-height:420px}
+.map .inset-line{fill:none;stroke:var(--accent);stroke-width:1.3}
+.map .caba-inset circle{stroke:var(--ink);stroke-width:2}
+.map .caba-inset text{font-size:12px;font-weight:700;fill:var(--ink)}
+.exec-list li{grid-template-columns:minmax(150px,1.2fr) minmax(0,2fr) 15rem}
+.ranking.compact-rank li{grid-template-columns:minmax(110px,1.1fr) minmax(0,1.4fr) 7.5rem}
+.ranking.compact-rank li strong{text-align:right}
+@media(max-width:560px){.map-panel .map{min-height:0;max-height:520px}.exec-list li{grid-template-columns:1fr auto}.ranking.compact-rank li{grid-template-columns:1fr 1fr 6.5rem}}
+h4.sub{font-size:1rem;margin:22px 0 4px}
+/* Informes por área */
+.informe-cards{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.informe-card{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.informe-card:hover,.informe-card:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+.informe-card .eyebrow{margin:0}
+.informe-card strong{font-size:1.35rem;line-height:1.2}
+.informe-card span:not(.eyebrow),.informe-card small{font-size:.86rem}
+.informe-card small{color:var(--muted)}
+.informe .metrics{margin:14px 0}
+.informe .fill.muted-fill{opacity:.55}
+.metas{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.metas li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.metas li small{color:var(--muted)}
+.informe details.howto{margin-top:8px}
+/* De cada $100 */
+.hundred{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:14px 0 10px;gap:2px}
+.hundred span{display:block;background:var(--dot);min-width:3px}
+.hundred-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}
+.hundred-legend li{display:flex;align-items:center;gap:6px}
+.hundred-legend li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--dot)}
 /* Selectores debajo del gráfico y explicación plegada */
 .controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .panel>.controls:first-child{margin-top:0;padding-top:0;border-top:0}

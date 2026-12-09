@@ -279,6 +279,32 @@
       ]
     },
     {
+      "id": "anexo-3t-2026",
+      "name": "Anexo de ejecución desagregada al tercer trimestre de 2026",
+      "path": "data/execution/anexo-3t-2026.json",
+      "period": "Enero–septiembre 2026 frente a 2025",
+      "lastUpdate": "2026-12-09",
+      "source": "Bases de ejecución de la DG Contaduría 2023–2026, Expediente 3561/2026 e IPCBA; transcripto del anexo de ejecución desagregada CABA al 3T 2026",
+      "type": "calculation",
+      "description": "Cambios reales por programa, área, personal, ayudas, contratos y obras; ejecución sobre el vigente al 30/09/2026.",
+      "files": [
+        "data/execution/anexo-3t-2026.json"
+      ]
+    },
+    {
+      "id": "informes-areas-2027",
+      "name": "Informes por área sobre el Presupuesto 2027",
+      "path": "data/budget/2027/informes-areas.json",
+      "period": "2024–2027; ejecución 2026 al 30/09/2026",
+      "lastUpdate": "2026-12-09",
+      "source": "Informes por jurisdicción sobre el Proyecto de Presupuesto 2027 (diciembre de 2026), elaborados con las planillas del presupuesto, la ejecución de Contaduría y las metas físicas",
+      "type": "calculation",
+      "description": "Resumen de 13 informes: datos principales, sancionado y gastado a precios constantes, presupuesto 2027 por programa y metas físicas. Excluye al Instituto de Gestión Electoral.",
+      "files": [
+        "data/budget/2027/informes-areas.json"
+      ]
+    },
+    {
       "id": "caif",
       "name": "Caif",
       "path": "data/fiscal-results/caif.json",

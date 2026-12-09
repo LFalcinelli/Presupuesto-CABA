@@ -1,5 +1,11 @@
 # Cambios
 
+## 2026-12-09 · v2 · Informes por área y anexo por programa
+
+- Áreas y programas: 13 tarjetas con el resumen de los informes sobre el Presupuesto 2027 (sin el Instituto de Gestión Electoral). Cada ficha muestra lo principal, sancionado y gastado a precios constantes, el presupuesto 2027 por programa con su variación real, las metas físicas y el detalle plegado, con enlaces a los programas y a la ficha del área.
+- Cuentas 2026: nueva vista «Por programa» (anexo de ejecución desagregada al 3T): de dónde salió la suba del gasto, programas con más cambios, construcciones 2023–2026 y por función, obras principales, partidas con baja ejecución, seis áreas por programa y personal, ayudas, contratos y julio–septiembre. En Resumen, composición y ejecución por área o función; en Gastos, agrupación por área y por partida; en Ingresos, composición de los recursos del trimestre.
+- Presupuesto 2027 · Resumen: «De cada $100» y «2027 en cifras» en lugar del gráfico de gasto real 2027 frente a 2026.
+- Provincias: sólo el corte más reciente de cada año (sin «Enero–marzo 2026»), mapa a la altura del ranking y lupa de CABA. Gobierno: «Autoridades y funcionarios».
 ## 2026-12-09 · v2 · Lectura simple y datos a junio y septiembre
 
 - Cada bloque: hallazgo como título, gráfico, selectores debajo y un solo «Cómo se lee» plegado. Se retiran «En esta página», «Ver como tabla», la tira del trámite y las aclaraciones repetidas del flujo de dinero. El Presupuesto 2027 figura como ley aprobada.

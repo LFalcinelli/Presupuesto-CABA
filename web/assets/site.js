@@ -6,13 +6,13 @@
 const main=document.querySelector('main'), dialog=document.querySelector('#detail'), content=document.querySelector('#detail-content');
 const sections={inicio:'Inicio',presupuesto:'Presupuesto 2027',cuentas:'Cuentas 2026',historia:'Historia y comparación',gobierno:'Gobierno',fuentes:'Fuentes',buscar:'Buscar'};
 const budgetViews={resumen:'Resumen',gasto:'En qué se gasta',cambios:'Qué cambia',recursos:'De dónde sale',areas:'Áreas y programas',obras:'Obras'};
-const accountViews={resumen:'Resumen',gastos:'Gastos',ingresos:'Ingresos'};
+const accountViews={resumen:'Resumen',gastos:'Gastos',ingresos:'Ingresos',programas:'Por programa'};
 const historyViews={evolucion:'Treinta años',provincias:'Frente a las provincias'};
 const files={
   config:'config/site.json', map:'data/budget/2027/fiscal-map.json', project:'data/budget/2027/project.json',
-  comparison:'data/budget/2027/comparison-2026.json', areas:'data/budget/2027/area-reports.json', highlights:'data/budget/2027/area-highlights.json',
+  comparison:'data/budget/2027/comparison-2026.json', areas:'data/budget/2027/area-reports.json', informes:'data/budget/2027/informes-areas.json', highlights:'data/budget/2027/area-highlights.json',
   index:'data/budget/2027/search-index.json', investments:'data/budget/2027/investments.json', topics:'content/search-topics.json',
-  execution:'data/execution/ejecucion-3t-2026.json', q3:'data/budget/2026/2026-3.json', caif:'data/fiscal-results/caif.json',
+  execution:'data/execution/ejecucion-3t-2026.json', anexo:'data/execution/anexo-3t-2026.json', q3:'data/budget/2026/2026-3.json', caif:'data/fiscal-results/caif.json',
   history:'data/history/execution-history.json', usd:'data/history/usd-2026-3.json', pbg:'data/history/pbg-caba.json',
   provinces:'data/provinces/comparisons-argentina.json', paths:'data/provinces/province-paths.json',
   counts:'data/government/conduction-counts.json', directory:'data/government/government-directory.json'
@@ -160,17 +160,28 @@ async function budget(q){
     subnav('presupuesto',budgetViews,view,'Secciones del Presupuesto 2027')+body;
 }
 async function budgetSummary(){
-  const [project,comparison,q3,ex,caif]=await Promise.all([load('project'),load('comparison'),load('q3'),load('execution'),load('caif')]);
-  const s=summaryValues(project), c=caifPeriods(project,q3,ex,caif)['2027'];
-  const tot=comparison.totals, initial=comparison.groups.purposes.reduce((v,r)=>v+(r.initialReference||0),0);
-  const moments=[{label:'Sanción 2026',value:initial,muted:true},{label:'Vigente 2026',value:tot.reference,muted:true},{label:'2027',value:tot.project}];
+  const [project,q3,ex,caif,map,inv,{programs}]=await Promise.all([load('project'),load('q3'),load('execution'),load('caif'),load('map'),load('investments'),indexData()]);
+  const s=summaryValues(project), c=caifPeriods(project,q3,ex,caif)['2027'], total=map.totals.expense;
+  // De cada $100: lo que se paga, de mayor a menor.
+  const parts=map.nodes.filter(n=>n.parent==='gasto_total'&&n.view==='object'&&n.value>0).sort((a,b)=>b.value-a.value);
+  const short={'Servicios no personales':'Servicios','Bienes de consumo':'Insumos','Bienes de uso':'Obras y equipos','Servicio de la deuda':'Deuda','Activos financieros':'Préstamos y aportes'};
+  const hundred='<div class="hundred" role="img" aria-label="De cada $100 del gasto 2027: '+esc(parts.map(p=>(short[p.label]||p.label)+' $'+formatNumber(100*p.value/total,1)).join(', '))+'">'+parts.map((p,i)=>'<span style="width:'+(100*p.value/total).toFixed(3)+'%;--dot:'+chartPalette(i)+'"></span>').join('')+'</div>'+
+    '<ul class="hundred-legend">'+parts.map((p,i)=>'<li style="--dot:'+chartPalette(i)+'"><strong>$ '+formatNumber(100*p.value/total,p.value/total<.01?1:0)+'</strong> '+esc(short[p.label]||p.label)+'</li>').join('')+'</ul>';
+  const capital=map.nodes.find(n=>n.id==='econ_capital').value, interest=map.nodes.find(n=>n.id==='econ_intereses').value;
+  const live=programs.filter(p=>p.project2027>0).length, works=inv.projects.filter(p=>p.amounts[0]>0).length;
   return '<div class="metrics">'+card('Gasto total',money(s.fiscalExpense),exactMoney(s.fiscalExpense))+card('Recursos',money(s.fiscalRevenue),exactMoney(s.fiscalRevenue))+card('Resultado',signedMoney(s.financialResult),'Prácticamente en equilibrio','green')+'</div>'+
     '<section class="section panel"><p class="eyebrow">La cuenta de 2027</p><h2 class="h3">El ahorro corriente de '+money(c.currentIncome-c.currentExpense)+' paga las obras</h2>'+
     caifChart(c,'Cuenta ahorro–inversión 2027: de los ingresos corrientes al resultado')+
     howto(caifHow,source('law','Ley de Presupuesto 2027 · artículos 1 a 5'))+'</section>'+
-    '<section class="section panel"><p class="eyebrow">Tres momentos</p><h2 class="h3">2027 gasta lo mismo que 2026 descontada la inflación</h2><p class="small unit">Gasto total, billones de pesos de cada año</p>'+
-    '<div class="narrow-chart">'+columns(moments,{format:v=>trillions(v),label:'Gasto total: sanción 2026, vigente 2026 y presupuesto 2027',highlight:'2027',narrow:narrow(),width:narrow()?340:560,height:230})+'</div>'+
-    howto('Frente al presupuesto vigente a septiembre de 2026, 2027 cambia '+signedPct(tot.realVariationPct)+' en términos reales, con la inflación promedio prevista de '+formatNumber(comparison.deflator.percentage,1)+'%. La sanción es lo aprobado a fines de 2025; el vigente suma las modificaciones del año.',source('law','Ley 2027')+' · '+source('contaduria','Vigente 2026'))+'</section>';
+    '<section class="section panel"><p class="eyebrow">De cada $100 que gasta la Ciudad</p><h2 class="h3">$ '+formatNumber(100*parts[0].value/total,0)+' son sueldos</h2>'+hundred+
+    howto('Reparto del gasto total de 2027 según lo que se paga. Servicios son los contratados a terceros (por ejemplo recolección, limpieza, mantenimiento y vigilancia); transferencias, los subsidios, las becas y los aportes a otras instituciones; insumos, los bienes de consumo.',source('law','Ley 2027 · gasto por objeto'))+'</section>'+
+    '<section class="section">'+head('2027 en cifras','Lo que hay que saber del presupuesto')+
+    '<div class="metrics four">'+
+    card('Por habitante',money(s.perCapita),'Unos $ '+formatNumber(s.perCapita/365,0)+' por día por cada porteño')+
+    card('Obras y equipamiento',money(capital),share(capital,total)+' del gasto')+
+    card('Intereses de la deuda',money(interest),'$ '+formatNumber(100*interest/total,1)+' de cada $100')+
+    card('Programas y obras',formatNumber(live)+' programas',formatNumber(works)+' obras con fondos en 2027')+'</div>'+
+    howto('Por habitante: gasto total dividido por la población del Censo 2022 ('+formatNumber(project.population.value)+' personas). Obras y equipamiento es el gasto de capital.',source('law','Ley de Presupuesto 2027'))+'</section>';
 }
 const spendViews={purpose:'Para qué',who:'Quién lo administra',object:'Qué se paga',economic:'Corriente y capital'};
 async function spendView(q){
@@ -231,11 +242,53 @@ async function indexData(){
   return indexCache;
 }
 const realVs2026=(e,deflator)=>e.comparisonStatus==='continues'&&e.current2026>0?100*(e.project2027/deflator/e.current2026-1):NaN;
+// ---------- Informes por área (resumen de los informes sobre el Presupuesto 2027) ----------
+const mill=x=>x*1e6;
+const histLabel=h=>h.year+' · '+({gastado:'gastado',vigente:'vigente a septiembre',proyecto:'proyecto'}[h.realBasis]||'');
+function informeCards(list){
+  return '<section class="section" id="informes"><h2 class="h3">Informes por área</h2><p class="small unit">Resumen de cada informe: presupuesto 2027 y variación real frente al vigente 2026. Tocá una tarjeta para ver el detalle.</p>'+
+    '<ul class="informe-cards">'+list.map(r=>'<li><a class="panel informe-card" href="'+route('presupuesto',{vista:'areas',informe:r.id})+'" data-informe="'+esc(r.id)+'"><span class="eyebrow">'+esc(r.title)+'</span><strong>'+compactMoney(mill(r.budget2027))+'</strong>'+
+      (Number.isFinite(r.realVsCurrent2026)?'<span class="'+tone(r.realVsCurrent2026)+'">'+signedPct(r.realVsCurrent2026)+' real frente al vigente 2026</span>':'')+
+      (Number.isFinite(r.shareOfCity)?'<small>'+formatShare(r.shareOfCity)+' del gasto de la Ciudad</small>':'')+'</a></li>').join('')+'</ul></section>';
+}
+function informeView(doc,r,areas){
+  const h26=r.history.find(h=>h.year===2026)||{}, hist=r.history.filter(h=>Number.isFinite(h.real2026));
+  const maxH=Math.max(...hist.map(h=>h.real2026),1);
+  const nominal=h=>[h.sanctioned?'Sancionado '+compactMoney(mill(h.sanctioned)):'',h.current&&h.year!==2026?'vigente '+compactMoney(mill(h.current)):'',h.executed?'gastado '+compactMoney(mill(h.executed))+(h.executedCut?' a '+h.executedCut:''):'',h.project?'proyecto '+compactMoney(mill(h.project)):'' ].filter(Boolean).join(' · ').replace(/^./,c=>c.toUpperCase())+' (pesos corrientes)';
+  const th=r.themes||[], thMax=Math.max(...th.map(t=>t.project2027),1), thSum=th.reduce((v,t)=>v+t.project2027,0);
+  const metric=(label,value,note,cls)=>card(label,value,note,cls);
+  const fmtN=x=>Number.isFinite(x)?formatNumber(x):'—';
+  const targets=(r.targets||[]).filter(t=>t.indicator||t.note).slice(0,12);
+  const links=r.codes.map(c=>{const a=areas.find(x=>x.areaCode===c);return a?'<a class="button" href="'+route('presupuesto',{vista:'areas',nodo:c})+'">Programas de '+esc(pretty(a.name))+'</a>':'';}).join('');
+  return '<nav class="crumbs" aria-label="Ubicación"><a href="'+route('presupuesto',{vista:'areas'})+'#informes">Informes por área</a> › <span>'+esc(r.title)+'</span></nav>'+
+    '<h2 class="h3">'+esc(r.title)+': '+compactMoney(mill(r.budget2027))+' en 2027</h2><p class="small unit">'+esc(r.jurisdictionNames.join(' · '))+'</p>'+
+    '<div class="metrics'+(Number.isFinite(r.realVsSanctioned2026)&&Number.isFinite(h26.executedShareOfCurrentPct)?' four':'')+'">'+metric('Presupuesto 2027',compactMoney(mill(r.budget2027)),Number.isFinite(r.shareOfCity)?formatShare(r.shareOfCity)+' del gasto de la Ciudad':'Pesos corrientes')+
+      (Number.isFinite(r.realVsCurrent2026)?metric('Frente al vigente 2026',signedPct(r.realVsCurrent2026),'Sin inflación',tone(r.realVsCurrent2026)):'')+
+      (Number.isFinite(r.realVsSanctioned2026)?metric('Frente a lo sancionado 2026',signedPct(r.realVsSanctioned2026),'Sin inflación',tone(r.realVsSanctioned2026)):'')+
+      (Number.isFinite(h26.executedShareOfCurrentPct)?metric('Ejecutado 2026',formatShare(h26.executedShareOfCurrentPct),'Del vigente, a septiembre'):'')+'</div>'+
+    (r.scope?'<p>'+esc(r.scope)+'</p>':'')+
+    '<section class="comparison"><h3>Lo principal</h3><ul class="highlights">'+r.highlights.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>'+
+    (hist.length?'<section class="comparison" id="informe-historia"><h3>Sancionado, gastado y propuesto, a precios constantes</h3><p class="small unit">Millones de pesos de 2026</p>'+
+      bars(hist.map(h=>[histLabel(h),mill(h.real2026),mill(maxH),h.year===2027?'':'muted-fill',esc(nominal(h))]))+
+      ((r.historyNotes||[]).length?'<ul class="highlights small">'+r.historyNotes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</section>':'')+
+    (th.length?'<section class="comparison" id="informe-temas"><h3>Dónde está la plata en 2027</h3><p class="small unit">Presupuesto 2027 por programa o subjurisdicción; variación real frente al vigente 2026</p>'+
+      bars(th.map(t=>[t.name,mill(t.project2027),mill(thMax),'',(Number.isFinite(t.realVsCurrentPct)?signedPct(t.realVsCurrentPct)+' real':'')+(t.current2026?' · vigente 2026 '+compactMoney(mill(t.current2026)):'')]))+
+      (thSum<r.budget2027*0.97?'<p class="small">Selección de programas: suman '+compactMoney(mill(thSum))+' de '+compactMoney(mill(r.budget2027))+'.</p>':'')+'</section>':'')+
+    (targets.length?'<section class="comparison" id="informe-metas"><h3>Metas físicas</h3><ul class="metas">'+targets.map(t=>'<li><strong>'+esc(t.program)+'</strong>'+(t.indicator?'<span>'+esc(t.indicator)+': '+fmtN(t.value2026)+' en 2026 → '+fmtN(t.value2027)+' en 2027'+(Number.isFinite(t.changePct)?' ('+signedPct(t.changePct)+')':'')+'</span>':'')+
+      (t.progress2026?'<small>'+esc(t.progress2026)+'</small>':'')+(t.note?'<small>'+esc(t.note)+'</small>':'')+'</li>').join('')+'</ul></section>':'')+
+    ((r.sections||[]).length?'<section class="comparison"><h3>Más información</h3>'+r.sections.map(s=>'<details class="howto"><summary>'+esc(s.title)+'</summary><ul class="highlights">'+s.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul></details>').join('')+'</section>':'')+
+    controls(links,'<button type="button" class="button" data-area="'+esc(r.codes[0])+'">Ficha del área</button>')+
+    howto(doc.basis+' '+doc.units+' Las variaciones reales son las informadas en cada informe.',source('law','Presupuesto 2027 · planillas')+' · '+source('contaduria','Ejecución 2026'),'Fuentes y criterios');
+}
 async function areasView(q){
   const {idx,areas,programs,principals}=await indexData();
+  if(q.get('informe')){
+    const doc=await load('informes'), r=doc.reports.find(x=>x.id===q.get('informe'));
+    if(r)return '<section class="section" id="explorador">'+head('Presupuesto 2027','Áreas y programas')+'<div class="panel informe">'+informeView(doc,r,areas)+'</div></section>';
+  }
   const mode=pick(q,'por',exploreModes,'area'), code=q.get('nodo'), area=areas.find(a=>a.areaCode===code);
   const total=areas.reduce((v,a)=>v+a.project2027,0);
-  let body;
+  let body, informes='';
   if(mode==='partida'){
     const rows=principals.filter(p=>p.project2027>0);
     body='<h2 class="h3">Qué se paga con el presupuesto</h2><p class="small unit">Partidas principales del gasto 2027</p>'+
@@ -249,11 +302,12 @@ async function areasView(q){
   }else{
     body='<h2 class="h3">Las 22 áreas del presupuesto</h2><p class="small unit">Gasto 2027 · tocá un área para ver sus programas</p>'+
       treemap(areas.map(a=>({id:a.areaCode,label:pretty(a.name),value:a.project2027})),{total,format:money,label:'Gasto 2027 por área',height:narrow()?460:480,kind:'explore'});
+    informes=informeCards((await load('informes')).reports);
   }
   return '<section class="section" id="explorador">'+head('Presupuesto 2027','Áreas y programas')+
     '<div class="panel">'+body+
     controls(toggles('explore-mode',exploreModes,mode,'Cómo explorar'),'<a class="button" href="'+route('buscar')+'">Buscar un programa</a>')+
-    howto('Cada rectángulo es proporcional a su presupuesto 2027. Al abrir un programa se ve en qué gasta, sus metas para 2027 y cuánto ejecutó en 2026. La comparación con 2026 descuenta la inflación prevista de '+formatNumber((idx.deflator-1)*100,1)+'% y sólo se muestra cuando el programa continúa con las mismas funciones.',source('law','Ley 2027 · planillas por jurisdicción')+' · '+source('contaduria','Ejecución 2026'))+'</div></section>';
+    howto('Cada rectángulo es proporcional a su presupuesto 2027. Al abrir un programa se ve en qué gasta, sus metas para 2027 y cuánto ejecutó en 2026. La comparación con 2026 descuenta la inflación prevista de '+formatNumber((idx.deflator-1)*100,1)+'% y sólo se muestra cuando el programa continúa con las mismas funciones.',source('law','Ley 2027 · planillas por jurisdicción')+' · '+source('contaduria','Ejecución 2026'))+'</div></section>'+informes;
 }
 async function openArea(code){
   const [a,h,map]=await Promise.all([load('areas'),load('highlights'),load('map')]);
@@ -350,7 +404,7 @@ function accRows(ex,group){return ex.rows.filter(r=>r.group===group);}
 async function accounts(q){
   const view=pick(q,'vista',accountViews,'resumen');
   const [ex,q3]=await Promise.all([load('execution'),load('q3')]);
-  const body=await ({resumen:()=>accountsSummary(ex,q3,q),gastos:()=>accountsSpending(ex,q),ingresos:()=>accountsRevenue(ex,q)}[view]());
+  const body=await ({resumen:()=>accountsSummary(ex,q3,q),gastos:()=>accountsSpending(ex,q),ingresos:()=>accountsRevenue(ex,q),programas:()=>accountsPrograms(q)}[view]());
   return intro('Cuentas 2026','Cómo se ejecutó 2026','Lo que la Ciudad gastó y recaudó hasta el 30 de septiembre, frente a los mismos meses de años anteriores.')+
     subnav('cuentas',accountViews,view,'Secciones de las cuentas 2026')+body;
 }
@@ -373,11 +427,13 @@ async function accountsSummary(ex,q3,q){
   const recQ3=v(rec.sep['2026']-rec.jun['2026'],(rec.sep['2025']-rec.jun['2025'])*P.q3(2025)), recYtd=v(rec.sep['2026']*P.ytd(2026),rec.sep['2025']*P.ytd(2025));
   const taxQ3=v(recRow('1.11').sep['2026']-recRow('1.11').jun['2026'],(recRow('1.11').sep['2025']-recRow('1.11').jun['2025'])*P.q3(2025));
   // Composición del gasto de julio–septiembre por inciso.
-  const incisos=accRows(ex,'Inciso').map(r=>({id:r.code,label:pretty(r.name),value:r.sep['2026']-r.jun['2026']})).filter(r=>r.value>0);
-  const q3Total=incisos.reduce((s,r)=>s+r.value,0), personal=incisos.find(r=>r.id==='1');
-  // Ejecución por jurisdicción frente al vigente.
-  const all=q.get('todas')==='1';
-  const jur=accRows(ex,'Jurisdicción').filter(r=>r.current2026>0).map(r=>({label:pretty(r.name),pct:100*r.sep['2026']/r.current2026,note:money(r.sep['2026'])+' de '+money(r.current2026)})).sort((a,b)=>b.pct-a.pct);
+  const compKey=pick(q,'comp',compOptions,'tipo'), compGroup={tipo:'Inciso',area:'Jurisdicción',funcion:'Función'}[compKey];
+  const incisos=accRows(ex,compGroup).map(r=>({id:r.code,label:pretty(r.name),value:r.sep['2026']-r.jun['2026']})).filter(r=>r.value>0).sort((a,b)=>b.value-a.value);
+  const q3Total=incisos.reduce((s,r)=>s+r.value,0), top=incisos[0];
+  const compTitle={tipo:'Los sueldos fueron el '+share(top.value,q3Total)+' del gasto de julio–septiembre',area:top.label+' y '+incisos[1].label+' sumaron el '+share(top.value+incisos[1].value,q3Total)+' del gasto de julio–septiembre',funcion:top.label+' fue el '+share(top.value,q3Total)+' del gasto de julio–septiembre'}[compKey];
+  // Ejecución frente al vigente, por área o por función.
+  const all=q.get('todas')==='1', ejKey=pick(q,'ejec',ejecOptions,'area');
+  const jur=accRows(ex,ejKey==='area'?'Jurisdicción':'Función').filter(r=>r.current2026>0).map(r=>({label:pretty(r.name),pct:100*r.sep['2026']/r.current2026,note:money(r.sep['2026'])+' de '+money(r.current2026)})).sort((a,b)=>b.pct-a.pct);
   const execTotal=100*total.sep['2026']/total.current2026;
   // Corriente y capital.
   const eco=accRows(ex,'Carácter económico'), sum=(pre,k)=>eco.filter(r=>r.code.startsWith(pre)).reduce((s,r)=>s+(k==='cur'?r.current2026:r.sep['2026']),0);
@@ -400,7 +456,7 @@ async function accountsSummary(ex,q3,q){
     placa({over:'Gasto · julio a septiembre',title:'En el tercer trimestre se gastó '+signedPct(q3v)+' real frente a 2025',unit:unitQ,chart:columns(q3s,{format:x=>trillions(x),label:'Gasto de julio–septiembre 2023–2026 en pesos de hoy',highlight:'2026',narrow:narrow(),width:narrow()?340:520,height:230})})+
     placa({over:'Saldo · acumulado en el año',title:'A septiembre, el superávit es de '+money(s26)+', menor que en 2025',unit:'Resultado acumulado a cada fin de trimestre, en pesos de julio–septiembre de 2026',chart:lineChart({years:qLabels,series:saldo,format:money,axisFormat:x=>trillions(x,1),label:'Resultado financiero acumulado por trimestre, 2023–2026',narrow:narrow(),width:narrow()?340:520,height:240}),note:'En 2025 era de '+money(s25)+'. El último trimestre suele cerrar en rojo por el aguinaldo y las obras.'})+
     placa({over:'Recursos · julio a septiembre',title:'Los recursos crecieron '+signedPct(recQ3)+' real gracias a la diferencia de cambio',unit:'Aporte de cada rubro al cambio real frente a julio–septiembre de 2025',chart:diverging(parts,{format:x=>(x>0?'+':'')+compactMoney(x),label:'Aporte de cada rubro al cambio real de los recursos'}),note:'De enero a septiembre los recursos cayeron '+formatShare(Math.abs(recYtd))+' real.'})+
-    placa({over:'Gasto · en qué se usó',title:'Los sueldos fueron el '+share(personal.value,q3Total)+' del gasto de julio–septiembre',unit:'Gasto de julio–septiembre de 2026 por tipo de gasto',chart:treemap(incisos,{total:q3Total,format:money,label:'Composición del gasto de julio–septiembre 2026',height:300})})+
+    placa({id:'composicion',over:'Gasto · en qué se usó',title:compTitle,unit:'Gasto de julio–septiembre de 2026 por '+compOptions[compKey].toLowerCase(),chart:treemap(incisos,{total:q3Total,format:money,label:'Composición del gasto de julio–septiembre 2026',height:300})+controls(toggles('comp',compOptions,compKey,'Composición'))})+
     placa({over:'Ejecución · corriente y capital',title:'Las obras van más lentas que el funcionamiento',unit:'Gastado a septiembre sobre presupuesto vigente',chart:progressList([{label:'Gasto corriente',pct:cur,note:money(sum('21','sep'))+' de '+money(sum('21','cur'))},{label:'Gasto de capital',pct:cap,note:money(sum('22','sep'))+' de '+money(sum('22','cur'))},{label:'Total',pct:execTotal,note:money(total.sep['2026'])+' de '+money(total.current2026)}],{label:'Ejecución corriente y de capital'}),note:'La marca indica el 75% del año transcurrido.'})+
     placa({over:'Deuda · stock',title:'La deuda bajó '+formatShare(Math.abs(debtReal))+' real en 2026',unit:'Billones de pesos de julio–septiembre de 2026',chart:columns(debt,{format:x=>trillions(x),label:'Stock de deuda en pesos de hoy',highlight:debt.at(-1).label,narrow:narrow(),width:narrow()?340:520,height:220}),note:'En dólares pasó de US$ '+formatNumber(usd[0].directUSD/1e6)+' millones a US$ '+formatNumber(usd.at(-1).directUSD/1e6)+' millones (dato provisorio).'})+
     '</div>'+
@@ -409,24 +465,64 @@ async function accountsSummary(ex,q3,q){
     caifChart(cp,'Cuenta ahorro–inversión: '+cp.label)+
     controls(toggles('caif',caifOptions,caifKey,'Período de la cuenta'))+
     howto(caifHow,source('contaduria','Contaduría · ejecución trimestral'))+'</section>'+
-    '<section class="section" id="ejecucion-areas">'+head('Ejecución · por área','¿Cuánto de lo presupuestado ya se gastó?')+
-    '<div class="panel">'+progressList(all?jur:jur.slice(0,12),{label:'Ejecución 2026 por jurisdicción'})+
-    controls('<a class="button" href="'+esc(route('cuentas',all?{}:{todas:'1'}))+'">'+(all?'Ver sólo las 12 primeras':'Ver las '+jur.length+' jurisdicciones')+'</a>')+
-    howto('Gastado a septiembre sobre el presupuesto vigente de cada jurisdicción; la marca indica el 75% del año. Servicio de la deuda y Obligaciones del Tesoro se ejecutan según vencimientos: su ritmo no sigue el calendario.',source('contaduria','Contaduría · Expediente 3561/2026'))+'</div></section>';
+    '<section class="section" id="ejecucion-areas">'+head('Ejecución · '+(ejKey==='area'?'por área':'por función'),'¿Cuánto de lo presupuestado ya se gastó?')+
+    '<div class="panel">'+progressList(all?jur:jur.slice(0,12),{label:'Ejecución 2026 por '+(ejKey==='area'?'jurisdicción':'función')})+
+    controls(toggles('ejec',ejecOptions,ejKey,'Ver ejecución'),(jur.length>12?'<a class="button" href="'+esc(route('cuentas',{...(ejKey==='area'?{}:{ejec:ejKey}),...(all?{}:{todas:'1'})}))+'">'+(all?'Ver sólo las 12 primeras':'Ver las '+jur.length)+'</a>':''))+
+    howto('Gastado a septiembre sobre el presupuesto vigente; la marca indica el 75% del año. Servicio de la deuda y Obligaciones del Tesoro se ejecutan según vencimientos: su ritmo no sigue el calendario.',source('contaduria','Contaduría · Expediente 3561/2026'))+'</div></section>';
 }
-const accGroups={'Finalidad':'Finalidad','Función':'Función','Inciso':'Qué se paga'}, accPeriods={ytd:'Enero–septiembre',q3:'Julio–septiembre'};
+const compOptions={tipo:'Tipo de gasto',area:'Área',funcion:'Función'}, ejecOptions={area:'Por área',funcion:'Por función'};
+// ---------- Cuentas 2026 · por programa (anexo de ejecución desagregada) ----------
+const bn=x=>x*1e9, signedBn=x=>(x>0?'+':'')+compactMoney(bn(x));
+const pctNote=r=>[Number.isFinite(r.ytd)?signedPct(r.ytd)+' real':'',Number.isFinite(r.exec)?'ejecutado '+formatShare(r.exec):''].filter(Boolean).join(' · ');
+const deltaRows=(rows,note=pctNote)=>rows.map((r,i)=>({id:String(i),label:r.label,value:bn(r.delta),note:note(r)}));
+async function accountsPrograms(q){
+  const a=await load('anexo');
+  const areaOpts=Object.fromEntries(a.areas.map(x=>[x.id,x.name])), key=pick(q,'ambito',areaOpts,a.areas[0].id), ar=a.areas.find(x=>x.id===key);
+  const topicOpts={personal:'Personal',ayudas:'Ayudas y subsidios',contratos:'Contratos y servicios',trimestre:'Julio–septiembre'}, topic=pick(q,'tema',topicOpts,'personal');
+  const t={personal:a.personnel,ayudas:a.transfers,contratos:a.contracts,trimestre:a.q3Items}[topic];
+  const c=a.construction, fmtD=x=>(x>0?'+':'')+compactMoney(x);
+  const topicExtra=topic==='personal'?'<h4 class="sub">Mayores subas de la planta, por área</h4>'+diverging(a.personnel.byArea.map((r,i)=>({id:String(i),label:r.label,value:bn(r.permanent+r.transitory),note:'Permanente '+signedBn(r.permanent)+' ('+signedPct(r.permanentPct)+') · transitoria '+signedBn(r.transitory)+' ('+signedPct(r.transitoryPct)+')'})),{format:fmtD,label:'Suba de la planta por área'})+'<ul class="highlights">'+a.personnel.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>'
+    :topic==='ayudas'?'<h4 class="sub">'+esc(t.operators.title)+'</h4><p class="small">$ '+formatNumber(t.operators.total)+' millones para '+t.operators.lines+' líneas. '+esc(t.operators.note)+'</p>'+bars(t.operators.rows.map(r=>[r.label,r.value*1e6,t.operators.rows[0].value*1e6,'',formatShare(r.share)+' de lo aprobado']))
+    :topic==='contratos'?'<p class="small">'+esc(t.total.label)+': '+signedBn(t.total.delta)+' ('+signedPct(t.total.ytd)+' real).</p>':'';
+  return '<section class="section panel minute"><p class="eyebrow">Lo principal · enero a septiembre de 2026</p><ul>'+a.summary.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></section>'+
+    '<div class="placas">'+
+    placa({over:'Gasto · enero a septiembre',title:'La suba de '+compactMoney(bn(a.bridge.total))+' se explica por anticipos y ayudas a privados',unit:'Cambio real frente a 2025, en pesos de julio–septiembre de 2026',chart:diverging(deltaRows(a.bridge.rows,()=>''),{format:fmtD,label:a.bridge.title}),note:a.bridge.note})+
+    placa({over:'Programas · enero a septiembre',title:'Los programas que más cambiaron',unit:'Cambio real frente a 2025, en pesos de julio–septiembre de 2026',chart:diverging(deltaRows(a.programChanges.rows),{format:fmtD,label:a.programChanges.title}),note:a.programChanges.note})+
+    placa({over:'Obras · partida Construcciones',title:'Construcciones: '+signedPct(100*(c.ytd[3]/c.ytd[2]-1))+' real frente a 2025',unit:'Enero–septiembre de cada año, billones de pesos de julio–septiembre de 2026',chart:columns(c.years.map((y,i)=>({label:y,value:bn(c.ytd[i])})),{format:x=>trillions(x),label:'Construcciones enero–septiembre 2023–2026',highlight:'2026',narrow:narrow(),width:narrow()?340:520,height:220}),note:c.lead})+
+    placa({over:'Obras · por función',title:'Bajaron las obras de seguridad y vivienda; subieron las de educación y salud',unit:'Cambio real de la partida Construcciones, enero–septiembre',chart:diverging(deltaRows(c.byFunction),{format:fmtD,label:'Construcciones por función'})})+
+    placa({over:'Obras y equipamiento',title:'Gasto registrado en las principales obras',unit:'Ejecutado a septiembre sobre el vigente 2026',chart:progressList(a.works.rows.map(r=>({label:r.label,pct:r.exec,note:'$ '+formatNumber(r.executed)+'.000 millones'+(r.budget?' de $ '+formatNumber(r.budget)+'.000 millones':'')})),{label:a.works.title}),note:a.works.note})+
+    placa({over:'Ejecución',title:a.lagging.title,unit:'Ejecutado a septiembre sobre el vigente 2026',chart:progressList(a.lagging.rows.map(r=>({label:r.label,pct:r.exec})),{label:a.lagging.title}),note:'La marca indica el 75% del año transcurrido.'})+
+    '</div>'+
+    '<section class="section panel" id="por-area"><p class="eyebrow">'+esc(ar.name)+' · enero a septiembre</p><h2 class="h3">'+esc(ar.lead)+'</h2>'+
+    '<div class="metrics">'+card('Gastado a septiembre',compactMoney(bn(ar.total)),'Pesos de julio–septiembre de 2026')+card('Frente a 2025',signedPct(ar.real)+' real','Mismo período',ar.real<0?'red':'')+card('Ejecutado',formatShare(ar.exec),'Del vigente 2026')+'</div>'+
+    '<p class="small unit">Programas seleccionados: cambio real frente a 2025</p>'+diverging(deltaRows(ar.rows),{format:fmtD,label:'Programas de '+ar.name})+
+    (ar.extra?'<h4 class="sub">'+esc(ar.extraTitle)+'</h4><p class="small">'+esc(ar.extraNote)+'</p>'+diverging(deltaRows(ar.extra),{format:fmtD,label:ar.extraTitle}):'')+
+    (ar.note?'<p class="small">'+esc(ar.note)+'</p>':'')+
+    controls(toggles('ambito',areaOpts,key,'Área'))+'</section>'+
+    '<section class="section panel" id="por-tema"><p class="eyebrow">'+esc(t.title)+'</p><h2 class="h3">'+esc(t.lead)+'</h2><p class="small unit">Cambio real frente a 2025, en pesos de julio–septiembre de 2026</p>'+
+    diverging(deltaRows(t.rows),{format:fmtD,label:t.title})+(t.note?'<p class="small">'+esc(t.note)+'</p>':'')+topicExtra+
+    controls(toggles('tema',topicOpts,topic,'Tema'))+'</section>'+
+    howto('Gasto devengado de enero a septiembre, llevado a pesos de julio–septiembre de 2026 con el IPCBA y comparado con el mismo período de 2025. «Ejecutado» es lo registrado al 30/09 sobre el presupuesto vigente: no mide avance de obra. Las cifras de 2026 son provisorias.',source('contaduria','Contaduría · bases de ejecución')+' · '+source('ipcba','IPCBA'),'Cómo se calcula y fuentes');
+}
+const accGroups={'Finalidad':'Finalidad','Función':'Función','Jurisdicción':'Área','Inciso':'Qué se paga','Partida principal':'Detalle'}, accPeriods={ytd:'Enero–septiembre',q3:'Julio–septiembre'};
 function accountsSpending(ex,q){
   const P=prices(ex), group=pick(q,'agrupar',accGroups,'Función'), period=pick(q,'periodo',accPeriods,'ytd');
   const val=(r,y)=>period==='ytd'?r.sep[y]*P.ytd(+y):(r.sep[y]-r.jun[y])*P.q3(+y);
-  const rows=accRows(ex,group).filter(r=>r.sep['2025']>0&&r.sep['2026']>0).map(r=>({id:r.code,label:pretty(r.name),value:100*(val(r,'2026')/val(r,'2025')-1),note:money(val(r,'2026'))+' en 2026'})).sort((a,b)=>b.value-a.value);
+  let base=accRows(ex,group).filter(r=>r.sep['2025']>0&&r.sep['2026']>0);
+  // Detalle: las 14 partidas más grandes de 2026; el resto queda fuera del gráfico.
+  if(group==='Partida principal')base=base.sort((a,b)=>val(b,'2026')-val(a,'2026')).slice(0,14);
+  const rows=base.map(r=>({id:r.code,label:sentence(r.name),value:100*(val(r,'2026')/val(r,'2025')-1),note:money(val(r,'2026'))+' en 2026'})).sort((a,b)=>b.value-a.value);
   const total=ex.rows.find(r=>r.group==='Total');
+  // Jefatura de Gabinete y Espacio Público se reparten la higiene urbana de forma distinta en 2026: se lee mejor el conjunto.
+  const pairJ=['21','35'].map(c=>accRows(ex,'Jurisdicción').find(r=>r.code===c)), joint=y=>pairJ.reduce((s,r)=>s+val(r,y),0);
+  const jointNote=group==='Jurisdicción'?'<p class="callout compact">Jefatura de Gabinete y Espacio Público e Higiene se repartieron de otra manera los programas de higiene urbana en 2026. Juntas cambiaron '+signedPct(100*(joint('2026')/joint('2025')-1))+' real.</p>':'';
   const series=accRows(ex,'Finalidad').map((r,i)=>({name:pretty(r.name),values:Object.fromEntries(years.map(y=>[y,val(r,y)])),color:chartPalette(i)}));
   return '<section class="section">'+head('Gastos 2026','¿Qué gastos subieron y cuáles bajaron?')+
     '<div class="metrics">'+card('Gasto '+accPeriods[period].toLowerCase(),money(val(total,'2026')),signedPct(100*(val(total,'2026')/val(total,'2025')-1))+' real frente a 2025')+card('Frente a 2024',signedPct(100*(val(total,'2026')/val(total,'2024')-1))+' real','Mismo período')+card('Frente a 2023',signedPct(100*(val(total,'2026')/val(total,'2023')-1))+' real','Mismo período')+'</div>'+
     '<div class="panel section-tight"><p class="small unit">Variación real frente al mismo período de 2025</p>'+
-    diverging(rows,{format:signedPct,label:'Variación real del gasto 2026 frente a 2025 por '+accGroups[group].toLowerCase()})+
+    diverging(rows,{format:signedPct,label:'Variación real del gasto 2026 frente a 2025 por '+accGroups[group].toLowerCase(),max:group==='Finalidad'||group==='Función'?undefined:Math.max(...rows.map(r=>Math.abs(r.value)).filter(x=>x<150),30)})+jointNote+
     controls(toggles('acc-group',accGroups,group,'Agrupar por'),toggles('acc-period',accPeriods,period,'Período'))+
-    howto('Cada período se lleva a pesos de julio–septiembre de 2026 con el IPCBA antes de comparar.',source('contaduria','Contaduría · ejecución por finalidad, función e inciso')+' · '+source('ipcba','IPCBA'))+'</div>'+
+    howto('Cada período se lleva a pesos de julio–septiembre de 2026 con el IPCBA antes de comparar. «Detalle» muestra las 14 partidas más grandes de 2026. Las barras de las subas muy grandes (por ejemplo, activos financieros o reasignaciones entre áreas) se recortan para que el resto se lea.',source('contaduria','Contaduría · ejecución por finalidad, función e inciso')+' · '+source('ipcba','IPCBA'))+'</div>'+
     '<div class="panel section"><h3>Gasto por finalidad, 2023–2026</h3><p class="small unit">'+accPeriods[period]+' de cada año, en pesos de julio–septiembre de 2026</p>'+lineChart({years,series,format:money,axisFormat:x=>trillions(x,1),label:'Gasto por finalidad 2023–2026',narrow:narrow()})+'</div></section>';
 }
 function accountsRevenue(ex,q){
@@ -439,6 +535,11 @@ function accountsRevenue(ex,q){
   // La diferencia de cambio multiplica su valor: se recorta su barra para que el resto se lea.
   const scale=Math.max(...rows.filter(r=>r.id!=='1.12.9.1.11').map(r=>Math.abs(r.value)));
   const iibb=rec.find(r=>r.code==='1.11.3.6');
+  // De dónde vino cada peso de julio–septiembre.
+  const q3v=code=>{const r=ex.rows.find(x=>x.group==='Recurso'&&x.code===code);return r.sep['2026']-r.jun['2026'];};
+  const q3Tot=q3v('total'), mixParts=[['iibb','Ingresos Brutos',q3v('1.11.3.6')],['trib','Otros impuestos y coparticipación',q3v('1.11')-q3v('1.11.3.6')],['notrib','Ingresos no tributarios',q3v('1.12')],['transf','Transferencias corrientes',q3v('1.17')]];
+  mixParts.push(['otros','Otros recursos',q3Tot-mixParts.reduce((s,p)=>s+p[2],0)]);
+  const mix=mixParts.map(([id,label,value])=>({id,label,value}));
   const ytdSeries=[{name:'Recursos realizados',values:Object.fromEntries(['2024','2025','2026'].map(y=>[y,total.sep[y]*P.ytd(+y)])),color:chartPalette(1)},{name:'Ingresos Brutos',values:Object.fromEntries(['2024','2025','2026'].map(y=>[y,iibb.sep[y]*P.ytd(+y)])),color:chartPalette(0)}];
   return '<section class="section">'+head('Recursos 2026','¿Cómo vino la recaudación?')+
     '<div class="metrics">'+card('Recursos '+accPeriods[period].toLowerCase(),money(val(total,'2026')),signedPct(100*(val(total,'2026')/val(total,'2025')-1))+' real frente a 2025')+card('Ingresos Brutos',money(val(iibb,'2026')),signedPct(100*(val(iibb,'2026')/val(iibb,'2025')-1))+' real',val(iibb,'2026')<val(iibb,'2025')?'red':'')+card('Recaudado sobre lo previsto',formatShare(100*total.sep['2026']/total.current2026),'De '+money(total.current2026)+' estimados para 2026')+'</div>'+
@@ -446,6 +547,9 @@ function accountsRevenue(ex,q){
     diverging(rows,{format:signedPct,label:'Variación real de los recursos 2026 frente a 2025',max:scale})+
     controls(toggles('acc-period',accPeriods,period,'Período'))+
     howto('La diferencia de cambio es la ganancia contable por la suba del dólar sobre activos en moneda extranjera: no es recaudación. Su barra se recorta para que el resto se lea. Pesos de julio–septiembre de 2026.',source('contaduria','Contaduría · recursos por rubro'))+'</div>'+
+    '<div class="panel section"><p class="eyebrow">Julio a septiembre de 2026</p><h3>Ingresos Brutos aportó '+share(mix[0].value,q3Tot)+' de los recursos</h3><p class="small unit">Recursos realizados de julio–septiembre de 2026: '+money(q3Tot)+'</p>'+
+    treemap(mix,{total:q3Tot,format:money,label:'Composición de los recursos de julio–septiembre 2026',height:300})+
+    howto('Otros impuestos incluye ABL, Sellos, Patentes y la coparticipación federal. Los ingresos no tributarios incluyen la diferencia de cambio.',source('contaduria','Contaduría · recursos por rubro'))+'</div>'+
     '<div class="panel section"><h3>Enero a septiembre, 2024–2026</h3><p class="small unit">Pesos de julio–septiembre de 2026</p>'+lineChart({years:['2024','2025','2026'],series:ytdSeries,format:money,axisFormat:x=>trillions(x,0),label:'Recursos e Ingresos Brutos enero–septiembre 2024–2026',narrow:narrow()})+'</div></section>';
 }
 
@@ -520,14 +624,18 @@ async function provincesView(q){
   const [c,paths]=await Promise.all([load('provinces'),load('paths')]);
   const list=c.indicators.filter(i=>cmpIndicators.includes(i.id));
   const ind=list.find(i=>i.id===q.get('indicador'))||list[0];
-  const periods=ind.availablePeriods.filter(id=>c.periods.find(p=>p.id===id)?.kind!=='budget'), period=periods.includes(q.get('periodo'))?q.get('periodo'):periods[0];
+  // Un solo corte por año: el acumulado más reciente reemplaza a los anteriores (enero–junio deja atrás a enero–marzo).
+  const latest=id=>{const [y,qq]=id.split('-');return !ind.availablePeriods.some(o=>{const [y2,q2]=o.split('-');return y2===y&&+q2>+qq&&c.periods.find(p=>p.id===o)?.kind!=='budget';});};
+  const periods=ind.availablePeriods.filter(id=>c.periods.find(p=>p.id===id)?.kind!=='budget'&&latest(id)), period=periods.includes(q.get('periodo'))?q.get('periodo'):periods[0];
   const per=c.periods.find(p=>p.id===period), fmt=cmpFormat(ind);
   const rows=per.rows.map(r=>({id:r.id,name:r.name,value:cmpValue(ind,r)})).filter(r=>Number.isFinite(r.value)).sort((a,b)=>b.value-a.value);
   const pos=rows.findIndex(r=>r.id==='02')+1, caba=rows.find(r=>r.id==='02');
   const max=Math.max(...rows.map(r=>Math.abs(r.value)));
   const sorted=rows.map(r=>r.value).sort((a,b)=>a-b), cls=v=>Math.min(4,Math.floor(5*sorted.indexOf(v)/sorted.length));
   const byId=new Map(rows.map(r=>[r.id,r]));
-  const map='<svg class="map" viewBox="'+paths.viewBox+'" role="img" aria-label="Mapa de las provincias según '+esc(ind.name)+'">'+paths.features.map(f=>{const r=byId.get(f.id);return '<path d="'+f.path+'" class="'+(r?'m'+cls(r.value):'m0')+(f.id==='02'?' selected':'')+'"><title>'+esc(f.name+(r?' · '+fmt(r.value):' · sin dato'))+'</title></path>';}).join('')+'</svg>';
+  const map='<svg class="map" viewBox="'+paths.viewBox+'" role="img" aria-label="Mapa de las provincias según '+esc(ind.name)+'">'+paths.features.map(f=>{const r=byId.get(f.id);return '<path d="'+f.path+'" class="'+(r?'m'+cls(r.value):'m0')+(f.id==='02'?' selected':'')+'"><title>'+esc(f.name+(r?' · '+fmt(r.value):' · sin dato'))+'</title></path>';}).join('')+
+    // Lupa: la Ciudad es demasiado chica para verse en el mapa; un círculo la señala con su color.
+    (caba?'<path class="inset-line" d="M256 222L298 222L298 210"/><g class="caba-inset"><title>'+esc('CABA · '+fmt(caba.value))+'</title><circle cx="298" cy="190" r="19" class="m'+cls(caba.value)+'"/><text x="298" y="164" text-anchor="middle">CABA</text></g>':'')+'</svg>';
   // CABA frente a otra provincia, mismo período.
   const pairPeriod=per;
   const others=pairPeriod.rows.filter(r=>r.id!=='02'&&Number.isFinite(r.values?.totalExpense)).sort((a,b)=>a.name.localeCompare(b.name,'es'));
@@ -550,12 +658,13 @@ async function government(q){
   const id=Number(q.get('nodo')||0), node=dir.nodes[id]||dir.nodes[0];
   const kids=node.children.map(i=>dir.nodes[i]).filter(n=>n.count>0);
   const trail=[];for(let n=node;n;n=n.parent===null?null:dir.nodes[n.parent])trail.unshift(n);
-  return intro('Estructura del Gobierno','Cómo se organiza el Gobierno','Cuántos cargos de conducción hay y cómo se reparten las personas del padrón oficial de autoridades.')+
+  const nodeName=node.id===0?'Autoridades y funcionarios':node.name;
+  return intro('Estructura del Gobierno','Autoridades y funcionarios','Cuántos cargos jerárquicos tiene el Gobierno de la Ciudad y en qué áreas están. No incluye al resto de los trabajadores.')+
     '<div class="conduction">'+counts.levels.map(l=>'<article class="panel metric-card"><strong>'+esc(l.name)+'</strong><span class="metric">'+formatNumber(l.count)+'</span></article>').join('')+'</div>'+
-    '<section class="section panel" id="dependencias"><p class="eyebrow">Padrón oficial · '+formatNumber(dir.count)+' personas</p><h2 class="h3">'+esc(node.name)+': '+formatNumber(node.count)+' personas</h2>'+
-    '<nav class="crumbs" aria-label="Ubicación">'+trail.map((n,i)=>i<trail.length-1?'<a href="'+route('gobierno',n.id?{nodo:n.id}:{})+'#dependencias">'+esc(n.name)+'</a> › ':'<span>'+esc(n.name)+'</span>').join('')+'</nav>'+
-    (kids.length?treemap(kids.map(n=>({id:String(n.id),label:n.name,value:n.count})),{format:x=>formatNumber(x)+' personas',label:'Personas del padrón por dependencia',height:narrow()?420:440,kind:'gov'}):'<p class="muted">Esta dependencia no tiene otras por debajo en el padrón.</p>')+
-    howto('Cada rectángulo es una dependencia, proporcional a la cantidad de personas del padrón; tocá una para abrirla. Los cargos de conducción corresponden al padrón del '+dateText(counts.cut)+'. '+esc(counts.note),source('officials')+' · '+source('organigram'))+'</section>';
+    '<section class="section panel" id="dependencias"><p class="eyebrow">Padrón de autoridades y funcionarios · '+formatNumber(dir.count)+' cargos</p><h2 class="h3">'+esc(nodeName)+': '+formatNumber(node.count)+' cargos jerárquicos</h2>'+
+    '<nav class="crumbs" aria-label="Ubicación">'+trail.map((n,i)=>{const name=n.id===0?'Autoridades y funcionarios':n.name;return i<trail.length-1?'<a href="'+route('gobierno',n.id?{nodo:n.id}:{})+'#dependencias">'+esc(name)+'</a> › ':'<span>'+esc(name)+'</span>';}).join('')+'</nav>'+
+    (kids.length?treemap(kids.map(n=>({id:String(n.id),label:n.name,value:n.count})),{format:x=>formatNumber(x)+(x===1?' cargo':' cargos'),label:'Cargos jerárquicos por dependencia',height:narrow()?420:440,kind:'gov'}):'<p class="muted">Esta dependencia no tiene otras por debajo en el padrón.</p>')+
+    howto('Cada rectángulo es una dependencia, proporcional a su cantidad de autoridades y funcionarios (desde ministros hasta subgerentes y cargos equivalentes); tocá una para abrirla. El padrón no incluye al personal de planta ni a los contratados. Los cargos de conducción corresponden al padrón del '+dateText(counts.cut)+'. '+esc(counts.note),source('officials')+' · '+source('organigram'))+'</section>';
 }
 
 // ---------- Fuentes ----------
@@ -697,6 +806,10 @@ function clickHandler(e){
   if(d.accGroup)rerender('cuentas',{...q,agrupar:d.accGroup},'[data-acc-group="'+d.accGroup+'"]');
   if(d.accPeriod)rerender('cuentas',{...q,periodo:d.accPeriod},'[data-acc-period="'+d.accPeriod+'"]');
   if(d.caif)rerender('cuentas',{...q,caif:d.caif},'[data-caif="'+d.caif+'"]');
+  if(d.ambito)rerender('cuentas',{...q,vista:'programas',ambito:d.ambito},'[data-ambito="'+d.ambito+'"]');
+  if(d.tema)rerender('cuentas',{...q,vista:'programas',tema:d.tema},'[data-tema="'+d.tema+'"]');
+  if(d.comp)rerender('cuentas',{...q,comp:d.comp},'[data-comp="'+d.comp+'"]');
+  if(d.ejec){const {todas,...rest}=q;rerender('cuentas',{...rest,ejec:d.ejec},'[data-ejec="'+d.ejec+'"]');}
   if(d.histSeries)rerender('historia',{...q,vista:'evolucion',serie:d.histSeries},'[data-hist-series="'+d.histSeries+'"]');
   if(d.gov){location.hash=route('gobierno',{nodo:d.gov});}
   if(d.area){if(readRoute().id==='presupuesto')choose('presupuesto',{...q,area:d.area});openArea(d.area);}
