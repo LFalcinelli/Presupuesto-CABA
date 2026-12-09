@@ -1089,20 +1089,20 @@
     ]
   },
   "deflator": {
-    "indicator": "Inflación promedio anual (IPCBA, promedio 2027 contra promedio 2026)",
+    "indicator": "Inflación promedio anual 2027 proyectada en el Presupuesto Nacional 2027 (Gobierno Nacional), aplicada al promedio del IPCBA 2027 contra 2026",
     "year": 2027,
     "percentage": 21.1,
     "rate": 0.211,
     "factor": 1.211,
     "basis": "annual-average",
-    "source": "Supuesto de inflación promedio anual del sitio, 30/11/2026",
-    "sourceType": "owner-estimate",
+    "source": "Presupuesto Nacional 2027 (Gobierno Nacional): inflación promedio anual proyectada para 2027",
+    "sourceType": "official-projection",
     "verificationStatus": "scenario",
     "reference": "Inflación promedio anual 2027: 21,1%",
     "pdfPage": null,
     "formula": "(Proyecto 2027 / Presupuesto 2026 / 1,211 − 1) × 100",
     "historySource": "data/history/execution-history.json · priceAdjustment.annualAverage 2027/2026",
-    "limitation": "Estimación de inflación promedio anual, no inflación observada. Es el mismo ajuste que usa la serie de Evolución."
+    "limitation": "Proyección oficial nacional de inflación promedio anual, no inflación observada. Se aplica como supuesto al promedio del IPCBA; es el mismo ajuste que usa la serie de Evolución."
   },
   "defaultDisplay": "real",
   "adjustedUnit": "ARS a precios de 2026 · ajuste con inflación promedio anual estimada",

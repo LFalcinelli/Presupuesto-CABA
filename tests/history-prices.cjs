@@ -22,7 +22,7 @@ const cifraMean=y=>average(Array.from({length:12},(_,i)=>p.inputs.cifraMonthly[`
 near(cifraMean(2007),24.554985217519057);near(cifraMean(2013),85.35149359746651);
 for(let y=2007;y<=2012;y++)near(p.annualAverage[y]/p.annualAverage[2013],cifraMean(y)/cifraMean(2013));
 near(p.annualAverage[2006]/p.annualAverage[2007],p.inputs.legacyAnnual[2006].index/p.inputs.legacyAnnual[2007].index);
-// Inflación promedio anual fijada por el dueño el 17/11/2026: promedio contra promedio.
+// Inflación promedio anual: 2026 fijada por el dueño el 17/11/2026; 2027 = proyección del Presupuesto Nacional 2027. Promedio contra promedio.
 for(let y=2014;y<=2025;y++)near(p.annualAverage[y],average(Array.from({length:12},(_,i)=>p.observedMonthly[`${y}-${String(i+1).padStart(2,'0')}`])),1e-10);
 for(const [year,rate] of [[2014,38.1],[2015,26.5],[2016,41.4],[2017,27.6],[2018,34.0],[2019,51.1],[2020,37.1],[2021,43.1],[2022,70.1],[2023,133.8],[2024,226.1],[2025,46.4],[2026,32.3],[2027,21.1]])near(Math.round((p.annualAverage[year]/p.annualAverage[year-1]-1)*1000)/10,rate,1e-9);
 near(p.annualAverage[2026],p.annualAverage[2025]*1.323,1e-9);near(p.annualAverage[2027],p.annualAverage[2026]*1.211,1e-9);

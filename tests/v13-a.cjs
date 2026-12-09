@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const read=p=>JSON.parse(fs.readFileSync(p)),h=read('data/home-highlights-2027.json'),c=read('data/budget/2027/comparison-2026.json'),history=read('data/history/execution-history.json'),stages=read('data/budget/2027/stages.json');
-assert.equal(c.deflator.factor,1.211);assert.equal(c.deflator.sourceType,'owner-estimate');assert(!/usuario|aportad/.test(JSON.stringify(c.deflator)));
+assert.equal(c.deflator.factor,1.211);assert.equal(c.deflator.sourceType,'official-projection');assert(!/usuario|aportad/.test(JSON.stringify(c.deflator)));
 const src=fs.readFileSync('src/citizen-review.js','utf8'),context=vm.createContext({state:{projectComparison:c,projectStages:stages}});vm.runInContext(src.split('\n').find(s=>s.startsWith('function budgetPriceScenarios()')),context);
 const scenarios=context.budgetPriceScenarios();assert.equal(scenarios.find(r=>r.base==='initial').real.toFixed(1),'14.7');assert.equal(scenarios.find(r=>r.base==='current').real.toFixed(1),'0.1');assert(scenarios.every(r=>!('annual' in r)),'Sin una segunda cifra para lo mismo');
 // La inflación promedio anual coincide con la serie histórica: no hay escenario alternativo.

@@ -738,7 +738,7 @@
       "lastUpdate": "2026-11-30",
       "source": "3083 - PDLEY 36 - MJE 42 (Presupuesto 2027).pdf",
       "type": "calculation",
-      "description": "Autorizaciones anuales del mismo universo: variaciones nominales y reales estimadas con inflación promedio anual 2027 de 21,1% (estimación fijada por el dueño); no compara ejecuciones.",
+      "description": "Autorizaciones anuales del mismo universo: variaciones nominales y reales estimadas con inflación promedio anual 2027 de 21,1% (proyección del Gobierno Nacional en el Presupuesto Nacional 2027); no compara ejecuciones.",
       "files": [
         "data/budget/2027/comparison-2026.json"
       ]

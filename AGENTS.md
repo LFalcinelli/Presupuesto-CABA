@@ -6,7 +6,7 @@
 - No modificar metodología sin autorización. Leer `docs/METODOLOGIA.md` sólo para el criterio afectado.
 - Respetar las decisiones de `docs/DECISIONES.md`; no reabrirlas por defecto.
 - Empezar por `data/index.json`, y leer únicamente el dataset relevante.
-- Interfaz: `src/`. Datos: `data/<dominio>/`. Configuración: `config/site.json`.
+- Interfaz publicada: `web/` (`config/site.json` → `"ui": "v2"`; `scripts/build.mjs` copia `web/` a `dist/`). `src/` es la interfaz anterior: no se publica ni se edita salvo pedido. Datos: `data/<dominio>/`. Configuración: `config/site.json`.
 - Portada y hero: `content/home.json`. El dataset destacado se elige con `currentBudgetFile`.
 - Fuentes: `docs/FUENTES.md`. Schemas: `docs/DATASETS.md`.
 - No leer `archive/`, `data/raw/`, `research/`, `.research/` o `.local/` salvo necesidad explícita de la tarea.
@@ -24,6 +24,6 @@
 - `npm run test:migration` compara contra el snapshot original; usar sólo para esta migración.
 - Preferir ramas `feature/...` y Pull Request. `main` es producción.
 - Merge a `main` ejecuta validación y publicación automática en GitHub Pages.
-- Conservar hash routing. Resolver recursos mediante `Site.url`, sin URLs locales absolutas.
+- Conservar hash routing (`#seccion?parametros`, un solo `#`). En `web/`, los datos se cargan con rutas relativas (`./data/...`, mapa `files` de `web/assets/site.js`), sin URLs locales absolutas.
 - No cambiar la publicación anterior en chatgpt.site sin pedido explícito.
 - Registrar cambios sustanciales en `docs/CHANGELOG.md`; no duplicar los documentos canónicos.

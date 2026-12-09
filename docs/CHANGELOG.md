@@ -1,5 +1,10 @@
 # Cambios
 
+## 2026-12-09 · Fuente del 21,1% e instrucciones
+
+- La inflación promedio anual de 21,1% para 2027 se identifica como la proyectada por el Gobierno Nacional en el Presupuesto Nacional 2027 en Fuentes, el dataset de comparación (`deflator.sourceType: official-projection`), la serie histórica y la documentación. Sin cambios en porcentajes, factor ni cálculos; se actualizan las huellas SHA-256 de las dos entradas en `home-highlights-2027.json`.
+- `AGENTS.md`: la interfaz publicada es `web/` (no `src/`) y los datos se cargan con rutas relativas.
+
 ## 2026-12-09 · v2 · Regreso desde informes, etapas y autorizaciones
 
 - Informes por área: el enlace «Informes por área» de cada ficha usa `#presupuesto?vista=areas&seccion=informes&desde=<id>` (antes agregaba un segundo `#` y terminaba en Resumen). Vuelve al listado, lo ubica en pantalla y pone el foco en la tarjeta de origen; funciona también al abrir o recargar por URL.

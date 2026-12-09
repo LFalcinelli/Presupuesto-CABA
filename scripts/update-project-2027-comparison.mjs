@@ -12,12 +12,12 @@ if(!Number.isFinite(rate)||factor<=0)throw Error('Deflactor inválido');
 if(Math.abs(prices.annualAverage['2027']/prices.annualAverage['2026']-factor)>1e-12)throw Error('El factor no coincide con la serie histórica');
 const percent=new Intl.NumberFormat('es-AR',{style:'percent',maximumFractionDigits:1}).format(rate);
 const formula='(Proyecto 2027 / Presupuesto 2026 / '+String(factor).replace('.',',')+' − 1) × 100';
-d.deflator={indicator:'Inflación promedio anual (IPCBA, promedio 2027 contra promedio 2026)',year:2027,percentage:Math.round(rate*1000)/10,rate,factor,
- basis:'annual-average',source:'Supuesto de inflación promedio anual del sitio, 30/11/2026',
- sourceType:'owner-estimate',verificationStatus:'scenario',reference:'Inflación promedio anual 2027: '+percent,pdfPage:null,
+d.deflator={indicator:'Inflación promedio anual 2027 proyectada en el Presupuesto Nacional 2027 (Gobierno Nacional), aplicada al promedio del IPCBA 2027 contra 2026',year:2027,percentage:Math.round(rate*1000)/10,rate,factor,
+ basis:'annual-average',source:'Presupuesto Nacional 2027 (Gobierno Nacional): inflación promedio anual proyectada para 2027',
+ sourceType:'official-projection',verificationStatus:'scenario',reference:'Inflación promedio anual 2027: '+percent,pdfPage:null,
  formula,
  historySource:'data/history/execution-history.json · priceAdjustment.annualAverage 2027/2026',
- limitation:'Estimación de inflación promedio anual, no inflación observada. Es el mismo ajuste que usa la serie de Evolución.'};
+ limitation:'Proyección oficial nacional de inflación promedio anual, no inflación observada. Se aplica como supuesto al promedio del IPCBA; es el mismo ajuste que usa la serie de Evolución.'};
 d.inflationAdjusted=true;d.defaultDisplay='real';
 d.adjustedUnit='ARS a precios de 2026 · ajuste con inflación promedio anual estimada';
 d.method='Dos autorizaciones anuales del mismo universo fiscal. Proyecto 2027 frente al presupuesto 2026 vigente al '+String(d.referenceDate).split('-').reverse().join('/')+'. Variación real estimada = '+formula+', con inflación promedio anual estimada de '+percent+' para 2027. Se conserva también la lectura nominal. No compara ejecuciones ni utiliza inflación observada.';
