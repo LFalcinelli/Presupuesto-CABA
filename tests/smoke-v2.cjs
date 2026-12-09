@@ -52,7 +52,7 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  assert(clean(await page.locator('#detail-content').innerText()).includes('Ministerio de Salud'));
  await page.waitForFunction(()=>document.querySelectorAll('#area-programs li').length>0);
  await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#detail').open&&!location.hash.includes('area='));
- await page.locator('.treemap [data-explore="40"]').click();await page.waitForFunction(()=>location.hash.includes('nodo=40'));await ready();
+ await page.locator('.treemap [data-explore="40"]').click();await page.waitForFunction(()=>location.hash.includes('nodo=40')&&document.querySelectorAll('.treemap [data-program]').length>0);await ready();
  assert(await page.locator('.treemap [data-program]').count()>20,'programas de Salud');
  await page.locator('.treemap [data-program]').first().click();await page.waitForFunction(()=>document.querySelector('#detail')?.open);
  assert(clean(await page.locator('#detail-content').innerText()).includes('En qué gasta'));
@@ -70,7 +70,7 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  assert(await page.locator('.metas li').count()>=3);
  await open('#presupuesto?vista=obras');await ready();
  assert.equal(await page.locator('#obras-lista .result-list li').count(),12);
- await page.locator('.treemap [data-jur]').first().click();await page.waitForFunction(()=>location.hash.includes('jur='));await ready();
+ await page.locator('.treemap [data-jur]').first().click();await page.waitForFunction(()=>location.hash.includes('jur=')&&/^Obras de/.test(document.querySelector('#obras-lista h2')?.textContent.trim()||''));await ready();
  assert(clean(await page.locator('#obras-lista h2').innerText()).startsWith('Obras de'));
  await open('#presupuesto?vista=cambios');await ready();
  await page.locator('[data-change-metric="amount"]').click();await page.waitForFunction(()=>location.hash.includes('medida=amount'));await ready();
@@ -111,7 +111,7 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  await open('#gobierno');await ready();
  assert(clean(await page.locator('main h2').first().innerText()).includes('cargos jerárquicos'));
  assert.deepEqual(await page.locator('.conduction .metric').allTextContents(),['10','18','82','344','932','855']);
- await page.locator('.treemap [data-gov]').first().click();await page.waitForFunction(()=>/nodo=[1-9]/.test(location.hash));await ready();
+ await page.locator('.treemap [data-gov]').first().click();await page.waitForFunction(()=>/nodo=[1-9]/.test(location.hash)&&document.querySelectorAll('.crumbs a').length>0);await ready();
  assert(await page.locator('.crumbs a').count()>=1);
  assert.deepEqual(errors,[],'errores de JavaScript');
  assert.deepEqual(failed,[],'recursos con error');
