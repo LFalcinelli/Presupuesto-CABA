@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const base=process.env.SITE_URL||'http://127.0.0.1:8766/Presupuesto-CABA/';
-const clean=t=>t.replace(/ /g,' ');
+const clean=t=>t.replace(/[\u00a0\u202f]/g,' ');
 const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?vista=gasto&composicion=who','#presupuesto?vista=cambios','#presupuesto?vista=recursos','#presupuesto?vista=areas','#presupuesto?vista=areas&nodo=40','#presupuesto?vista=areas&por=partida','#presupuesto?vista=areas&informe=salud','#presupuesto?vista=obras','#cuentas','#cuentas?vista=gastos','#cuentas?vista=ingresos','#cuentas?vista=programas','#historia','#historia?serie=pbg','#historia?serie=usd','#historia?vista=provincias','#gobierno','#fuentes','#buscar?q=hospital'];
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{})});
