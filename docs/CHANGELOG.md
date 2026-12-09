@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026-12-09 · v2 · Lectura simple y datos a junio y septiembre
+
+- Cada bloque: hallazgo como título, gráfico, selectores debajo y un solo «Cómo se lee» plegado. Se retiran «En esta página», «Ver como tabla», la tira del trámite y las aclaraciones repetidas del flujo de dinero. El Presupuesto 2027 figura como ley aprobada.
+- Vuelven el buscador (encabezado e Inicio), el explorador «Áreas y programas» por área, programa y partida con fichas de programa (en qué gasta, metas 2027, ejecución 2026), las obras 2027 del Plan Plurianual, la cuenta ahorro–inversión en Presupuesto y en Cuentas 2026, el gasto corriente sobre el PBG y el presupuesto en dólares.
+- Provincias: nuevo período enero–junio 2026 (II trimestre, provisorio); primero el mapa y el ranking, después CABA frente a otra provincia. El período de presupuestos 2026 cambia de id (`2026-presupuesto`).
+- Dólares a precios de julio–septiembre de 2026 con 2026 al 30/09/2026 (US$ 13.099 millones). La serie en pesos se muestra a precios de julio–septiembre de 2026.
+- Fuentes: lista actualizada de documentos de origen y aclaración «datos exactos, lectura simple».
 ## 2026-12-04 · v2 · Relanzamiento con el Presupuesto 2027 sancionado
 
 - Nueva interfaz en `web/`, con la arquitectura del sitio de la Provincia de Buenos Aires: seis secciones (Inicio, Presupuesto 2027, Cuentas 2026, Historia y comparación, Gobierno, Fuentes), un gráfico por bloque con su hallazgo como título, sin índices de página ni capas superpuestas. La interfaz anterior (`src/`) se conserva y vuelve a publicarse quitando `"ui": "v2"` de `config/site.json`.

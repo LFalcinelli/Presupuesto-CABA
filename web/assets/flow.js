@@ -27,7 +27,7 @@ function flowRow(row,side,state){
 }
 function flowDetails(row,side,state){
   const id='flow-'+side+'-detail';
-  if(!row)return '<div id="'+id+'" class="flow-detail"><p class="small no-bottom">'+(side==='from'?'Elegí un recurso para ver qué incluye.':'Elegí un destino para ver su detalle.')+'</p></div>';
+  if(!row)return '<div id="'+id+'" class="flow-detail" hidden></div>';
   const base=side==='from'?flowMap.totals.revenue:flowMap.totals.expense;
   let kids=flowNodes(row.id);
   // Un nivel más cuando el hijo único se abre (por ejemplo, transferencias nacionales).
@@ -40,13 +40,13 @@ function flowMarkup(state){
   const {from,to}=flowData(state.view), selFrom=from.find(x=>x.id===state.from), selTo=to.find(x=>x.id===state.to);
   const t=flowMap.totals;
   const toolbar=(list,action,selected,aria)=>'<div class="flow-toggles" role="group" aria-label="'+aria+'">'+Object.entries(list).map(([k,v])=>'<button type="button" data-flow-'+action+'="'+k+'" aria-pressed="'+(selected===k)+'">'+v+'</button>').join('')+'</div>';
-  return '<section id="flujo-fiscal" class="section panel fiscal-flow" aria-labelledby="flow-title"><div class="flow-head"><div><p class="eyebrow">PRESUPUESTO 2027 · CIUDAD DE BUENOS AIRES</p><h2 id="flow-title">De dónde viene y a dónde va el dinero</h2><p class="muted">Tocá un recurso o un destino para abrir su detalle.</p></div></div>'+
-    '<div class="flow-toolbar">'+toolbar(flowViews,'view',state.view,'Cómo mirar el gasto')+toolbar({amount:'Importes',hundred:'Cada $100'},'unit',state.unit,'Unidad de lectura')+'</div>'+
-    '<p class="small flow-guidance">'+(state.unit==='hundred'?'Izquierda: de cada $100 de recursos. Derecha: de cada $100 de gasto.':'El grosor indica el monto. Todo entra a una caja común: el gráfico no asigna un impuesto a un servicio concreto.')+'</p>'+
+  return '<section id="flujo-fiscal" class="section panel fiscal-flow" aria-labelledby="flow-title"><div class="flow-head"><div><p class="eyebrow">Presupuesto 2027</p><h2 id="flow-title">De dónde viene y a dónde va el dinero</h2></div></div>'+
     '<div class="flow-body"><svg class="flow-ribbons" aria-hidden="true" focusable="false"></svg><div class="flow-column flow-in"><h3>De dónde viene</h3>'+from.map(r=>flowRow(r,'from',state)).join('')+'</div>'+
     '<div class="flow-middle"><div class="flow-pool"><p class="eyebrow">CAJA DE LA CIUDAD</p><div class="pool-amount"><strong>'+money(t.revenue)+'</strong><span>Recursos</span></div><div class="pool-amount"><strong>'+money(t.expense)+'</strong><span>Gasto</span></div><p class="flow-balance"><strong>'+signedMoney(t.financialResult)+'</strong><span>Resultado financiero: equilibrio</span></p></div></div>'+
     '<div class="flow-column flow-out"><h3>'+flowHead[state.view]+'</h3>'+to.map(r=>flowRow(r,'to',state)).join('')+'</div></div>'+
-    '<div class="flow-details" aria-live="polite">'+flowDetails(selFrom,'from',state)+flowDetails(selTo,'to',state)+'</div></section>';
+    '<div class="flow-details" aria-live="polite">'+flowDetails(selFrom,'from',state)+flowDetails(selTo,'to',state)+'</div>'+
+    '<div class="controls">'+toolbar(flowViews,'view',state.view,'Cómo mirar el gasto')+toolbar({amount:'Importes',hundred:'Cada $100'},'unit',state.unit,'Unidad de lectura')+'</div>'+
+    howto('El grosor de cada conexión es proporcional al monto. Todo entra a una caja común: el gráfico no asigna un impuesto a un servicio en particular. Tocá una rama para ver qué incluye; con «Cada $100» se lee qué parte de cada $100 aporta o recibe.')+'</section>';
 }
 function drawFlowRibbons(){
   const container=document.querySelector('.flow-body');

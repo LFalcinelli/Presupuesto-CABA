@@ -33,9 +33,18 @@ function treemap(items,{total,format,label='Composición',height=360,kind='tile'
     const pct=100*r.value/sum, small=r.w*r.h<55, tiny=r.w<7||r.h<9;
     return '<button type="button" role="listitem" class="tm-tile'+(small?' small':'')+(tiny?' tiny':'')+(r.id===selected?' selected':'')+'" data-'+kind+'="'+chartEsc(r.id)+'" style="left:'+r.x.toFixed(3)+'%;top:'+r.y.toFixed(3)+'%;width:'+r.w.toFixed(3)+'%;height:'+r.h.toFixed(3)+'%;--tile:'+(r.color||chartPalette(i))+'" title="'+chartEsc(r.label+' · '+formatShare(pct)+' · '+format(r.value))+'">'+
       '<span class="tm-label">'+chartEsc(r.label)+'</span><span class="tm-pct">'+formatShare(pct)+'</span><span class="tm-value">'+format(r.value)+'</span></button>';
-  }).join('')+'</div>'+
-  '<details class="flow-fold"><summary>Ver como tabla</summary><div class="table-wrap"><table><thead><tr><th scope="col">Concepto</th><th scope="col" class="num">Importe</th><th scope="col" class="num">Participación</th></tr></thead><tbody>'+
-  rows.map(r=>'<tr><th scope="row">'+chartEsc(r.label)+'</th><td class="num">'+format(r.value)+'</td><td class="num">'+formatShare(100*r.value/sum)+'</td></tr>').join('')+'</tbody></table></div></details>';
+  }).join('')+'</div>';
+}
+
+// --- Pares: CABA frente a otra jurisdicción, un indicador por fila ---
+// rows: [{label, a, b, format}] — cada fila con su propia escala.
+function pairs(rows,{a='CABA',b,label}={}){
+  return '<ul class="chart-legend multi swatch pair-legend"><li style="--dot:var(--accent)">'+chartEsc(a)+'</li><li style="--dot:var(--map2)">'+chartEsc(b)+'</li></ul>'+
+  '<ol class="pairs" aria-label="'+chartEsc(label)+'">'+rows.map(r=>{
+    const m=Math.max(Math.abs(r.a)||0,Math.abs(r.b)||0,1e-9), w=v=>Number.isFinite(v)?(100*Math.abs(v)/m).toFixed(2):'0';
+    const cell=(v,cls)=>'<span class="pair-track" aria-hidden="true"><span class="pair-bar '+cls+(v<0?' neg':'')+'" style="width:'+w(v)+'%"></span></span><strong'+(v<0?' class="red"':'')+'>'+(Number.isFinite(v)?chartEsc(r.format(v)):'Sin dato')+'</strong>';
+    return '<li><span class="pair-label">'+chartEsc(r.label)+'</span><span class="pair-row">'+cell(r.a,'pair-a')+'</span><span class="pair-row">'+cell(r.b,'pair-b')+'</span></li>';
+  }).join('')+'</ol>';
 }
 
 // --- Escala «linda» para ejes ---

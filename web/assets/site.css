@@ -313,4 +313,41 @@ h1, h2 { text-wrap: balance; }
 .comparison h3{margin-top:1.1rem}
 .subnav{margin-bottom:6px}
 @media(max-width:900px){.placas{grid-template-columns:1fr}.conduction{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Selectores debajo del gráfico y explicación plegada */
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.panel>.controls:first-child{margin-top:0;padding-top:0;border-top:0}
+.controls .field{flex:0 1 260px}.controls .field.grow{flex:1 1 300px}
+.controls .flow-toggles{margin:0}
+.howto{margin-top:10px;color:var(--muted);font-size:.9rem}
+.howto summary{cursor:pointer;font-weight:750;color:var(--accent);min-height:40px;display:flex;align-items:center;gap:6px;list-style:none}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary::before{content:"ⓘ";font-weight:400}
+.howto[open] summary{margin-bottom:2px}
+.howto p{margin:.2rem 0 .6rem;max-width:80ch;line-height:1.5}
+.placas+.howto{margin-top:14px}
+.narrow-chart{max-width:600px}
+/* Encabezado: buscar y tema */
+.header-actions{display:flex;gap:8px;align-items:center}
+.search-link{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.search-link[aria-current]{background:#ffffff26;border-color:#fff}
+/* Buscador */
+.hero-search{display:flex;gap:8px;margin-top:22px;max-width:520px}
+.hero-search input{flex:1;min-width:0;min-height:48px;border-radius:10px;border:1px solid #e5c1ff66;background:#ffffff14;color:#fff;padding:10px 14px}
+.hero-search input::placeholder{color:#e3d4f2bb}
+.search-box{display:flex;gap:8px;margin:6px 0 4px}
+.search-box input{flex:1;min-width:0;min-height:52px;font-size:1.08rem;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 14px}
+.result-group{margin-top:14px}.result-group h2 .small{font-weight:600;margin-left:6px}
+.result-list li{padding:0;display:block}
+.result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:12px 6px;border-radius:8px;min-height:44px}
+.result:hover{background:var(--soft)}.result strong{line-height:1.25}.result small{display:block;color:var(--muted);margin-top:2px}
+/* CABA frente a otra provincia */
+.pairs{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.pairs li{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:2px 14px;align-items:center}
+.pair-label{grid-row:span 2;font-weight:650;font-size:.92rem;line-height:1.25}
+.pair-row{display:grid;grid-template-columns:1fr minmax(92px,auto);gap:10px;align-items:center}
+.pair-row strong{font-variant-numeric:tabular-nums;font-size:.88rem;text-align:right;white-space:nowrap}
+.pair-track{height:12px;background:var(--soft);border-radius:4px;overflow:hidden}
+.pair-bar{display:block;height:100%;border-radius:4px}.pair-a{background:var(--accent)}.pair-b{background:var(--map2)}.pair-bar.neg{background:var(--red);opacity:.75}
+.pair-legend{margin-top:0}
+@media(max-width:560px){.pairs li{grid-template-columns:1fr}.pair-label{grid-row:auto}.hero-search{flex-direction:column}.search-box{flex-direction:column}}
 @media(max-width:560px){.stage-strip{grid-template-columns:1fr}.conduction{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}}

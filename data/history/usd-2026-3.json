@@ -1,0 +1,206 @@
+{
+    "schemaVersion":  1,
+    "updated":  "2026-12-09",
+    "base":  "Promedio julio–septiembre 2026",
+    "baseIndex":  335.27933333333334,
+    "method":  "Cada presupuesto nominal se divide por el promedio anual del A3500 de su año y se lleva a dólares de julio–septiembre de 2026 con el CPI-U de Estados Unidos. 2026 usa el presupuesto vigente y el A3500 del 30/09/2026. 2027 no se convierte: todavía no hay tipo de cambio observado.",
+    "sources":  {
+                    "history":  "data/history/budget-history-usd.json",
+                    "budget2026":  "data/budget/2026/detail-2026-3.json",
+                    "a3500":  {
+                                  "url":  "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/com3500.xls",
+                                  "sheet":  "TCR diario y TCNPM",
+                                  "row":  6027,
+                                  "date":  "2026-09-30",
+                                  "value":  1517.5209,
+                                  "sha256":  "8e316ca19d6ce78238e56c4d45e80dcd861b3a40603dae785e3fdcda5967c76b"
+                              },
+                    "cpi":  {
+                                "series":  "CPI-U, U.S. city average, all items, not seasonally adjusted",
+                                "months":  {
+                                               "2026-07":  333.918,
+                                               "2026-08":  334.98,
+                                               "2026-09":  336.94
+                                           },
+                                "september":  "https://www.bls.gov/news.release/cpi.t01.htm (CPI de octubre de 2026, columna Sep. 2026)"
+                            }
+                },
+    "rows":  [
+                 {
+                     "year":  2005,
+                     "budget":  5709282624,
+                     "status":  "Presupuesto aprobado",
+                     "fx":  2.9231750988142293,
+                     "cpiFactor":  1.7168133134200982,
+                     "usd":  3353125313.2722945
+                 },
+                 {
+                     "year":  2006,
+                     "budget":  7499515575,
+                     "status":  "Presupuesto aprobado",
+                     "fx":  3.074121686746988,
+                     "cpiFactor":  1.6631606795915836,
+                     "usd":  4057386366.3553905
+                 },
+                 {
+                     "year":  2007,
+                     "budget":  9394776000,
+                     "status":  "Presupuesto aprobado",
+                     "fx":  3.1156186234817813,
+                     "cpiFactor":  1.6170320512485588,
+                     "usd":  4875967100.6599894
+                 },
+                 {
+                     "year":  2008,
+                     "budget":  13103591570,
+                     "status":  "Presupuesto aprobado",
+                     "fx":  3.1614080321285138,
+                     "cpiFactor":  1.5572477483230958,
+                     "usd":  6454572854.86472
+                 },
+                 {
+                     "year":  2009,
+                     "budget":  16755745427,
+                     "status":  "Presupuesto aprobado",
+                     "fx":  3.7301410569105697,
+                     "cpiFactor":  1.5628042404495885,
+                     "usd":  7020096453.6439009
+                 },
+                 {
+                     "year":  2010,
+                     "budget":  18039387874,
+                     "status":  "Presupuesto aprobado",
+                     "fx":  3.9126857723577242,
+                     "cpiFactor":  1.5375871433343042,
+                     "usd":  7089025922.9708557
+                 },
+                 {
+                     "year":  2011,
+                     "budget":  26939656970,
+                     "status":  "Presupuesto aprobado",
+                     "fx":  4.1302264227642276,
+                     "cpiFactor":  1.490533366428701,
+                     "usd":  9722095954.016592
+                 },
+                 {
+                     "year":  2012,
+                     "budget":  32905436924,
+                     "status":  "Presupuesto aprobado",
+                     "fx":  4.5514818181818182,
+                     "cpiFactor":  1.460314533595003,
+                     "usd":  10557504059.986845
+                 },
+                 {
+                     "year":  2013,
+                     "budget":  52008081032,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  5.4788925311203318,
+                     "cpiFactor":  1.4392321904785752,
+                     "usd":  13661831102.017767
+                 },
+                 {
+                     "year":  2014,
+                     "budget":  71373667952,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  8.11881611570248,
+                     "cpiFactor":  1.4162573385139716,
+                     "usd":  12450519826.181978
+                 },
+                 {
+                     "year":  2015,
+                     "budget":  92347466755,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  9.2689340163934446,
+                     "cpiFactor":  1.4145792636533807,
+                     "usd":  14093617593.080288
+                 },
+                 {
+                     "year":  2016,
+                     "budget":  147046709866,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  14.779439271255059,
+                     "cpiFactor":  1.3969555075785931,
+                     "usd":  13898883946.033237
+                 },
+                 {
+                     "year":  2017,
+                     "budget":  201574563956,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  16.566548373983739,
+                     "cpiFactor":  1.3678194486704618,
+                     "usd":  16643032858.267216
+                 },
+                 {
+                     "year":  2018,
+                     "budget":  261418985442,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  28.093718595041324,
+                     "cpiFactor":  1.3352059316054721,
+                     "usd":  12424420740.729269
+                 },
+                 {
+                     "year":  2019,
+                     "budget":  391576644929,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  48.242306995884775,
+                     "cpiFactor":  1.3114398858628848,
+                     "usd":  10644790071.421436
+                 },
+                 {
+                     "year":  2020,
+                     "budget":  496832137024,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  70.594145833333329,
+                     "cpiFactor":  1.2954593020522684,
+                     "usd":  9117268944.4503365
+                 },
+                 {
+                     "year":  2021,
+                     "budget":  708238766137,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  95.1614631147541,
+                     "cpiFactor":  1.2373312273171946,
+                     "usd":  9208832158.046566
+                 },
+                 {
+                     "year":  2022,
+                     "budget":  1213835397719,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  130.80887786885245,
+                     "cpiFactor":  1.145647362265968,
+                     "usd":  10630985788.411566
+                 },
+                 {
+                     "year":  2023,
+                     "budget":  3142030725313,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  295.2123242798354,
+                     "cpiFactor":  1.1003531050462216,
+                     "usd":  11711378490.660618
+                 },
+                 {
+                     "year":  2024,
+                     "budget":  10203519643533,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  916.25430382513662,
+                     "cpiFactor":  1.0688277608436811,
+                     "usd":  11902596263.715036
+                 },
+                 {
+                     "year":  2025,
+                     "budget":  14044514112403,
+                     "status":  "Presupuesto definitivo",
+                     "fx":  1244.2597229166668,
+                     "cpiFactor":  1.0414245171764362,
+                     "usd":  11755022732.87562
+                 },
+                 {
+                     "year":  2026,
+                     "budget":  19878243196345,
+                     "status":  "Presupuesto vigente — 30/09/2026",
+                     "fx":  1517.5209,
+                     "cpiFactor":  1,
+                     "usd":  13099156127.829937
+                 }
+             ]
+}

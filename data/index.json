@@ -266,6 +266,19 @@
       ]
     },
     {
+      "id": "usd-2026-3",
+      "name": "Presupuesto en dólares de julio–septiembre 2026",
+      "path": "data/history/usd-2026-3.json",
+      "period": "2005–2026; 2026 al 30/09/2026",
+      "lastUpdate": "2026-12-09",
+      "source": "budget-history-usd (2005–2025), Contaduría (vigente 2026), BCRA A3500 y BLS CPI-U; scripts/build-usd-2026-3.ps1",
+      "type": "calculation",
+      "description": "Presupuesto de cada año en dólares constantes del promedio julio–septiembre de 2026.",
+      "files": [
+        "data/history/usd-2026-3.json"
+      ]
+    },
+    {
       "id": "caif",
       "name": "Caif",
       "path": "data/fiscal-results/caif.json",
@@ -296,7 +309,7 @@
       "name": "Comparisons argentina",
       "path": "data/provinces/comparisons-argentina.json",
       "period": "Varios períodos; ver metadata",
-      "lastUpdate": "2026-09-15",
+      "lastUpdate": "2026-12-09",
       "source": "Fuentes oficiales individualizadas en el dataset y docs/FUENTES.md",
       "type": "calculation",
       "description": "Indicadores por provincia y período, población, superficie y faltantes.",
