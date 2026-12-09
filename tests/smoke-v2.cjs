@@ -73,7 +73,7 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  await page.locator('.treemap [data-jur]').first().click();await page.waitForFunction(()=>location.hash.includes('jur='));await ready();
  assert(clean(await page.locator('#obras-lista h2').innerText()).startsWith('Obras de'));
  await open('#presupuesto?vista=cambios');await ready();
- await page.locator('[data-change-metric="amount"]').click();await page.waitForFunction(()=>location.hash.includes('medida=amount'));
+ await page.locator('[data-change-metric="amount"]').click();await page.waitForFunction(()=>location.hash.includes('medida=amount'));await ready();
  // Cuentas: placas con las cifras conciliadas del informe al 3T y cuenta ahorro–inversión.
  await open('#cuentas');await ready();
  assert.equal(await page.locator('.placa').count(),7);
@@ -82,14 +82,14 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  assert(accounts.includes('+1,1%'),'recursos julio–septiembre');
  assert(accounts.includes('Superávit de $ 984.125 millones'),'cuenta ahorro–inversión 2026');
  assert.equal(await page.locator('#caif svg.waterfall rect').count(),6);
- await page.locator('[data-caif="anio25"]').click();await page.waitForFunction(()=>location.hash.includes('caif=anio25'));
+ await page.locator('[data-caif="anio25"]').click();await page.waitForFunction(()=>location.hash.includes('caif=anio25'));await ready();
  assert(clean(await page.locator('#caif h2').innerText()).startsWith('Déficit'));
  assert.equal(await page.locator('#ejecucion-areas .exec-list li').count(),12);
- await page.locator('[data-comp="area"]').click();await page.waitForFunction(()=>location.hash.includes('comp=area'));
+ await page.locator('[data-comp="area"]').click();await page.waitForFunction(()=>location.hash.includes('comp=area'));await ready();
  // Por programa: anexo de ejecución desagregada.
  await open('#cuentas?vista=programas');await ready();
  assert.equal(await page.locator('.placa').count(),6);
- await page.locator('[data-ambito="salud"]').click();await page.waitForFunction(()=>location.hash.includes('ambito=salud'));
+ await page.locator('[data-ambito="salud"]').click();await page.waitForFunction(()=>location.hash.includes('ambito=salud'));await ready();
  assert(clean(await page.locator('#por-area').innerText()).includes('Garrahan'));
  // Historia: series en pesos, sobre el PBG y en dólares.
  await open('#historia?serie=pbg');await ready();
@@ -104,9 +104,9 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  assert(await page.locator('.ranking li').count()>=20);
  assert.equal(await page.locator('.ranking li.selected').count(),1);
  assert(await page.locator('.pairs li').count()>=6);
- await page.locator('#pair-province').selectOption('82');await page.waitForFunction(()=>location.hash.includes('vs=82'));
+ await page.locator('#pair-province').selectOption('82');await page.waitForFunction(()=>location.hash.includes('vs=82'));await ready();
  assert(clean(await page.locator('#frente-a h2').innerText()).includes('Santa Fe'));
- await page.locator('#cmp-indicator').selectOption('personnel');await page.waitForFunction(()=>location.hash.includes('indicador=personnel'));
+ await page.locator('#cmp-indicator').selectOption('personnel');await page.waitForFunction(()=>location.hash.includes('indicador=personnel'));await ready();
  // Gobierno: niveles de conducción y recorrido por dependencias.
  await open('#gobierno');await ready();
  assert(clean(await page.locator('main h2').first().innerText()).includes('cargos jerárquicos'));
@@ -117,4 +117,4 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  assert.deepEqual(failed,[],'recursos con error');
  await browser.close();
  console.log('Relanzamiento: '+routes.length+' vistas en tres anchos, flujo, buscador, explorador, obras, informes por área, cuenta ahorro–inversión, anexo por programa, series, provincias y gobierno sin errores.');
-})().catch(e=>{console.error(e);process.exit(1);});
+})().catch(e=>{console.error(e);console.log('::error title=Recorrido v2::'+String(e&&e.message||e).replace(/\r?\n/g,' ').slice(0,900));process.exit(1);});
