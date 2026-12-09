@@ -140,7 +140,7 @@ async function home(q){
   ];
   return '<section class="hero"><div><span class="tag">Datos oficiales · lectura simple</span><h1>Gasto Público CABA</h1><p>Cuánto gasta la Ciudad de Buenos Aires, de dónde sale el dinero y cómo se usó en 2026. Cifras oficiales exactas, contadas de forma simple.</p>'+
     '<form class="hero-search" role="search" data-search-form><input type="search" name="q" aria-label="Buscar en el presupuesto" placeholder="Buscá un programa, un área o una obra"><button class="button primary" type="submit">Buscar</button></form></div>'+heroTiles(map)+'</section>'+
-    '<div class="metrics four">'+card('Gasto 2027',money(s.fiscalExpense),'Presupuesto aprobado')+card('Recursos 2027',money(s.fiscalRevenue),'Impuestos, coparticipación y otros')+card('Resultado',signedMoney(s.financialResult),'Recursos y gastos casi iguales')+card('Frente a 2026',signedPct(comparison.totals.realVariationPct)+' real','Descontada la inflación prevista')+'</div>'+
+    '<div class="metrics four">'+card('Gasto 2027',money(s.fiscalExpense),'Presupuesto aprobado')+card('Recursos 2027',money(s.fiscalRevenue),'Impuestos, coparticipación y otros')+card('Resultado',signedMoney(s.financialResult),'Recursos y gastos casi iguales')+card('Frente a 2026',signedPct(comparison.totals.realVariationPct)+' real','Descontada la inflación estimada · <a href="'+route('presupuesto',{vista:'cambios'})+'">Ver qué cambia</a>')+'</div>'+
     homeFlow(map,q)+
     '<section class="section">'+head('Cuatro claves','Lo que hay que saber')+
     '<div class="keys">'+keys.map(([k,v,txt,url])=>'<a class="panel key-card" href="'+esc(url)+'"><span class="eyebrow">'+k+'</span><strong class="metric">'+v+'</strong><p>'+txt+'</p><span class="action">Ver detalle →</span></a>').join('')+'</div></section>'+
@@ -164,7 +164,7 @@ async function budgetSummary(){
   const s=summaryValues(project), c=caifPeriods(project,q3,ex,caif)['2027'], total=map.totals.expense;
   // De cada $100: lo que se paga, de mayor a menor.
   const parts=map.nodes.filter(n=>n.parent==='gasto_total'&&n.view==='object'&&n.value>0).sort((a,b)=>b.value-a.value);
-  const short={'Servicios no personales':'Servicios','Bienes de consumo':'Insumos','Bienes de uso':'Obras y equipos','Servicio de la deuda':'Deuda','Activos financieros':'Préstamos y aportes'};
+  const short={'Servicios no personales':'Servicios','Bienes de consumo':'Insumos','Bienes de uso':'Bienes de uso','Servicio de la deuda':'Deuda','Activos financieros':'Préstamos y aportes'};
   const hundred='<div class="hundred" role="img" aria-label="De cada $100 del gasto 2027: '+esc(parts.map(p=>(short[p.label]||p.label)+' $'+formatNumber(100*p.value/total,1)).join(', '))+'">'+parts.map((p,i)=>'<span style="width:'+(100*p.value/total).toFixed(3)+'%;--dot:'+chartPalette(i)+'"></span>').join('')+'</div>'+
     '<ul class="hundred-legend">'+parts.map((p,i)=>'<li style="--dot:'+chartPalette(i)+'"><strong>$ '+formatNumber(100*p.value/total,p.value/total<.01?1:0)+'</strong> '+esc(short[p.label]||p.label)+'</li>').join('')+'</ul>';
   const capital=map.nodes.find(n=>n.id==='econ_capital').value, interest=map.nodes.find(n=>n.id==='econ_intereses').value;
@@ -174,14 +174,14 @@ async function budgetSummary(){
     caifChart(c,'Cuenta ahorro–inversión 2027: de los ingresos corrientes al resultado')+
     howto(caifHow,source('law','Ley de Presupuesto 2027 · artículos 1 a 5'))+'</section>'+
     '<section class="section panel"><p class="eyebrow">De cada $100 que gasta la Ciudad</p><h2 class="h3">$ '+formatNumber(100*parts[0].value/total,0)+' son sueldos</h2>'+hundred+
-    howto('Reparto del gasto total de 2027 según lo que se paga. Servicios son los contratados a terceros (por ejemplo recolección, limpieza, mantenimiento y vigilancia); transferencias, los subsidios, las becas y los aportes a otras instituciones; insumos, los bienes de consumo.',source('law','Ley 2027 · gasto por objeto'))+'</section>'+
+    howto('Reparto del gasto total de 2027 según lo que se paga. Servicios son los contratados a terceros (por ejemplo recolección, limpieza, mantenimiento y vigilancia); transferencias, los subsidios, las becas y los aportes a otras instituciones; insumos, los bienes de consumo. Bienes de uso ('+share(map.nodes.find(n=>n.id==='obj_buso').value,total)+', objeto del gasto) son las construcciones, maquinarias y equipos; no equivale al gasto de capital ('+share(capital,total)+', clasificación económica), que se muestra en «2027 en cifras».',source('law','Ley 2027 · gasto por objeto'))+'</section>'+
     '<section class="section">'+head('2027 en cifras','Lo que hay que saber del presupuesto')+
     '<div class="metrics four">'+
     card('Por habitante',money(s.perCapita),'Unos $ '+formatNumber(s.perCapita/365,0)+' por día por cada porteño')+
-    card('Obras y equipamiento',money(capital),share(capital,total)+' del gasto')+
+    card('Gasto de capital',money(capital),share(capital,total)+' del gasto · clasificación económica')+
     card('Intereses de la deuda',money(interest),'$ '+formatNumber(100*interest/total,1)+' de cada $100')+
     card('Programas',formatNumber(live),'Y '+formatNumber(works)+' obras con fondos en 2027')+'</div>'+
-    howto('Por habitante: gasto total dividido por la población del Censo 2022 ('+formatNumber(project.population.value)+' personas). Obras y equipamiento es el gasto de capital.',source('law','Ley de Presupuesto 2027'))+'</section>';
+    howto('Por habitante: gasto total dividido por la población del Censo 2022 ('+formatNumber(project.population.value)+' personas). Gasto de capital ('+share(capital,total)+'): clasificación económica; incluye la inversión real directa, propia y por terceros, y las transferencias e inversiones financieras de capital. Bienes de uso ('+share(map.nodes.find(n=>n.id==='obj_buso').value,total)+'): objeto del gasto; sólo construcciones, maquinarias y equipos. Son dos clasificaciones del mismo gasto: no se suman ni se restan.',source('law','Ley de Presupuesto 2027'))+'</section>';
 }
 const spendViews={purpose:'Para qué',who:'Quién lo administra',object:'Qué se paga',economic:'Corriente y capital'};
 async function spendView(q){
@@ -202,14 +202,21 @@ async function spendView(q){
 }
 const changeGroups={jurisdictions:'Áreas',purposes:'Finalidades',functions:'Funciones',objects:'Qué se paga'}, changeMetrics={pct:'Variación real',amount:'Diferencia en pesos'};
 async function changesView(q){
-  const c=await load('comparison');
+  const [c,q3]=await Promise.all([load('comparison'),load('q3')]);
   const group=pick(q,'agrupar',changeGroups,'jurisdictions'), metric=pick(q,'medida',changeMetrics,'pct');
   const rows=c.groups[group].filter(r=>r.reference>0&&r.project>0).map(r=>({id:r.id,label:pretty(r.name),pct:r.realVariationPct,amount:r.realDifference,project:r.project,href:group==='jurisdictions'?route('presupuesto',{vista:'areas',area:r.jurisdictionCode||r.id}):''}));
   rows.sort((a,b)=>b[metric]-a[metric]);
   const obj=name=>c.groups.objects.find(r=>r.name===name);
+  // Tres autorizaciones del mismo universo fiscal. Se muestran sólo si el vigente 2026 de la ejecución al 30/09 coincide con la base de la comparación.
+  const s26=q3.fiscalTotals.s, v26=q3.fiscalTotals.v, adj27=c.totals.project/c.deflator.factor;
+  const sameUniverse=Math.abs(v26-c.totals.reference)<1&&Math.abs(adj27-c.totals.projectAdjusted)<1;
+  const authorizations=sameUniverse?'<section class="section panel" id="autorizaciones"><p class="eyebrow">Autorizaciones presupuestarias</p><h2 class="h3">En pesos de 2026, el 2027 sancionado queda en el nivel del vigente 2026 ('+signedPct(100*(adj27/v26-1))+')</h2><p class="small unit">Billones de pesos · 2027 expresado en pesos promedio de 2026 (÷ '+formatNumber(c.deflator.factor,3)+')</p>'+
+    columns([{label:'2026 sancionado',value:s26,note:exactMoney(s26)+' · crédito sancionado'},{label:'2026 vigente',value:v26,note:exactMoney(v26)+' · vigente al 30/09/2026'},{label:'2027 sancionado',value:adj27,note:exactMoney(c.totals.project)+' nominales ÷ '+formatNumber(c.deflator.factor,3)}],{format:x=>'$ '+trillions(x),label:'Autorizaciones de gasto: 2026 sancionado, 2026 vigente al 30/09/2026 y 2027 sancionado en pesos de 2026',highlight:'2027 sancionado',narrow:narrow(),width:narrow()?340:620,height:narrow()?220:240})+
+    '<p class="callout compact">Son autorizaciones de gasto, no ejecución. Durante 2026 el crédito pasó de '+money(s26)+' sancionados a '+money(v26)+' vigentes al 30/09 ('+signedPct(100*(v26/s26-1))+' nominal). El 2027 sancionado, '+money(c.totals.project)+', equivale a '+money(adj27)+' en pesos de 2026.</p>'+
+    howto('Mismo universo en las tres barras: gastos corrientes y de capital de la Administración Gubernamental, sin figurativas ni aplicaciones financieras. 2026 sancionado y vigente salen de la ejecución de la DG Contaduría al 30/09/2026, en pesos corrientes de 2026. 2027 es el importe de la Ley de Presupuesto 2027 dividido por '+formatNumber(c.deflator.factor,3)+': supone la inflación promedio anual de '+formatNumber(c.deflator.percentage,1)+'% proyectada para 2027, no inflación observada.',source('law','Ley de Presupuesto 2027')+' · '+source('contaduria','Ejecución al 30/09/2026'),'Supuesto y fuentes')+'</section>':'';
   return '<section class="section">'+head('2027 frente a 2026','¿Qué sube y qué baja?')+
     '<div class="metrics four">'+card('Gasto total',signedPct(c.totals.realVariationPct)+' real',money(c.totals.project)+' en 2027')+card('Personal',signedPct(obj('Personal').realVariationPct)+' real','Sueldos y cargas sociales')+card('Bienes de uso',signedPct(obj('Bienes de uso').realVariationPct)+' real','Obras y equipamiento',obj('Bienes de uso').realVariationPct<0?'red':'')+card('Servicio de la deuda',signedPct(obj('Servicio de la deuda').realVariationPct)+' real','Intereses y gastos de la deuda')+'</div>'+
-    '<div class="panel section-tight">'+
+    authorizations+'<div class="panel section-tight">'+
     diverging(rows.map(r=>({id:r.id,label:r.label,value:r[metric],note:metric==='pct'?money(r.project)+' en 2027':signedPct(r.pct)+' real',href:r.href})),{format:metric==='pct'?signedPct:signedMoney,label:'Variación real 2027 frente a 2026 por '+changeGroups[group].toLowerCase()})+
     controls(toggles('change-group',changeGroups,group,'Agrupar por'),toggles('change-metric',changeMetrics,metric,'Medida'))+
     howto('El presupuesto 2027 se pasa a pesos de 2026 con la inflación promedio prevista de '+formatNumber(c.deflator.percentage,1)+'% y se compara con el presupuesto vigente a septiembre de 2026. Variación real = 2027 ÷ vigente 2026 ÷ '+formatNumber(c.deflator.factor,3)+' − 1.',source('law','Ley 2027')+' · '+source('contaduria','Vigente 2026'))+'</div></section>';
@@ -244,32 +251,36 @@ async function indexData(){
 const realVs2026=(e,deflator)=>e.comparisonStatus==='continues'&&e.current2026>0?100*(e.project2027/deflator/e.current2026-1):NaN;
 // ---------- Informes por área (resumen de los informes sobre el Presupuesto 2027) ----------
 const mill=x=>x*1e6;
-const histLabel=h=>h.year+' · '+({gastado:'gastado',vigente:'vigente a septiembre',proyecto:'proyecto'}[h.realBasis]||'');
+const histLabel=(h,stage27)=>h.year===2027?stage27:h.year+' · '+({gastado:'gastado',vigente:'vigente a septiembre',proyecto:'proyecto'}[h.realBasis]||'');
 function informeCards(list){
-  return '<section class="section" id="informes"><h2 class="h3">Informes por área</h2><p class="small unit">Resumen de cada informe: presupuesto 2027 y variación real frente al vigente 2026. Tocá una tarjeta para ver el detalle.</p>'+
+  return '<section class="section" id="informes"><h2 class="h3" id="informes-titulo" tabindex="-1">Informes por área</h2><p class="small unit">Resumen de cada informe: presupuesto 2027 y variación real frente al vigente 2026. Tocá una tarjeta para ver el detalle.</p>'+
     '<ul class="informe-cards">'+list.map(r=>'<li><a class="panel informe-card" href="'+route('presupuesto',{vista:'areas',informe:r.id})+'" data-informe="'+esc(r.id)+'"><span class="eyebrow">'+esc(r.title)+'</span><strong>'+compactMoney(mill(r.budget2027))+'</strong>'+
       (Number.isFinite(r.realVsCurrent2026)?'<span class="'+tone(r.realVsCurrent2026)+'">'+signedPct(r.realVsCurrent2026)+' real frente al vigente 2026</span>':'')+
       (Number.isFinite(r.shareOfCity)?'<small>'+formatShare(r.shareOfCity)+' del gasto de la Ciudad</small>':'')+'</a></li>').join('')+'</ul></section>';
 }
 function informeView(doc,r,areas){
   const h26=r.history.find(h=>h.year===2026)||{}, hist=r.history.filter(h=>Number.isFinite(h.real2026));
+  // El importe del informe se rotula «2027 sancionado» sólo si coincide con la ley para sus jurisdicciones (tolerancia de redondeo: 5 millones).
+  const lawTotal=r.codes.reduce((v,c)=>v+(areas.find(x=>x.areaCode===c)?.project2027||0),0)/1e6, sanctioned=lawTotal>0&&Math.abs(lawTotal-r.budget2027)<=5;
+  const stage27=sanctioned?'2027 sancionado':'2027 · proyecto';
   const maxH=Math.max(...hist.map(h=>h.real2026),1);
-  const nominal=h=>[h.sanctioned?'Sancionado '+compactMoney(mill(h.sanctioned)):'',h.current&&h.year!==2026?'vigente '+compactMoney(mill(h.current)):'',h.executed?'gastado '+compactMoney(mill(h.executed))+(h.executedCut?' a '+h.executedCut:''):'',h.project?'proyecto '+compactMoney(mill(h.project)):'' ].filter(Boolean).join(' · ').replace(/^./,c=>c.toUpperCase())+' (pesos corrientes)';
+  const nominal=h=>[h.sanctioned?'Sancionado '+compactMoney(mill(h.sanctioned)):'',h.current&&h.year!==2026?'vigente '+compactMoney(mill(h.current)):'',h.executed?'gastado '+compactMoney(mill(h.executed))+(h.executedCut?' a '+h.executedCut:''):'',h.project?(sanctioned?'sancionado ':'proyecto ')+compactMoney(mill(h.project)):'' ].filter(Boolean).join(' · ').replace(/^./,c=>c.toUpperCase())+' (pesos corrientes)';
   const th=r.themes||[], thMax=Math.max(...th.map(t=>t.project2027),1), thSum=th.reduce((v,t)=>v+t.project2027,0);
   const metric=(label,value,note,cls)=>card(label,value,note,cls);
   const fmtN=x=>Number.isFinite(x)?formatNumber(x):'—';
   const targets=(r.targets||[]).filter(t=>t.indicator||t.note).slice(0,12);
   const links=r.codes.map(c=>{const a=areas.find(x=>x.areaCode===c);return a?'<a class="button" href="'+route('presupuesto',{vista:'areas',nodo:c})+'">Programas de '+esc(pretty(a.name))+'</a>':'';}).join('');
-  return '<nav class="crumbs" aria-label="Ubicación"><a href="'+route('presupuesto',{vista:'areas'})+'#informes">Informes por área</a> › <span>'+esc(r.title)+'</span></nav>'+
+  return '<nav class="crumbs" aria-label="Ubicación"><a href="'+route('presupuesto',{vista:'areas',seccion:'informes',desde:r.id})+'">Informes por área</a> › <span>'+esc(r.title)+'</span></nav>'+
     '<h2 class="h3">'+esc(r.title)+': '+compactMoney(mill(r.budget2027))+' en 2027</h2><p class="small unit">'+esc(r.jurisdictionNames.join(' · '))+'</p>'+
-    '<div class="metrics'+(Number.isFinite(r.realVsSanctioned2026)&&Number.isFinite(h26.executedShareOfCurrentPct)?' four':'')+'">'+metric('Presupuesto 2027',compactMoney(mill(r.budget2027)),Number.isFinite(r.shareOfCity)?formatShare(r.shareOfCity)+' del gasto de la Ciudad':'Pesos corrientes')+
-      (Number.isFinite(r.realVsCurrent2026)?metric('Frente al vigente 2026',signedPct(r.realVsCurrent2026),'Sin inflación',tone(r.realVsCurrent2026)):'')+
-      (Number.isFinite(r.realVsSanctioned2026)?metric('Frente a lo sancionado 2026',signedPct(r.realVsSanctioned2026),'Sin inflación',tone(r.realVsSanctioned2026)):'')+
+    '<div class="metrics'+(Number.isFinite(r.realVsSanctioned2026)&&Number.isFinite(h26.executedShareOfCurrentPct)?' four':'')+'">'+metric(sanctioned?'2027 sancionado':'Proyecto 2027',compactMoney(mill(r.budget2027)),Number.isFinite(r.shareOfCity)?formatShare(r.shareOfCity)+' del gasto de la Ciudad':'Pesos corrientes')+
+      (Number.isFinite(r.realVsCurrent2026)?metric('Frente al vigente 2026',signedPct(r.realVsCurrent2026),'Variación real, descontada la inflación estimada',tone(r.realVsCurrent2026)):'')+
+      (Number.isFinite(r.realVsSanctioned2026)?metric('Frente a lo sancionado 2026',signedPct(r.realVsSanctioned2026),'Variación real, descontada la inflación estimada',tone(r.realVsSanctioned2026)):'')+
       (Number.isFinite(h26.executedShareOfCurrentPct)?metric('Ejecutado 2026',formatShare(h26.executedShareOfCurrentPct),'Del vigente, a septiembre'):'')+'</div>'+
+    (sanctioned?'':'<p class="small">El importe del informe ('+compactMoney(mill(r.budget2027))+') no coincide con el de la ley para estas jurisdicciones ('+compactMoney(mill(lawTotal))+'): abarca otro universo, por eso conserva el rótulo del proyecto.</p>')+
     (r.scope?'<p>'+esc(r.scope)+'</p>':'')+
     '<section class="comparison"><h3>Lo principal</h3><ul class="highlights">'+r.highlights.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>'+
     (hist.length?'<section class="comparison" id="informe-historia"><h3>Sancionado, gastado y propuesto, a precios constantes</h3><p class="small unit">Millones de pesos de 2026</p>'+
-      bars(hist.map(h=>[histLabel(h),mill(h.real2026),mill(maxH),h.year===2027?'':'muted-fill',esc(nominal(h))]))+
+      bars(hist.map(h=>[histLabel(h,stage27),mill(h.real2026),mill(maxH),h.year===2027?'':'muted-fill',esc(nominal(h))]))+
       ((r.historyNotes||[]).length?'<ul class="highlights small">'+r.historyNotes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</section>':'')+
     (th.length?'<section class="comparison" id="informe-temas"><h3>Dónde está la plata en 2027</h3><p class="small unit">Presupuesto 2027 por programa o subjurisdicción; variación real frente al vigente 2026</p>'+
       bars(th.map(t=>[t.name,mill(t.project2027),mill(thMax),'',(Number.isFinite(t.realVsCurrentPct)?signedPct(t.realVsCurrentPct)+' real':'')+(t.current2026?' · vigente 2026 '+compactMoney(mill(t.current2026)):'')]))+
@@ -561,7 +572,7 @@ async function historyPage(q){
     subnav('historia',historyViews,view,'Secciones de historia y comparación')+body;
 }
 async function evolution(q){
-  const [e,ex]=await Promise.all([load('history'),load('execution')]);
+  const [e,ex,project]=await Promise.all([load('history'),load('execution'),load('project')]);
   const options={total:'Gasto total'};
   for(const [k,s] of Object.entries(e.series||{}))if(k!=='total'&&s.rows)options[k]=sentence(s.label);
   options.pbg='Sobre el PBG'; options.usd='En dólares';
@@ -574,12 +585,21 @@ async function evolution(q){
   const yrs=rows.map(r=>String(r.year)), values=Object.fromEntries(rows.map(r=>[String(r.year),r.real]));
   const observed=rows.filter(r=>r.kind==='executed'||r.kind==='legacy'), peak=observed.reduce((a,b)=>b.real>a.real?b:a);
   const first=rows[0], last=rows.at(-1);
+  // Etapa de cada dato: 1997 con otro criterio, ejecución 1998–2025 (2025 provisorio) y autorizaciones 2026–2027.
+  const sanctioned27=Math.abs(e.rows.at(-1).nominal-summaryValues(project).fiscalExpense)<1;
+  const kindOf=new Map(e.rows.map(r=>[String(r.year),r]));
+  const stage=yr=>{const r=kindOf.get(yr);if(!r)return '';if(r.kind==='legacy')return 'registro histórico con criterio distinto';if(r.kind==='executed')return /provisorio/i.test(r.status)?'gasto ejecutado (provisorio)':'gasto ejecutado';if(r.kind==='budget')return 'autorización: vigente al 30/09/2026';if(r.kind==='project')return sanctioned27?'autorización: 2027 sancionado':'autorización: proyecto 2027';return '';};
+  const legacyYears=e.rows.filter(r=>r.kind==='legacy').map(r=>r.year), executed=e.rows.filter(r=>r.kind==='executed'), provisional=executed.filter(r=>/provisorio/i.test(r.status)).map(r=>r.year);
+  const stage27=sanctioned27?'2027 sancionado':'proyecto 2027';
+  const stageKey='<ul class="stage-key small">'+(legacyYears.length?'<li><strong>'+legacyYears.join(', ')+'</strong> Registro histórico con criterio distinto (punto hueco): no es estrictamente comparable con los años siguientes.</li>':'')+
+    '<li><strong>'+executed[0].year+'–'+executed.at(-1).year+'</strong> Gasto ejecutado'+(provisional.length?'; '+provisional.join(', ')+' provisorio':'')+'.</li>'+
+    '<li><strong>2026 y 2027</strong> Autorizaciones, no ejecución: vigente al 30/09/2026 y '+stage27+' (punteado).</li></ul>';
   return historyPanel(options,key,
     esc(options[key])+': '+formatNumber(last.real/first.real,1).replace(',0','')+' veces el nivel de '+first.year,
-    'Billones de pesos de julio–septiembre de 2026 · punteado: presupuestos 2026 y 2027',
-    lineChart({years:yrs,series:[{name:options[key],values,dashedFrom:'2026'}],format:money,axisFormat:x=>trillions(x,0),label:options[key]+' 1997–2027 en pesos de hoy',active:String(peak.year),narrow:narrow()}),
-    'El máximo ejecutado fue en '+peak.year+' ('+money(peak.real)+'). El presupuesto 2027 prevé '+money(last.real)+'.',
-    howto('La serie 1997–2025 es el gasto ejecutado (corriente y de capital, con intereses). Se lleva a pesos de hoy con el IPCBA desde 2013 y con índices provinciales empalmados antes. 2026 y 2027 son presupuestos, ajustados con la inflación prevista.',source('idecba')+' · '+source('ipcba'))+
+    'Billones de pesos de julio–septiembre de 2026 · '+executed[0].year+'–'+executed.at(-1).year+' ejecutado · 2026 vigente y '+stage27+' (punteado)',
+    lineChart({years:yrs,series:[{name:options[key],values,dashedFrom:'2026',legacyTo:legacyYears.length?String(Math.max(...legacyYears)):'',stage,legendNote:'punteado: 2026 vigente y '+stage27+', autorizaciones'}],format:money,axisFormat:x=>trillions(x,0),label:options[key]+' 1997–2027 en pesos de hoy',active:String(peak.year),narrow:narrow()})+stageKey,
+    'El máximo ejecutado fue en '+peak.year+' ('+money(peak.real)+'). '+(sanctioned27?'El 2027 sancionado':'El proyecto 2027')+' autoriza '+money(last.real)+'.',
+    howto('1997 conserva la etapa definitiva de la convención anterior; desde 1998 la serie es gasto devengado (corriente y de capital, con intereses) y 2025 es provisorio en el cuadro oficial. Se lleva a pesos de hoy con el IPCBA desde 2013 y con índices provinciales empalmados antes. 2026 (vigente al 30/09) y 2027 ('+(sanctioned27?'sancionado, igual al proyecto':'proyecto')+') son autorizaciones de gasto, ajustadas con la inflación promedio anual estimada.',source('idecba')+' · '+source('ipcba'))+
     ((e.events||[]).length?'<details class="howto"><summary>Qué pasó en esos años</summary><div class="grid-two section-tight">'+e.events.map(ev=>'<article class="mini event"><span>'+esc(ev.label||ev.year)+'</span><strong>'+esc(ev.name)+'</strong><small>'+esc(ev.description)+'</small></article>').join('')+'</div></details>':''));
 }
 function historyPanel(options,key,title,unit,chart,note,extra){
@@ -685,7 +705,7 @@ async function methodology(){
   ];
   return intro('Transparencia','Fuentes y metodología','Cada cifra sale de un documento público y se verificó contra su fuente. Las expresiones se simplifican para que se entiendan; los cálculos no.')+
     '<div class="grid-two"><article class="panel comparison"><h2 class="h3">Datos exactos, lectura simple</h2><p>Los importes se guardan completos, al peso, tal como figuran en cada documento oficial. Sólo se redondean al mostrarlos: «$ 24,09 billones» resume $ '+formatNumber(24094340599263)+'. Los totales se concilian con su fuente antes de publicarse.</p></article>'+
-    '<article class="panel comparison"><h2 class="h3">2027 frente a 2026</h2><p>El presupuesto 2027 se divide por '+formatNumber(comparison.deflator.factor,3)+' para expresarlo en pesos de 2026: es la inflación promedio anual prevista de '+formatNumber(comparison.deflator.percentage,1)+'%. Se compara con el presupuesto vigente al 30/09/2026.</p></article>'+
+    '<article class="panel comparison"><h2 class="h3">2027 frente a 2026</h2><p>El presupuesto 2027 se divide por '+formatNumber(comparison.deflator.factor,3)+' para expresarlo en pesos de 2026. El '+formatNumber(comparison.deflator.percentage,1)+'% es la proyección oficial de inflación promedio anual para 2027 del Presupuesto nacional 2027: una estimación, no inflación observada. Se compara con el presupuesto vigente al 30/09/2026.</p></article>'+
     '<article class="panel comparison"><h2 class="h3">Pesos de hoy</h2><p>Las comparaciones entre años llevan cada importe a precios promedio de julio–septiembre de 2026 con el IPCBA. Por ejemplo, $ 100 de enero–septiembre de 2025 equivalen a $ '+formatNumber(100*P.ytd(2025),0)+' de hoy.</p></article>'+
     '<article class="panel comparison"><h2 class="h3">Qué no muestra este sitio</h2><p>El resultado no es el saldo de caja: no incluye el pago de deuda ni otras operaciones financieras. Los universos de cada fuente son distintos y no se suman entre sí.</p></article></div>'+
     '<section class="section"><h2>Glosario</h2><dl class="glossary panel"><dt>Devengado</dt><dd>Gasto ya comprometido y reconocido, aunque todavía no se haya pagado.</dd><dt>Presupuesto vigente</dt><dd>El aprobado al inicio del año más las modificaciones posteriores.</dd><dt>Ahorro corriente</dt><dd>Ingresos corrientes menos gastos corrientes: lo que queda para obras.</dd><dt>Resultado financiero</dt><dd>Todos los recursos menos todos los gastos, incluidos los intereses.</dd><dt>Coparticipación</dt><dd>Parte de los impuestos nacionales que se distribuye a las provincias y a la Ciudad.</dd><dt>Valor real</dt><dd>Importe llevado a pesos de un mismo momento, descontando la inflación.</dd></dl></section>'+
@@ -755,6 +775,8 @@ async function render({keepScroll=false}={}){
   if(!keepScroll&&q.get('todas')==='1')document.querySelector(q.get('vista')==='obras'?'#obras-lista':'#ejecucion-areas')?.scrollIntoView();
   if(!keepScroll&&q.get('nodo'))document.querySelector('#dependencias,#explorador')?.scrollIntoView();
   if(!keepScroll&&q.get('jur'))document.querySelector('#obras-lista')?.scrollIntoView();
+  // Regreso desde una ficha de informe: listado de informes y foco en la tarjeta de origen.
+  if(!keepScroll&&id==='presupuesto'&&q.get('seccion')==='informes'){const list=document.querySelector('#informes');if(list){list.scrollIntoView();const from=q.get('desde');(from&&list.querySelector('[data-informe="'+CSS.escape(from)+'"]')||list.querySelector('#informes-titulo'))?.focus({preventScroll:true});}}
 }
 async function rerender(section,params,focusSelector){
   choose(section,params);await render({keepScroll:true});

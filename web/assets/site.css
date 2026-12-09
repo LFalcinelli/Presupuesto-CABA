@@ -325,6 +325,9 @@ h1, h2 { text-wrap: balance; }
 .ranking.compact-rank li strong{text-align:right}
 @media(max-width:560px){.map-panel .map{min-height:0;max-height:520px}.exec-list li{grid-template-columns:1fr auto}.ranking.compact-rank li{grid-template-columns:1fr 1fr 6.5rem}}
 h4.sub{font-size:1rem;margin:22px 0 4px}
+/* Etapa de cada dato en Historia */
+.stage-key{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.stage-key strong{margin-right:6px}
 .metric-card .metric{overflow-wrap:anywhere}
 @media(max-width:360px){.metric-card .metric{font-size:1.12rem}.metric-card{min-width:0;padding-left:12px;padding-right:12px}}
 /* Informes por área */

@@ -1,5 +1,12 @@
 # Cambios
 
+## 2026-12-09 · v2 · Regreso desde informes, etapas y autorizaciones
+
+- Informes por área: el enlace «Informes por área» de cada ficha usa `#presupuesto?vista=areas&seccion=informes&desde=<id>` (antes agregaba un segundo `#` y terminaba en Resumen). Vuelve al listado, lo ubica en pantalla y pone el foco en la tarjeta de origen; funciona también al abrir o recargar por URL.
+- Inflación 2027: Fuentes la identifica como proyección oficial de inflación promedio anual para 2027 del Presupuesto nacional 2027 (21,1%). En las fichas, «Sin inflación» pasa a «Variación real, descontada la inflación estimada». Sin cambios en el factor 1,211.
+- Etapa de cada dato: en las fichas, el importe 2027 se rotula «2027 sancionado» cuando coincide con la ley para sus jurisdicciones y conserva «proyecto» cuando no (Hacienda, Deuda y Tesoro: el informe incluye aplicaciones financieras). En Historia se distinguen 1997 (criterio distinto, punto hueco y tramo punteado), la ejecución 1998–2025 (2025 provisorio) y las autorizaciones 2026 (vigente al 30/09) y 2027 sancionado. Sin cambios en series ni deflactores.
+- Resumen 2027: «Gasto de capital» (18%, clasificación económica) y «Bienes de uso» (8,9%, objeto del gasto) se nombran por separado, con una aclaración breve en cada lugar.
+- Qué cambia: gráfico de tres autorizaciones del mismo universo fiscal: crédito sancionado 2026 ($ 17,34 billones), vigente al 30/09/2026 ($ 19,88 billones) y 2027 sancionado en pesos promedio de 2026 ($ 19,90 billones = $ 24,09 billones ÷ 1,211). Se muestra sólo si el vigente coincide con la base de la comparación. Inicio enlaza a esta vista desde la cifra «Frente a 2026».
 ## 2026-12-09 · v2 · Informes por área y anexo por programa
 
 - Áreas y programas: 13 tarjetas con el resumen de los informes sobre el Presupuesto 2027 (sin el Instituto de Gestión Electoral). Cada ficha muestra lo principal, sancionado y gastado a precios constantes, el presupuesto 2027 por programa con su variación real, las metas físicas y el detalle plegado, con enlaces a los programas y a la ficha del área.

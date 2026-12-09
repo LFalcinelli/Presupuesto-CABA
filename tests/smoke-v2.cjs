@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const base=process.env.SITE_URL||'http://127.0.0.1:8766/Presupuesto-CABA/';
 const clean=t=>t.replace(/[\u00a0\u202f]/g,' ');
-const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?vista=gasto&composicion=who','#presupuesto?vista=cambios','#presupuesto?vista=recursos','#presupuesto?vista=areas','#presupuesto?vista=areas&nodo=40','#presupuesto?vista=areas&por=partida','#presupuesto?vista=areas&informe=salud','#presupuesto?vista=obras','#cuentas','#cuentas?vista=gastos','#cuentas?vista=ingresos','#cuentas?vista=programas','#historia','#historia?serie=pbg','#historia?serie=usd','#historia?vista=provincias','#gobierno','#fuentes','#buscar?q=hospital'];
+const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?vista=gasto&composicion=who','#presupuesto?vista=cambios','#presupuesto?vista=recursos','#presupuesto?vista=areas','#presupuesto?vista=areas&nodo=40','#presupuesto?vista=areas&por=partida','#presupuesto?vista=areas&informe=salud','#presupuesto?vista=areas&seccion=informes&desde=salud','#presupuesto?vista=obras','#cuentas','#cuentas?vista=gastos','#cuentas?vista=ingresos','#cuentas?vista=programas','#historia','#historia?serie=pbg','#historia?serie=usd','#historia?vista=provincias','#gobierno','#fuentes','#buscar?q=hospital'];
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.BROWSER_CHANNEL?{channel:process.env.BROWSER_CHANNEL}:{})});
  const page=await browser.newPage(), errors=[], failed=[];
@@ -68,10 +68,20 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  assert(clean(await page.locator('main h2.h3').first().innerText()).startsWith('Cultura'));
  assert.equal(await page.locator('#informe-historia .chart-list>div').count(),3);
  assert(await page.locator('.metas li').count()>=3);
+ // Regreso desde la ficha: listado de informes, sin segundo # en la ruta y con foco en la tarjeta de origen.
+ await page.locator('.crumbs a',{hasText:'Informes por área'}).click();
+ await page.waitForFunction(()=>location.hash==='#presupuesto?vista=areas&seccion=informes&desde=cultura'&&document.activeElement?.dataset?.informe==='cultura');
+ assert.equal(await page.locator('.subnav [aria-current="page"]').innerText(),'Áreas y programas');
  await open('#presupuesto?vista=obras');await ready();
  assert.equal(await page.locator('#obras-lista .result-list li').count(),12);
  await page.locator('.treemap [data-jur]').first().click();await page.waitForFunction(()=>location.hash.includes('jur=')&&/^Obras de/.test(document.querySelector('#obras-lista h2')?.textContent.trim()||''));await ready();
  assert(clean(await page.locator('#obras-lista h2').innerText()).startsWith('Obras de'));
+ // Inicio → Qué cambia: tres autorizaciones del mismo universo, desde cero.
+ await open('#inicio');await ready();
+ await page.locator('.metrics a',{hasText:'Ver qué cambia'}).click();
+ await page.waitForFunction(()=>location.hash==='#presupuesto?vista=cambios'&&document.querySelector('#autorizaciones svg'));await ready();
+ assert.equal(await page.locator('#autorizaciones svg rect').count(),3);
+ assert.deepEqual((await page.locator('#autorizaciones text.col-value').allTextContents()).map(clean),['$ 17,34','$ 19,88','$ 19,90']);
  await open('#presupuesto?vista=cambios');await ready();
  await page.locator('[data-change-metric="amount"]').click();await page.waitForFunction(()=>location.hash.includes('medida=amount'));await ready();
  // Cuentas: placas con las cifras conciliadas del informe al 3T y cuenta ahorro–inversión.
@@ -94,6 +104,8 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  // Historia: series en pesos, sobre el PBG y en dólares.
  await open('#historia?serie=pbg');await ready();
  assert(clean(await page.locator('main h2').first().innerText()).includes('economía porteña'));
+ await open('#historia');await ready();
+ assert(clean(await page.locator('.stage-key').innerText()).includes('2027 sancionado'),'etapas de la serie histórica');
  await open('#historia?serie=usd');await ready();
  assert(clean(await page.locator('main h2').first().innerText()).includes('US$ 13.099 M'));
  // Provincias: primero el mapa y el ranking (enero–junio 2026), después CABA frente a otra provincia.

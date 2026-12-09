@@ -72,15 +72,18 @@ function lineChart({years,series,format,axisFormat=format,label,active,narrow=fa
   svg+=years.map((yr,i)=>showYear(i)?'<text x="'+x(i)+'" y="'+(h-10)+'" text-anchor="middle"'+(yr===active?' class="stage-year"':'')+'>'+yr+'</text>':'').join('');
   series.forEach((s,si)=>{
     const color=s.color||chartPalette(si);
-    const segments=[];let cur=[],dashed=[];
-    years.forEach((yr,i)=>{const v=s.values[yr];if(!Number.isFinite(v)){if(cur.length)segments.push(cur);cur=[];return;}const pt=[x(i),y(v)];if(s.dashedFrom&&yr>=s.dashedFrom){if(!dashed.length&&cur.length)dashed.push(cur.at(-1));dashed.push(pt);}else cur.push(pt);});
+    const segments=[];let cur=[],dashed=[],early=[];
+    // legacyTo: años iniciales con otro criterio; punto hueco y tramo punteado hasta el primer año comparable.
+    const legacy=yr=>s.legacyTo&&yr<=s.legacyTo;
+    years.forEach((yr,i)=>{const v=s.values[yr];if(!Number.isFinite(v)){if(cur.length)segments.push(cur);cur=[];return;}const pt=[x(i),y(v)];if(legacy(yr)){early.push(pt);return;}if(early.length&&!cur.length&&!segments.length)early.push(pt);if(s.dashedFrom&&yr>=s.dashedFrom){if(!dashed.length&&cur.length)dashed.push(cur.at(-1));dashed.push(pt);}else cur.push(pt);});
     if(cur.length)segments.push(cur);
     svg+=segments.filter(g=>g.length>1).map(g=>'<path class="line" style="stroke:'+color+'" d="'+monotonePath(g)+'"/>').join('');
     if(dashed.length>1)svg+='<path class="line dashed" style="stroke:'+color+'" d="M'+dashed.map(p=>p.join(',')).join(' L')+'"/>';
-    svg+=years.map((yr,i)=>{const v=s.values[yr];if(!Number.isFinite(v))return '';return '<circle data-year="'+yr+'" class="'+(yr===active?'active':'')+(s.dashedFrom&&yr>=s.dashedFrom?' hollow':'')+'" style="--dot:'+color+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(years.length>24?2.6:years.length>13?3.4:4.5)+'"><title>'+chartEsc(s.name+' · '+yr+' · '+format(v))+'</title></circle>';}).join('');
+    if(early.length>1)svg+='<path class="line dashed" style="stroke:'+color+'" d="M'+early.map(p=>p.join(',')).join(' L')+'"/>';
+    svg+=years.map((yr,i)=>{const v=s.values[yr];if(!Number.isFinite(v))return '';return '<circle data-year="'+yr+'" class="'+(yr===active?'active':'')+(s.dashedFrom&&yr>=s.dashedFrom||legacy(yr)?' hollow':'')+'" style="--dot:'+color+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(years.length>24?2.6:years.length>13?3.4:4.5)+'"><title>'+chartEsc(s.name+' · '+yr+' · '+format(v)+(s.stage&&s.stage(yr)?' · '+s.stage(yr):''))+'</title></circle>';}).join('');
   });
   svg+='</svg>';
-  const legend=series.length>1||series.some(s=>s.dashedFrom)?'<ul class="chart-legend multi">'+series.map((s,si)=>'<li style="--dot:'+(s.color||chartPalette(si))+'">'+chartEsc(s.name)+(s.dashedFrom?' <span class="small">(punteado: '+s.dashedFrom+' en adelante, presupuesto)</span>':'')+'</li>').join('')+'</ul>':'';
+  const legend=series.length>1||series.some(s=>s.dashedFrom)?'<ul class="chart-legend multi">'+series.map((s,si)=>'<li style="--dot:'+(s.color||chartPalette(si))+'">'+chartEsc(s.name)+(s.dashedFrom?' <span class="small">('+chartEsc(s.legendNote||'punteado: '+s.dashedFrom+' en adelante, presupuesto')+')</span>':'')+'</li>').join('')+'</ul>':'';
   return legend+svg;
 }
 
