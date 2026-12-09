@@ -57,7 +57,8 @@ function niceTicks(lo,hi,count=4){
 }
 
 // --- Líneas: varias series sobre los mismos años ---
-// series: [{name, values:{year:value}, dashedFrom?, color?}], active: año resaltado
+// series: [{name, values:{year:value}, dashedFrom?, color?, stage?(año), marks?:{año:{label,tone:'current'|'law',key}}}], active: año resaltado
+// marks: años con otra etapa (vigente / sancionado): franja de fondo, marcador propio, tramo propio y rótulo directo.
 function lineChart({years,series,format,axisFormat=format,label,active,narrow=false,zero=true,height,width:w}){
   const width=w||(narrow?340:760), h=height||(narrow?240:290), left=narrow?46:60, right=16, top=16, bottom=34;
   const all=series.flatMap(s=>years.map(y=>s.values[y]).filter(Number.isFinite));
@@ -65,27 +66,74 @@ function lineChart({years,series,format,axisFormat=format,label,active,narrow=fa
   const lo=ticks[0], hi=ticks.at(-1);
   const x=i=>left+(years.length<2?0:i*(width-left-right)/(years.length-1)), y=v=>top+(hi-v)/(hi-lo||1)*(h-top-bottom);
   const every=Math.ceil(years.length/(narrow?5:11));
-  let svg='<svg class="chart" viewBox="0 0 '+width+' '+h+'" role="img" aria-label="'+chartEsc(label)+'">';
+  const step=years.length<2?0:(width-left-right)/(years.length-1);
+  let svg='<svg class="chart line-chart" tabindex="0" data-top="'+top+'" data-bottom="'+(h-bottom)+'" viewBox="0 0 '+width+' '+h+'" role="img" aria-label="'+chartEsc(label+'. Flechas izquierda y derecha: valor de cada año')+'">';
+  series.forEach(s=>Object.entries(s.marks||{}).forEach(([yr,m])=>{const i=years.indexOf(yr);if(i<0||!Number.isFinite(s.values[yr]))return;const a=Math.max(left,x(i)-step/2),b=Math.min(width,x(i)+step/2);svg+='<rect class="band band-'+m.tone+'" x="'+a+'" y="'+top+'" width="'+(b-a)+'" height="'+(h-top-bottom)+'"/>'+(m.tone==='law'&&a>left?'<line class="band-edge" x1="'+a+'" x2="'+a+'" y1="'+top+'" y2="'+(h-bottom)+'"/>':'');}));
   svg+=ticks.map(t=>'<line class="grid'+(t===0?' zero':'')+'" x1="'+left+'" x2="'+(width-right)+'" y1="'+y(t)+'" y2="'+y(t)+'"/><text x="'+(left-8)+'" y="'+(y(t)+4)+'" text-anchor="end">'+chartEsc(axisFormat(t))+'</text>').join('');
   const lastIdx=years.length-1;
   const showYear=i=>i===0||i===lastIdx||(i%every===0&&lastIdx-i>=every/2&&x(lastIdx)-x(i)>=34);
   svg+=years.map((yr,i)=>showYear(i)?'<text x="'+x(i)+'" y="'+(h-10)+'" text-anchor="middle"'+(yr===active?' class="stage-year"':'')+'>'+yr+'</text>':'').join('');
   series.forEach((s,si)=>{
     const color=s.color||chartPalette(si);
-    const segments=[];let cur=[],dashed=[],early=[];
+    const segments=[];let cur=[],dashed=[],dashedYears=[],early=[];
     // legacyTo: años iniciales con otro criterio; punto hueco y tramo punteado hasta el primer año comparable.
     const legacy=yr=>s.legacyTo&&yr<=s.legacyTo;
-    years.forEach((yr,i)=>{const v=s.values[yr];if(!Number.isFinite(v)){if(cur.length)segments.push(cur);cur=[];return;}const pt=[x(i),y(v)];if(legacy(yr)){early.push(pt);return;}if(early.length&&!cur.length&&!segments.length)early.push(pt);if(s.dashedFrom&&yr>=s.dashedFrom){if(!dashed.length&&cur.length)dashed.push(cur.at(-1));dashed.push(pt);}else cur.push(pt);});
+    years.forEach((yr,i)=>{const v=s.values[yr];if(!Number.isFinite(v)){if(cur.length)segments.push(cur);cur=[];return;}const pt=[x(i),y(v)];if(legacy(yr)){early.push(pt);return;}if(early.length&&!cur.length&&!segments.length)early.push(pt);if(s.dashedFrom&&yr>=s.dashedFrom){if(!dashed.length&&cur.length){dashed.push(cur.at(-1));dashedYears.push('');}dashed.push(pt);dashedYears.push(yr);}else cur.push(pt);});
     if(cur.length)segments.push(cur);
     svg+=segments.filter(g=>g.length>1).map(g=>'<path class="line" style="stroke:'+color+'" d="'+monotonePath(g)+'"/>').join('');
-    if(dashed.length>1)svg+='<path class="line dashed" style="stroke:'+color+'" d="M'+dashed.map(p=>p.join(',')).join(' L')+'"/>';
+    // Con marks, cada tramo toma la etapa del año al que llega: discontinuo hacia el vigente, punteado hacia el sancionado.
+    if(dashed.length>1&&s.marks)dashed.slice(1).forEach((p,k)=>{const m=s.marks[dashedYears[k+1]];svg+='<path class="line '+(m&&m.tone==='law'?'dotted':'dashed')+'" style="stroke:'+color+'" d="M'+dashed[k].join(',')+' L'+p.join(',')+'"/>';});
+    else if(dashed.length>1)svg+='<path class="line dashed" style="stroke:'+color+'" d="M'+dashed.map(p=>p.join(',')).join(' L')+'"/>';
     if(early.length>1)svg+='<path class="line dashed" style="stroke:'+color+'" d="M'+early.map(p=>p.join(',')).join(' L')+'"/>';
-    svg+=years.map((yr,i)=>{const v=s.values[yr];if(!Number.isFinite(v))return '';return '<circle data-year="'+yr+'" class="'+(yr===active?'active':'')+(s.dashedFrom&&yr>=s.dashedFrom||legacy(yr)?' hollow':'')+'" style="--dot:'+color+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(years.length>24?2.6:years.length>13?3.4:4.5)+'"><title>'+chartEsc(s.name+' · '+yr+' · '+format(v)+(s.stage&&s.stage(yr)?' · '+s.stage(yr):''))+'</title></circle>';}).join('');
+    // Cada punto lleva sus datos para el globo de valores (chartTips, más abajo).
+    const r0=years.length>24?2.6:years.length>13?3.4:4.5;
+    svg+=years.map((yr,i)=>{const v=s.values[yr];if(!Number.isFinite(v))return '';const m=s.marks&&s.marks[yr],cx=x(i),cy=y(v);
+      const data=' data-year="'+yr+'" data-x="'+cx+'" data-name="'+chartEsc(s.name)+'" data-value="'+chartEsc(format(v))+'" data-stage="'+chartEsc(s.stage&&s.stage(yr)||(m?m.label:''))+'" data-color="'+color+'"';
+      if(m&&m.tone==='law'){const d=Math.max(r0+3,6.5);return '<path class="pt pt-law'+(yr===active?' active':'')+'"'+data+' style="--dot:'+color+'" d="M'+cx+','+(cy-d)+' L'+(cx+d)+','+cy+' L'+cx+','+(cy+d)+' L'+(cx-d)+','+cy+' Z"/>';}
+      return '<circle'+data+' class="pt'+(yr===active?' active':'')+(m?' pt-current':'')+(s.dashedFrom&&yr>=s.dashedFrom||legacy(yr)?' hollow':'')+'" style="--dot:'+color+'" cx="'+cx+'" cy="'+cy+'" r="'+(m?Math.max(r0+1,4):r0)+'"/>';}).join('');
+    // Rótulos directos de los años marcados, apilados en el borde derecho (arriba de los puntos si hay lugar).
+    const marked=Object.entries(s.marks||{}).filter(([yr])=>years.includes(yr)&&Number.isFinite(s.values[yr])).sort((a,b)=>a[0]<b[0]?-1:1);
+    if(marked.length){const ys=marked.map(([yr])=>y(s.values[yr])),gap=15,above=Math.min(...ys)-12-(marked.length-1)*gap-11>=top;
+      marked.forEach(([yr,m],k)=>{const ty=above?Math.min(...ys)-12-k*gap:Math.max(...ys)+20+k*gap;svg+='<text class="mark-label '+m.tone+'" x="'+(width-right)+'" y="'+ty+'" text-anchor="end">'+(m.tone==='law'?'◆ ':'○ ')+chartEsc(m.label+': '+format(s.values[yr]))+'</text>';});}
   });
   svg+='</svg>';
-  const legend=series.length>1||series.some(s=>s.dashedFrom)?'<ul class="chart-legend multi">'+series.map((s,si)=>'<li style="--dot:'+(s.color||chartPalette(si))+'">'+chartEsc(s.name)+(s.dashedFrom?' <span class="small">('+chartEsc(s.legendNote||'punteado: '+s.dashedFrom+' en adelante, presupuesto')+')</span>':'')+'</li>').join('')+'</ul>':'';
+  const keys=s=>Object.values(s.marks||{}).map(m=>'<li class="key-'+m.tone+'">'+chartEsc(m.key||m.label)+'</li>').join('');
+  const legend=series.length>1||series.some(s=>s.dashedFrom||s.marks)?'<ul class="chart-legend multi">'+series.map((s,si)=>'<li style="--dot:'+(s.color||chartPalette(si))+'">'+chartEsc(s.name)+(s.dashedFrom&&!s.marks?' <span class="small">('+chartEsc(s.legendNote||'punteado: '+s.dashedFrom+' en adelante, presupuesto')+')</span>':'')+'</li>'+keys(s)).join('')+'</ul>':'';
   return legend+svg;
 }
+
+// --- Globo de valores de los gráficos de líneas: mouse, toque y teclado (flechas, Inicio, Fin, Esc) ---
+(function chartTips(){
+  if(typeof document==='undefined')return;
+  let tip=null,cur=null,kbd=false;
+  const box=()=>{if(!tip){tip=document.createElement('div');tip.className='chart-tip';tip.setAttribute('role','status');tip.hidden=true;document.body.appendChild(tip);}return tip;};
+  const yearsOf=svg=>[...new Set([...svg.querySelectorAll('.pt')].map(n=>n.dataset.year))];
+  function hide(){if(tip)tip.hidden=true;if(cur){cur.svg.querySelectorAll('.pt.hot').forEach(n=>n.classList.remove('hot'));const g=cur.svg.querySelector('line.guide');if(g)g.style.display='none';}cur=null;}
+  function show(svg,year){
+    const pts=[...svg.querySelectorAll('.pt')].filter(n=>n.dataset.year===year);if(!pts.length)return hide();
+    if(cur&&cur.svg!==svg)hide();
+    svg.querySelectorAll('.pt.hot').forEach(n=>n.classList.remove('hot'));pts.forEach(n=>n.classList.add('hot'));
+    let g=svg.querySelector('line.guide');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','line');g.setAttribute('class','guide');svg.insertBefore(g,svg.querySelector('.pt'));}
+    const gx=pts[0].dataset.x;g.setAttribute('x1',gx);g.setAttribute('x2',gx);g.setAttribute('y1',svg.dataset.top);g.setAttribute('y2',svg.dataset.bottom);g.style.display='';
+    const t=box(),many=pts.length>1;
+    t.innerHTML='<strong>'+chartEsc(year)+'</strong>'+pts.map(p=>'<span class="tip-row"><i style="background:'+p.dataset.color+'"></i>'+(many?chartEsc(p.dataset.name)+': ':'')+'<b>'+chartEsc(p.dataset.value)+'</b></span>'+(p.dataset.stage?'<small>'+chartEsc(p.dataset.stage)+'</small>':'')).join('');
+    t.hidden=false;
+    const r=pts.map(p=>p.getBoundingClientRect()).reduce((a,b)=>b.top<a.top?b:a),vw=document.documentElement.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+    t.style.left=Math.max(6,Math.min(vw-tw-6,r.left+r.width/2-tw/2))+'px';
+    t.style.top=(r.top-th-12>=6?r.top-th-12:r.bottom+12)+'px';
+    cur={svg,year};
+  }
+  function nearest(svg,ev){const m=svg.getScreenCTM();if(!m)return null;const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());let best=null,d=Infinity;svg.querySelectorAll('.pt').forEach(n=>{const dx=Math.abs(n.dataset.x-p.x);if(dx<d){d=dx;best=n.dataset.year;}});return best;}
+  const chartOf=ev=>ev.target&&ev.target.closest?ev.target.closest('svg.line-chart'):null;
+  document.addEventListener('pointermove',ev=>{const svg=chartOf(ev);if(!svg){if(cur&&ev.pointerType==='mouse'&&!kbd)hide();return;}const yr=nearest(svg,ev);if(yr&&(!cur||cur.svg!==svg||cur.year!==yr))show(svg,yr);},{passive:true});
+  document.addEventListener('pointerdown',ev=>{kbd=false;const svg=chartOf(ev);if(svg){const yr=nearest(svg,ev);if(yr)show(svg,yr);}else hide();},{passive:true});
+  document.addEventListener('keydown',ev=>{const svg=chartOf(ev);if(!svg)return;kbd=true;if(ev.key==='Escape'){hide();return;}
+    const ys=yearsOf(svg),i=cur&&cur.svg===svg?ys.indexOf(cur.year):ys.length-1,next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:ys.length-1}[ev.key];
+    if(next===undefined)return;ev.preventDefault();show(svg,ys[Math.max(0,Math.min(ys.length-1,next))]);});
+  document.addEventListener('focusin',ev=>{const svg=chartOf(ev);if(svg&&ev.target===svg&&(!cur||cur.svg!==svg)){const ys=yearsOf(svg);if(ys.length)show(svg,ys.at(-1));}});
+  document.addEventListener('focusout',ev=>{if(cur&&ev.target===cur.svg)hide();});
+  ['scroll','resize','hashchange'].forEach(e=>window.addEventListener(e,()=>{if(cur&&(e!=='scroll'||!kbd))hide();},{passive:true}));
+})();
 
 // --- Barras divergentes alrededor de cero ---
 // rows: [{id,label,value,note?,href?}] — value en la unidad de format

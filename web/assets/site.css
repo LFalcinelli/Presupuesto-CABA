@@ -388,3 +388,26 @@ h4.sub{font-size:1rem;margin:22px 0 4px}
 .pair-legend{margin-top:0}
 @media(max-width:560px){.pairs li{grid-template-columns:1fr}.pair-label{grid-row:auto}.hero-search{flex-direction:column}.search-box{flex-direction:column}}
 @media(max-width:560px){.stage-strip{grid-template-columns:1fr}.conduction{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}}
+/* Gráficos de líneas: etapas marcadas y globo de valores */
+.chart .band-current{fill:var(--soft)}
+.chart .band-law{fill:var(--map1);opacity:.55}
+.chart .band-edge{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3}
+.chart .line.dotted{stroke-dasharray:1.5 4.5;stroke-linecap:round}
+.chart circle.pt-current{fill:var(--panel);stroke:var(--dot,var(--accent));stroke-width:2.4}
+.chart .pt-law{fill:var(--accent);stroke:var(--panel);stroke-width:1.5}
+.chart .mark-label{font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.chart .mark-label.current{fill:var(--muted)}
+.chart .mark-label.law{fill:var(--accent)}
+.chart .guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;pointer-events:none}
+.chart .pt.hot{stroke:var(--ink);stroke-width:2.4}
+svg.line-chart{cursor:crosshair;touch-action:pan-y}
+svg.line-chart:focus{outline:none}
+svg.line-chart:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
+.chart-legend.multi li.key-current::before{width:.7rem;height:.7rem;border:2.4px solid var(--accent);border-radius:50%;background:var(--panel)}
+.chart-legend.multi li.key-law::before{width:.62rem;height:.62rem;border:0;background:var(--accent);transform:rotate(45deg);margin:0 .1rem}
+.chart-tip{position:fixed;z-index:60;pointer-events:none;max-width:min(270px,calc(100vw - 12px));padding:.5rem .7rem;border-radius:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px #2018302e;font-size:.86rem;line-height:1.35}
+.chart-tip[hidden]{display:none}
+.chart-tip strong{display:block;font-size:.8rem;color:var(--muted)}
+.chart-tip .tip-row{display:flex;align-items:center;gap:.4rem}
+.chart-tip i{width:.6rem;height:.6rem;border-radius:50%;flex:none}
+.chart-tip small{display:block;color:var(--muted);padding-left:1rem}

@@ -577,7 +577,8 @@ async function evolution(q){
   for(const [k,s] of Object.entries(e.series||{}))if(k!=='total'&&s.rows)options[k]=sentence(s.label);
   options.pbg='Sobre el PBG'; options.usd='En dólares';
   const key=pick(q,'serie',options,'total');
-  if(key==='pbg')return historyPbg(e,options);
+  const sanctioned27=Math.abs(e.rows.at(-1).nominal-summaryValues(project).fiscalExpense)<1, stage27=sanctioned27?'2027 sancionado':'proyecto 2027';
+  if(key==='pbg')return historyPbg(e,options,stage27);
   if(key==='usd')return historyUsd(options);
   // La serie viene en pesos de abril–junio de 2026; se pasa a julio–septiembre como el resto del sitio.
   const rebase=prices(ex).base/e.priceAdjustment.baseIndex;
@@ -586,18 +587,16 @@ async function evolution(q){
   const observed=rows.filter(r=>r.kind==='executed'||r.kind==='legacy'), peak=observed.reduce((a,b)=>b.real>a.real?b:a);
   const first=rows[0], last=rows.at(-1);
   // Etapa de cada dato: 1997 con otro criterio, ejecución 1998–2025 (2025 provisorio) y autorizaciones 2026–2027.
-  const sanctioned27=Math.abs(e.rows.at(-1).nominal-summaryValues(project).fiscalExpense)<1;
   const kindOf=new Map(e.rows.map(r=>[String(r.year),r]));
   const stage=yr=>{const r=kindOf.get(yr);if(!r)return '';if(r.kind==='legacy')return 'registro histórico con criterio distinto';if(r.kind==='executed')return /provisorio/i.test(r.status)?'gasto ejecutado (provisorio)':'gasto ejecutado';if(r.kind==='budget')return 'autorización: vigente al 30/09/2026';if(r.kind==='project')return sanctioned27?'autorización: 2027 sancionado':'autorización: proyecto 2027';return '';};
   const legacyYears=e.rows.filter(r=>r.kind==='legacy').map(r=>r.year), executed=e.rows.filter(r=>r.kind==='executed'), provisional=executed.filter(r=>/provisorio/i.test(r.status)).map(r=>r.year);
-  const stage27=sanctioned27?'2027 sancionado':'proyecto 2027';
   const stageKey='<ul class="stage-key small">'+(legacyYears.length?'<li><strong>'+legacyYears.join(', ')+'</strong> Registro histórico con criterio distinto (punto hueco): no es estrictamente comparable con los años siguientes.</li>':'')+
     '<li><strong>'+executed[0].year+'–'+executed.at(-1).year+'</strong> Gasto ejecutado'+(provisional.length?'; '+provisional.join(', ')+' provisorio':'')+'.</li>'+
-    '<li><strong>2026 y 2027</strong> Autorizaciones, no ejecución: vigente al 30/09/2026 y '+stage27+' (punteado).</li></ul>';
+    '<li><strong>2026 y 2027</strong> Autorizaciones, no ejecución: ○ 2026 vigente al 30/09/2026 (tramo discontinuo) y ◆ '+stage27+' (tramo punteado). Pasá el cursor o tocá el gráfico para ver cada año.</li></ul>';
   return historyPanel(options,key,
     esc(options[key])+': '+formatNumber(last.real/first.real,1).replace(',0','')+' veces el nivel de '+first.year,
-    'Billones de pesos de julio–septiembre de 2026 · '+executed[0].year+'–'+executed.at(-1).year+' ejecutado · 2026 vigente y '+stage27+' (punteado)',
-    lineChart({years:yrs,series:[{name:options[key],values,dashedFrom:'2026',legacyTo:legacyYears.length?String(Math.max(...legacyYears)):'',stage,legendNote:'punteado: 2026 vigente y '+stage27+', autorizaciones'}],format:money,axisFormat:x=>trillions(x,0),label:options[key]+' 1997–2027 en pesos de hoy',active:String(peak.year),narrow:narrow()})+stageKey,
+    'Billones de pesos de julio–septiembre de 2026 · '+executed[0].year+'–'+executed.at(-1).year+' ejecutado; 2026 y 2027, autorizaciones',
+    lineChart({years:yrs,series:[{name:options[key],values,dashedFrom:'2026',legacyTo:legacyYears.length?String(Math.max(...legacyYears)):'',stage,marks:{'2026':{label:'2026 vigente',tone:'current',key:'2026 vigente al 30/09 (autorización)'},'2027':{label:stage27.replace(/^p/,'P'),tone:'law',key:stage27.replace(/^p/,'P')+(sanctioned27?' (ley)':' (autorización)')}}}],format:money,axisFormat:x=>trillions(x,0),label:options[key]+' 1997–2027 en pesos de hoy',active:String(peak.year),narrow:narrow()})+stageKey,
     'El máximo ejecutado fue en '+peak.year+' ('+money(peak.real)+'). '+(sanctioned27?'El 2027 sancionado':'El proyecto 2027')+' autoriza '+money(last.real)+'.',
     howto('1997 conserva la etapa definitiva de la convención anterior; desde 1998 la serie es gasto devengado (corriente y de capital, con intereses) y 2025 es provisorio en el cuadro oficial. Se lleva a pesos de hoy con el IPCBA desde 2013 y con índices provinciales empalmados antes. 2026 (vigente al 30/09) y 2027 ('+(sanctioned27?'sancionado, igual al proyecto':'proyecto')+') son autorizaciones de gasto, ajustadas con la inflación promedio anual estimada.',source('idecba')+' · '+source('ipcba'))+
     ((e.events||[]).length?'<details class="howto"><summary>Qué pasó en esos años</summary><div class="grid-two section-tight">'+e.events.map(ev=>'<article class="mini event"><span>'+esc(ev.label||ev.year)+'</span><strong>'+esc(ev.name)+'</strong><small>'+esc(ev.description)+'</small></article>').join('')+'</div></details>':''));
@@ -606,7 +605,7 @@ function historyPanel(options,key,title,unit,chart,note,extra){
   return '<section class="section panel"><h2 class="h3">'+title+'</h2><p class="small unit">'+unit+'</p>'+chart+
     (note?'<p class="callout compact">'+note+'</p>':'')+controls(toggles('hist-series',options,key,'Serie'))+(extra||'')+'</section>';
 }
-async function historyPbg(e,options){
+async function historyPbg(e,options,stage27){
   const pbg=await load('pbg');
   const byYear=new Map(pbg.rows.map(r=>[r.year,r]));
   const rows=e.series.currentPrimary.rows.filter(r=>byYear.get(r.year)?.pbgNominal>0).map(r=>({year:r.year,pct:100*r.nominal/byYear.get(r.year).pbgNominal,estimated:byYear.get(r.year).status==='estimado'}));
@@ -614,8 +613,8 @@ async function historyPbg(e,options){
   const firstEst=rows.find(r=>r.estimated);
   return historyPanel(options,'pbg',
     'El gasto corriente equivale al '+formatShare(last.pct)+' de la economía porteña ('+last.year+')',
-    'Gasto corriente sin intereses sobre el Producto Bruto Geográfico, en %'+(firstEst?' · punteado: '+firstEst.year+' en adelante, estimado':''),
-    lineChart({years:rows.map(r=>String(r.year)),series:[{name:'Gasto corriente / PBG',values,dashedFrom:firstEst?String(firstEst.year):undefined}],format:x=>formatShare(x),axisFormat:x=>formatNumber(x,0)+'%',label:'Gasto corriente sin intereses sobre el PBG',active:String(peak.year),narrow:narrow()}),
+    'Gasto corriente sin intereses sobre el Producto Bruto Geográfico, en %'+(firstEst?' · PBG estimado desde '+firstEst.year:'')+' · 2026 y 2027: gasto autorizado',
+    lineChart({years:rows.map(r=>String(r.year)),series:[{name:'Gasto corriente / PBG',values,dashedFrom:firstEst?String(firstEst.year):undefined,legendNote:firstEst?'punteado: '+firstEst.year+' en adelante, PBG estimado':'',stage:yr=>(yr==='2026'?'gasto vigente al 30/09/2026 · ':yr==='2027'?'gasto '+stage27+' · ':'')+(firstEst&&+yr>=firstEst.year?'PBG estimado':''),marks:Object.fromEntries([['2026',{label:'2026 vigente',tone:'current',key:'2026: gasto vigente al 30/09'}],['2027',{label:stage27.replace(/^p/,'P'),tone:'law',key:'2027: gasto '+stage27}]].filter(([y])=>Number.isFinite(values[y])))}],format:x=>formatShare(x),axisFormat:x=>formatNumber(x,0)+'%',label:'Gasto corriente sin intereses sobre el PBG',active:String(peak.year),narrow:narrow()}),
     'El máximo fue en '+peak.year+' ('+formatShare(peak.pct)+').',
     howto('Mide el tamaño del gasto corriente (sueldos, insumos, servicios y transferencias, sin intereses) frente a todo lo que produce la economía de la Ciudad en el año. Ambos en pesos de cada año. El PBG de los últimos años es provisorio o estimado.',source('pbg')+' · '+source('idecba')));
 }
@@ -625,7 +624,7 @@ async function historyUsd(options){
   return historyPanel(options,'usd',
     'En dólares, el presupuesto 2026 es de '+usdMoney(last.usd),
     'Millones de dólares de julio–septiembre de 2026 · presupuesto de cada año',
-    lineChart({years:rows.map(r=>String(r.year)),series:[{name:'Presupuesto en dólares',values,color:chartPalette(1)}],format:usdMoney,axisFormat:x=>formatNumber(x/1e9,0)+' mil M',label:'Presupuesto de la Ciudad en dólares 2005–2026',active:String(peak.year),narrow:narrow()}),
+    lineChart({years:rows.map(r=>String(r.year)),series:[{name:'Presupuesto en dólares',values,color:chartPalette(1),dashedFrom:String(last.year),stage:yr=>+yr===last.year?'presupuesto vigente al 30/09/2026':'',marks:{[String(last.year)]:{label:last.year+' vigente',tone:'current',key:last.year+' vigente al 30/09 (autorización)'}}}],format:usdMoney,axisFormat:x=>formatNumber(x/1e9,0)+' mil M',label:'Presupuesto de la Ciudad en dólares 2005–2026',active:String(peak.year),narrow:narrow()}),
     'El máximo fue en '+peak.year+' ('+usdMoney(peak.usd)+') y el mínimo en '+low.year+' ('+usdMoney(low.usd)+').',
     howto('Cada presupuesto se convierte al dólar oficial promedio de su año (BCRA, Comunicación A3500) y se ajusta por la inflación de Estados Unidos hasta julio–septiembre de 2026. 2026 usa el presupuesto vigente y el dólar del 30/09/2026. Depende del tipo de cambio de cada momento: no mide cantidad de servicios.',source('bcra')+' · '+source('bls')));
 }

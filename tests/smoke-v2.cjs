@@ -106,6 +106,13 @@ const routes=['#inicio','#presupuesto','#presupuesto?vista=gasto','#presupuesto?
  assert(clean(await page.locator('main h2').first().innerText()).includes('economía porteña'));
  await open('#historia');await ready();
  assert(clean(await page.locator('.stage-key').innerText()).includes('2027 sancionado'),'etapas de la serie histórica');
+ // Globo de valores: foco por teclado muestra el último año; flecha izquierda pasa al vigente 2026.
+ const line=page.locator('svg.line-chart').first();await line.focus();
+ await page.waitForFunction(()=>{const t=document.querySelector('.chart-tip');return t&&!t.hidden&&t.innerText.includes('2027')&&t.innerText.includes('sancionado');});
+ await page.keyboard.press('ArrowLeft');
+ await page.waitForFunction(()=>document.querySelector('.chart-tip').innerText.includes('vigente al 30/09/2026'));
+ assert.equal(await page.locator('svg.line-chart .mark-label').count(),2);
+ await page.keyboard.press('Escape');
  await open('#historia?serie=usd');await ready();
  assert(clean(await page.locator('main h2').first().innerText()).includes('US$ 13.099 M'));
  // Provincias: primero el mapa y el ranking (enero–junio 2026), después CABA frente a otra provincia.
