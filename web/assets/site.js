@@ -180,7 +180,7 @@ async function budgetSummary(){
     card('Por habitante',money(s.perCapita),'Unos $ '+formatNumber(s.perCapita/365,0)+' por día por cada porteño')+
     card('Obras y equipamiento',money(capital),share(capital,total)+' del gasto')+
     card('Intereses de la deuda',money(interest),'$ '+formatNumber(100*interest/total,1)+' de cada $100')+
-    card('Programas y obras',formatNumber(live)+' programas',formatNumber(works)+' obras con fondos en 2027')+'</div>'+
+    card('Programas',formatNumber(live),'Y '+formatNumber(works)+' obras con fondos en 2027')+'</div>'+
     howto('Por habitante: gasto total dividido por la población del Censo 2022 ('+formatNumber(project.population.value)+' personas). Obras y equipamiento es el gasto de capital.',source('law','Ley de Presupuesto 2027'))+'</section>';
 }
 const spendViews={purpose:'Para qué',who:'Quién lo administra',object:'Qué se paga',economic:'Corriente y capital'};
